@@ -30,6 +30,28 @@
     layerPosition.addEventListener('mouseenter', () => { layerSubmenu.style.display = 'block'; });
     layerPosition.addEventListener('mouseleave', () => { layerSubmenu.style.display = 'none'; });
     viewer.container.appendChild(contextMenu);
+    const overlayButton = document.createElement('button');
+    overlayButton.type = 'button';
+    overlayButton.dataset.action = 'save-overlay';
+    overlayButton.textContent = 'ICOPS XML 저장';
+    overlayButton.style.cssText = contextMenu.querySelector('[data-action=save]').style.cssText;
+    contextMenu.querySelector('[data-action=save]').after(overlayButton);
+    overlayButton.addEventListener('click', saveIcopOverlay);
+    const opacityXmlButton = overlayButton.cloneNode();
+    opacityXmlButton.dataset.action = 'save-opacity-xml';
+    opacityXmlButton.textContent = '투명도 XML 저장';
+    overlayButton.after(opacityXmlButton);
+    opacityXmlButton.addEventListener('click', async () => {
+        contextMenu.style.display = 'none';
+        const entities = selectedGroup?.customData?.groupMembers || selectedEntities;
+        if (!entities.length || entities.some(isMilitaryEntity)) return;
+        try {
+            const content = global.OpacityOverlayXml.encode(entities.map(serializeOpacityEntity), selectedGroup?.name);
+            await saveObjectFile(content, selectedGroup?.name || 'C4IMap Overlay', '.xml', 'application/xml', 'C4IMap 투명도');
+        } catch (error) {
+            global.alert(error.message);
+        }
+    });
 
     const editorPanel = document.createElement('div');
     editorPanel.id = 'military-symbol-editor';
@@ -407,16 +429,56 @@
         };
         const baseName = groupName || (targets.length === 1 ? (targets[0].name || targets[0].customData?.displayName) : `선택객체-${targets.length}개`) || 'webcop-객체';
         const fileName = String(baseName).replace(/[\\/:*?"<>|]+/g, '_').trim() || 'webcop-객체';
-        const json = JSON.stringify(payload, null, 2);
-        const suggestedName = `${fileName}.json`;
+        await saveObjectFile(JSON.stringify(payload, null, 2), fileName, '.json', 'application/json', 'WebCOP JSON 파일');
+    }
+
+    async function saveIcopOverlay() {
+        contextMenu.style.display = 'none';
+        const entities = selectedGroup?.customData?.groupMembers || selectedEntities;
+        if (!entities.length || !entities.every(entity => viewer.entities.contains(entity) && isMilitaryEntity(entity))) return;
+        try {
+            const xml = document.implementation.createDocument(null, 'iov');
+            for (const entity of entities) {
+                const record = serializeMilitaryEntity(entity);
+                const editor = record.icopEditor;
+                const sidc = String(record.sidc || editor?.renderSidc || record.icopCode || '').toUpperCase();
+                if (!/^[A-Z0-9*\-]{15}$/.test(sidc)) throw new Error(`'${entity.name}'의 ICOPS 부호 코드가 없습니다.`);
+                const coordinate = record.kind === 'militaryPoint'
+                    ? cartesianToCoordinate(readProperty(entity.position)) : null;
+                const points = record.kind === 'militaryPoint'
+                    ? (coordinate ? [{ lon: coordinate.longitude, lat: coordinate.latitude }] : [])
+                    : record.positions;
+                if (!points.length || points.some(({ lon, lat }) =>
+                    !Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90)) {
+                    throw new Error(`'${entity.name}'의 좌표가 올바르지 않습니다.`);
+                }
+                const echelon = editor?.values?.B;
+                const symbol = sidc + ';' + (/^[A-Z0-9*-]+$/.test(echelon || '') ? `B=${echelon};` : '');
+                const item = xml.createElement('item');
+                item.setAttribute('symbol', symbol);
+                item.setAttribute('coord', points.flatMap(({ lon, lat }) => [lon, lat]).join(','));
+                item.setAttribute('symsize', String(editor?.size || record.symbolOptions?.size || 7));
+                item.setAttribute('transparency', '255');
+                item.setAttribute('symState', sidc[3]);
+                xml.documentElement.appendChild(item);
+            }
+            const content = '<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(xml);
+            await saveObjectFile(content, 'ICOPS Overlay', '.xml', 'application/xml', 'ICOPS 오버레이');
+        } catch (error) {
+            global.alert(error.message);
+        }
+    }
+
+    async function saveObjectFile(content, fileName, extension, mime, description) {
+        const suggestedName = fileName + extension;
         if (typeof global.showSaveFilePicker === 'function') {
             try {
                 const handle = await global.showSaveFilePicker({
                     suggestedName,
-                    types: [{ description: 'WebCOP JSON 파일', accept: { 'application/json': ['.json'] } }]
+                    types: [{ description, accept: { [mime]: [extension] } }]
                 });
                 const writable = await handle.createWritable();
-                await writable.write(json);
+                await writable.write(content);
                 await writable.close();
                 return;
             } catch (error) {
@@ -427,8 +489,8 @@
         const enteredName = global.prompt('저장할 파일명을 입력하세요.\n저장 경로는 브라우저의 다운로드 위치 설정을 따릅니다.', suggestedName);
         if (enteredName == null) return;
         const fallbackName = String(enteredName).trim().replace(/[\\/:*?"<>|]+/g, '_') || suggestedName;
-        const downloadName = fallbackName.toLowerCase().endsWith('.json') ? fallbackName : `${fallbackName}.json`;
-        const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        const downloadName = fallbackName.toLowerCase().endsWith(extension) ? fallbackName : fallbackName + extension;
+        const url = URL.createObjectURL(new Blob([content], { type: mime }));
         const anchor = document.createElement('a');
         anchor.href = url;
         anchor.download = downloadName;
@@ -543,15 +605,58 @@
         return entity;
     }
 
+    async function readIcopOverlay(content) {
+        if (/<!DOCTYPE/i.test(content)) throw new Error('DOCTYPE이 포함된 XML은 읽을 수 없습니다.');
+        const xml = new DOMParser().parseFromString(content, 'application/xml');
+        if (xml.documentElement.localName !== 'iov' || xml.querySelector('parsererror')) {
+            throw new Error('ICOPS 오버레이 XML에는 iov 루트가 필요합니다.');
+        }
+        const response = await fetch(new URL('icops/alldata-icop-ko.json', document.baseURI));
+        if (!response.ok) throw new Error('ICOP 부호 목록을 읽을 수 없습니다.');
+        const catalog = await response.json();
+        const symbols = catalog.filter(node => node.selectable !== false && /^[A-Z0-9*-]{15}$/.test(node.icopCode || ''))
+            .sort((a, b) => b.icopCode.replace(/\*/g, '').length - a.icopCode.replace(/\*/g, '').length);
+        return [...xml.documentElement.children].map((item, index) => {
+            const [rawSidc, ...fields] = (item.getAttribute('symbol') || '').split(';');
+            const sidc = rawSidc.trim().toUpperCase();
+            const coords = (item.getAttribute('coord') || '').split(',').map(value =>
+                value.trim() === '' ? NaN : Number(value));
+            if (item.localName !== 'item' || !/^[A-Z0-9*-]{15}$/.test(sidc) ||
+                coords.length % 2 || coords.some((value, i) => !Number.isFinite(value) || Math.abs(value) > (i % 2 ? 90 : 180))) {
+                throw new Error(`ICOPS XML의 ${index + 1}번째 항목에서 부호 코드 또는 좌표를 확인하세요.`);
+            }
+            const positions = [];
+            for (let i = 0; i < coords.length; i += 2) positions.push({ lon: coords[i], lat: coords[i + 1], height: 0 });
+            const symbolMetadata = symbols.find(node => node.icopCode === sidc) ||
+                symbols.find(node => [...node.icopCode].every((char, i) => char === '*' || char === sidc[i])) || null;
+            const name = symbolMetadata?.text || sidc;
+            const size = Number(item.getAttribute('symsize'));
+            const symbolOptions = { size: Number.isFinite(size) && size >= 7 && size <= 200 ? size : 7 };
+            const values = Object.fromEntries(fields.map(field => /^([A-Z]+)=([^;]+)$/.exec(field))
+                .filter(Boolean).map(([, key, value]) => [key, value]));
+            const metadata = { sidc, name, symbolMetadata, icopCode: symbolMetadata?.icopCode,
+                symbolOptions, icopEditor: { sidc, size: symbolOptions.size, values } };
+            return positions.length === 1
+                ? { ...metadata, kind: 'militaryPoint', longitude: coords[0], latitude: coords[1], height: 0 }
+                : { ...metadata, kind: 'multipointTacticalGraphic', positions, modifiers: { icopValues: values } };
+        });
+    }
+
     function chooseAndLoad(kind) {
         const input = document.createElement('input');
         input.type = 'file';
-        input.accept = '.json,application/json';
+        input.accept = '.json,.xml,application/json,application/xml,text/xml';
         input.addEventListener('change', async () => {
             const file = input.files?.[0];
             if (!file) return;
             try {
-                const parsed = JSON.parse(await file.text());
+                const content = await file.text();
+                let parsed;
+                if (content.trimStart().startsWith('<')) {
+                    parsed = kind === 'military' ? await readIcopOverlay(content) : global.OpacityOverlayXml.decode(content);
+                } else {
+                    parsed = JSON.parse(content);
+                }
                 const records = Array.isArray(parsed) ? parsed : parsed?.objects;
                 if (!Array.isArray(records)) throw new Error('WebCOP 저장 파일 형식이 아닙니다.');
                 let created = [];
@@ -559,6 +664,9 @@
                     const militaryRecords = records.filter(item => item?.kind === 'militaryPoint' || item?.kind === 'multipointTacticalGraphic');
                     if (!militaryRecords.length) throw new Error('파일에 저장된 군대부호가 없습니다.');
                     created = global.unifiedControlPanel?.importSerializedEntities?.(militaryRecords) || [];
+                    if (created.length && created.length < militaryRecords.length) {
+                        global.alert(`${militaryRecords.length}개 중 ${created.length}개를 불러왔습니다. 나머지는 현재 부호 렌더러에서 복원할 수 없습니다.`);
+                    }
                 } else {
                     const drawingRecords = records.filter(item => item?.kind === 'opacityDrawing');
                     if (!drawingRecords.length) throw new Error('파일에 저장된 투명도 그리기 객체가 없습니다.');
@@ -950,6 +1058,9 @@
         groupButton.disabled = selectedEntities.length < 2;
         ungroupButton.disabled = !hasGrouped;
         saveButton.disabled = !selectedEntities.length;
+        overlayButton.hidden = !selectedEntities.length || !selectedEntities.every(isMilitaryEntity);
+        overlayButton.style.display = overlayButton.hidden ? 'none' : 'block';
+        opacityXmlButton.style.display = selectedEntities.length && !selectedEntities.some(isMilitaryEntity) ? 'block' : 'none';
         [editButton, copyButton, pasteButton, deleteButton, groupButton, ungroupButton, saveButton].forEach(button => { button.style.opacity = button.disabled ? '.4' : '1'; });
         contextMenu.style.left = `${event.position.x}px`;
         contextMenu.style.top = `${event.position.y}px`;

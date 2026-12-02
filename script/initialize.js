@@ -5,8 +5,8 @@
 
 (function() {
     // 배포 환경에서 window.CESIUM_ION_ACCESS_TOKEN을 먼저 설정하면 해당 토큰을 사용합니다.
-    //Cesium.Ion.defaultAccessToken = window.CESIUM_ION_ACCESS_TOKEN ||
-     //   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3ZmNiNWM2Yy04OTczLTRhNjgtYTczOC02OTdiNGU0ZDZiZDEiLCJpZCI6MTQwNDAsImlhdCI6MTcwNDI1NDkzNn0.vvFyO9b6nC3PKjWZpYcFc-67IX4vvlPu6gt6GdYQvHQ';
+    Cesium.Ion.defaultAccessToken = window.CESIUM_ION_ACCESS_TOKEN ||
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3ZmNiNWM2Yy04OTczLTRhNjgtYTczOC02OTdiNGU0ZDZiZDEiLCJpZCI6MTQwNDAsImlhdCI6MTcwNDI1NDkzNn0.vvFyO9b6nC3PKjWZpYcFc-67IX4vvlPu6gt6GdYQvHQ';
 
     // 배포 환경에서 설정한 Cesium ion access token을 사용합니다.
     if (window.CESIUM_ION_ACCESS_TOKEN) {

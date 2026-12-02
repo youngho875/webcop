@@ -1008,6 +1008,7 @@
 
     // 3. 👁 보기 (스케일바 / 상태바 표시 전환)
     const viewDropContent = createDropdownIconButton('👁 보기', 'View-In-Ar');
+    createViewAction('지도 서비스 · 속성 조회', () => window.OgcLayers?.show());
 
     function createViewAction(labelText, action) {
         const link = document.createElement('a');
