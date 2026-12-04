@@ -638,14 +638,44 @@
                 symbolOptions, icopEditor: { sidc, size: symbolOptions.size, values } };
             return positions.length === 1
                 ? { ...metadata, kind: 'militaryPoint', longitude: coords[0], latitude: coords[1], height: 0 }
-                : { ...metadata, kind: 'multipointTacticalGraphic', positions, modifiers: { icopValues: values } };
+                : { ...metadata, kind: 'multipointTacticalGraphic', positions, modifiers: { icopValues: values, fromIcopOverlay: true } };
         });
+    }
+
+    function frameImportedMilitary(entities) {
+        const points = [];
+        for (const entity of entities) {
+            const stored = entity.customData?.positions;
+            if (!stored?.length) {
+                const point = readProperty(entity.position);
+                if (point) points.push(point);
+                continue;
+            }
+            for (const { lon, lat } of stored) {
+                if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+                const coordinate = Cesium.Cartographic.fromDegrees(lon, lat);
+                coordinate.height = viewer.scene.globe.getHeight(coordinate) ?? 0;
+                points.push(Cesium.Cartesian3.fromRadians(coordinate.longitude, coordinate.latitude, coordinate.height));
+            }
+        }
+        if (points.length < 2) return false;
+        const bounds = Cesium.BoundingSphere.fromPoints(points);
+        if (!Number.isFinite(bounds.radius) || bounds.radius <= 0) return false;
+        // Derived lines and labels can span farther than the file's control points.
+        // Fit the imported layout to the viewport using the stored coordinates.
+        bounds.radius = Math.max(1, bounds.radius) * 1.25;
+        viewer.camera.flyToBoundingSphere(bounds, {
+            offset: new Cesium.HeadingPitchRange(viewer.camera.heading, -Cesium.Math.PI_OVER_TWO, 0)
+        });
+        return true;
     }
 
     function chooseAndLoad(kind) {
         const input = document.createElement('input');
         input.type = 'file';
-        input.accept = '.json,.xml,application/json,application/xml,text/xml';
+        input.accept = kind === 'military'
+            ? '.iov,.json,.xml,application/json,application/xml,text/xml'
+            : '.json,.xml,application/json,application/xml,text/xml';
         input.addEventListener('change', async () => {
             const file = input.files?.[0];
             if (!file) return;
@@ -675,7 +705,7 @@
                 if (!created.length) throw new Error('화면에 복원할 수 있는 객체가 없습니다.');
                 if (parsed?.group?.name && created.length > 1) createGroup(created, parsed.group.name);
                 viewer.selectedEntity = created.length === 1 ? created[0] : selectedGroup;
-                viewer.flyTo(created).catch(() => {});
+                if (kind !== 'military' || !frameImportedMilitary(created)) viewer.flyTo(created).catch(() => {});
                 viewer.scene.requestRender();
             } catch (error) {
                 console.error('[DrawingGroupManager] 파일 불러오기 실패:', error);
