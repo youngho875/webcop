@@ -1297,43 +1297,36 @@ window.mapDrawing =  (function() {
 
 
 
-    async function ModelDraw() {
-        //let  tileset;
-        try {
-            tileset = await Cesium.createOsmBuildingsAsync({
-            style: new Cesium.Cesium3DTileStyle({
-                color: {
-                    conditions: [
-                        ["${feature['building']} === 'hospital'", "color('#0000FF')"],
-                        ["${feature['building']} === 'school'", "color('#00FF00')"],
-                        [true, "color('#ffffff')"]
-                    ]
-                }
-            })
-        });
-            viewer.scene.primitives.add(tileset);
-            viewer.scene.globe.depthTestAgainstTerrain = true;
+    let tilesetLoad;
+    let buildingsVisible = false;
 
-            tileset.show = false;
-            //viewer.scene.terrainProvider = terrainProvider;
-            //updateTileset(tileset.root);
-        // 
-        //    var boundingSphere = tileset.boundingSphere;
-        //    viewer.camera.viewBoundingSphere(boundingSphere, new Cesium.HeadingPitchRange(0.5, -6.2, boundingSphere.radius * 1.0));
-        //    viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
-        //  
-        } catch (error) {
-            console.log(`Error creating tileset: ${error}`);
+    function ModelDraw() {
+        if (tileset) return Promise.resolve(tileset);
+        if (!tilesetLoad) {
+            tilesetLoad = Cesium.createOsmBuildingsAsync().then(model => {
+                model.show = buildingsVisible;
+                tileset = viewer.scene.primitives.add(model);
+                viewer.scene.requestRender();
+                return tileset;
+            }).finally(() => { tilesetLoad = null; });
         }
-    };
+        return tilesetLoad;
+    }
 
-    function toggleTilesetVisibility() {
+    async function toggleTilesetVisibility(visible = !buildingsVisible) {
+        buildingsVisible = visible;
         if (tileset) {
-            tileset.show = !tileset.show;
-        } else {
-            console.error('Tileset is not initialized.');
+            tileset.show = visible;
+            viewer.scene.requestRender();
+        } else if (visible) {
+            try {
+                await ModelDraw();
+            } catch (error) {
+                buildingsVisible = false;
+                throw error;
+            }
         }
-    };
+    }
 
     // DOM이 로드된 후 작업 실행
     document.addEventListener('DOMContentLoaded', function() {

@@ -1059,9 +1059,15 @@
     window.addEventListener('load', syncCompassCheckbox, { once: true });
     setTimeout(syncCompassCheckbox, 0);
 
-    // mapDraw.ModelDraw()의 초기값이 숨김이므로 체크 해제 상태로 시작한다.
-    createViewCheckbox('3D 모델 ON/OFF', false, () => {
-        window.mapDrawing?.toggleTilesetVisibility?.();
+    const buildingsCheckbox = createViewCheckbox('3D 모델 ON/OFF', false, async checked => {
+        try {
+            await window.mapDrawing.toggleTilesetVisibility(checked);
+        } catch (error) {
+            if (!buildingsCheckbox.checked) return;
+            buildingsCheckbox.checked = false;
+            console.error('OSM Buildings 로딩 실패:', error);
+            window.alert(`3D 건물을 불러오지 못했습니다.\n${error.message || error}`);
+        }
     });
 
     function createVisibilityToggle(labelText, controlName, changeEventName) {
