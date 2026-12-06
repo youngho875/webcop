@@ -24,8 +24,6 @@ window.unifiedControlPanel = (function () {
   let savedDoubleClickAction = null;
   let lastMultipointClickAt = 0;
   let multipointRequirements = { min: 2, max: Infinity };
-  let multipointDisplaySize = 0;
-  const MAX_MULTIPOINT_DISPLAY_SCALE = 4;
   let activeMultipointType = "line";
   let entityDragHandler = null;
   let entityDragCanvas = null;
@@ -93,14 +91,6 @@ window.unifiedControlPanel = (function () {
           </div>
           <div style="position:sticky;bottom:0;background:white;padding-top:8px;display:flex;gap:6px;">
             <button id="editSelectedIcopSymbol" type="button" disabled style="flex:1;padding:7px;">배치 전 속성 편집</button>
-            <label>다점 부호 표시
-              <select id="multipointDisplaySize">
-                <option value="0" selected>원본 크기</option>
-                <option value="96">목표 96px</option>
-                <option value="192">목표 192px</option>
-                <option value="384">목표 384px</option>
-              </select>
-            </label>
           </div>
         </div>
 
@@ -379,12 +369,6 @@ window.unifiedControlPanel = (function () {
     }
 
     renderSymbol(currentSidc);
-    const sizeSelect = document.getElementById("multipointDisplaySize");
-    sizeSelect.value = String(multipointDisplaySize);
-    sizeSelect.onchange = () => {
-      multipointDisplaySize = Number(sizeSelect.value);
-      window.CesiumViewer?.scene.requestRender();
-    };
 
     sympo2.addEventListener("change", (e) => {
       const indc = e.target.value;
@@ -502,66 +486,8 @@ window.unifiedControlPanel = (function () {
     );
   }
 
-  function makeDisplayScale(scene, coordinates, features) {
-    const anchor = coordinates[0];
-    const longitudeOffset = longitude => ((longitude - anchor.lon + 540) % 360) - 180;
-    const offsets = coordinates.map(point => longitudeOffset(point.lon));
-    const latitudes = coordinates.map(point => point.lat);
-    const centerLon = (Math.min(...offsets) + Math.max(...offsets)) / 2;
-    const centerLat = (Math.min(...latitudes) + Math.max(...latitudes)) / 2;
-    const controls = coordinates.map(point => Cesium.Cartesian3.fromDegrees(point.lon, point.lat));
-    // 일부 렌더러는 기준점보다 큰 형상을 생성하므로 표시 범위도 함께 확인한다.
-    const extremes = [];
-    function collect(points) {
-      if (!Array.isArray(points) || !points.length) return;
-      if (!Number.isFinite(points[0])) {
-        points.forEach(collect);
-        return;
-      }
-      const [lon, lat] = points;
-      if (!Number.isFinite(lat)) return;
-      const metrics = [longitudeOffset(lon), -longitudeOffset(lon), lat, -lat];
-      metrics.forEach((value, index) => {
-        if (!extremes[index] || value > extremes[index].value) extremes[index] = { value, lon, lat };
-      });
-    }
-    features.forEach(feature => collect(feature.geometry?.coordinates));
-    extremes.forEach(({lon, lat}) => controls.push(Cesium.Cartesian3.fromDegrees(lon, lat)));
-    let previousFrame, previousTarget, scale = 1;
-    return build => new Cesium.CallbackProperty(() => {
-      const frame = scene.frameState?.frameNumber;
-      if (frame === undefined || frame !== previousFrame || previousTarget !== multipointDisplaySize) {
-        previousFrame = frame;
-        previousTarget = multipointDisplaySize;
-        scale = 1;
-        if (multipointDisplaySize && controls.length > 1) {
-          const pixels = controls.map(point => Cesium.SceneTransforms.worldToWindowCoordinates(scene, point));
-          if (pixels.every(point => point && Number.isFinite(point.x) && Number.isFinite(point.y))) {
-            const xs = pixels.map(point => point.x), ys = pixels.map(point => point.y);
-            const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-            if (span > 1e-7) {
-              scale = Cesium.Math.clamp(multipointDisplaySize / span, 1, MAX_MULTIPOINT_DISPLAY_SCALE);
-            }
-          }
-        }
-      }
-      if (scale === 1) return build(point => point);
-      return build(([lon, lat, height]) => [
-        anchor.lon + centerLon + (longitudeOffset(lon) - centerLon) * scale,
-        Cesium.Math.clamp(centerLat + (lat - centerLat) * scale, -90, 90),
-        height
-      ]);
-    }, false);
-  }
-
-  function addRenderedGeoJsonFeature(currentViewer, feature, parent, childIds, display) {
-    const displayPosition = point => {
-      const property = display(transform => {
-        const [lon, lat, height] = transform(point);
-        return Cesium.Cartesian3.fromDegrees(lon, lat, height || 0);
-      });
-      return new Cesium.CallbackPositionProperty(time => property.getValue(time), false);
-    };
+  function addRenderedGeoJsonFeature(currentViewer, feature, parent, childIds) {
+    const displayPosition = ([lon, lat, height]) => Cesium.Cartesian3.fromDegrees(lon, lat, height || 0);
     const geometry = feature?.geometry;
     const properties = feature?.properties || {};
     if (!geometry || !geometry.type || !Array.isArray(geometry.coordinates) || geometry.coordinates.length === 0) return;
@@ -571,7 +497,7 @@ window.unifiedControlPanel = (function () {
       const child = currentViewer.entities.add({
         parent: parent,
         polyline: {
-          positions: display(transform => coordinates.map(transform).map(point => Cesium.Cartesian3.fromDegrees(point[0], point[1], point[2] || 0))),
+          positions: coordinates.map(displayPosition),
           width: Number(properties.strokeWidth || properties.strokeWeight) || 3,
           clampToGround: true,
           material: Array.isArray(properties.strokeDasharray) && properties.strokeDasharray.length
@@ -589,7 +515,7 @@ window.unifiedControlPanel = (function () {
       const child = currentViewer.entities.add({
         parent: parent,
         polygon: {
-          hierarchy: display(transform => polygonHierarchyFromCoordinates(rings.map(ring => ring.map(transform)))),
+          hierarchy,
           material: properties.fillPattern
             ? new Cesium.ImageMaterialProperty({image:properties.fillPattern,transparent:true,repeat:new Cesium.Cartesian2(12,12)})
             : cesiumColor(properties.fillColor, Cesium.Color.YELLOW, fillAlpha),
@@ -651,18 +577,24 @@ window.unifiedControlPanel = (function () {
     const bounds = Cesium.BoundingSphere.fromPoints(points);
     const limit = Math.max(2, bounds.radius * 4);
     let extent = 0;
+    let featureExtent = 0;
     function measure(value) {
       if (!Array.isArray(value) || !value.length) return false;
       if (Array.isArray(value[0])) return value.every(measure);
       const [lon, lat] = value;
       if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > 90) return false;
-      extent = Math.max(extent, Cesium.Cartesian3.distance(bounds.center, Cesium.Cartesian3.fromDegrees(lon, lat)));
+      featureExtent = Math.max(featureExtent, Cesium.Cartesian3.distance(bounds.center, Cesium.Cartesian3.fromDegrees(lon, lat)));
       return true;
     }
     // GeoJSON output may contain an empty placeholder for an unused fill.
     // Ignore it before testing the drawable features against the control points.
-    const drawable = graphic.features.filter(feature => feature.geometry?.coordinates?.length);
-    if (drawable.length && drawable.every(feature => measure(feature.geometry.coordinates))) {
+    const drawable = graphic.features.filter(feature => {
+      featureExtent = 0;
+      if (!measure(feature.geometry?.coordinates)) return false;
+      extent = Math.max(extent, featureExtent);
+      return true;
+    });
+    if (drawable.length) {
       if (extent > limit) {
         const scale = limit / extent;
         function fit(value) {
@@ -743,8 +675,7 @@ window.unifiedControlPanel = (function () {
         name: name,
         position: Cesium.Cartesian3.fromDegrees(first.lon, first.lat)
       });
-      const display = makeDisplayScale(currentViewer.scene, coordinates, geoJson.features);
-      geoJson.features.forEach(feature => addRenderedGeoJsonFeature(currentViewer, feature, root, childIds, display));
+      geoJson.features.forEach(feature => addRenderedGeoJsonFeature(currentViewer, feature, root, childIds));
       if (childIds.length === 0) {
         currentViewer.entities.remove(root);
         throw new Error("표시 가능한 선·면·문자 형상이 없습니다.");

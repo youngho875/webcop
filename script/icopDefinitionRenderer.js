@@ -3,6 +3,13 @@
 const entries=Object.values(global.ICOP_DEFINITION_DATA.entries);
 const signature=code=>code?.startsWith('W')?code:String(code||'')[0]+String(code||'')[2]+String(code||'').slice(4,10);
 const index=new Map(entries.map(e=>[signature(e.code),e]));
+for (const [code, name, support] of [
+ ['G*T*A-----****X', '주공후속', false],
+ ['G*T*AS----****X', '후속지원', true]
+]) {
+ index.set(signature(code), {code, name, type:10, min:2, max:2, support,
+   points:[[90,0],[-90,0]], style:{}, labels:[{name:'LBT',text:'%T'}], fields:[], patterns:[]});
+}
 const definition=code=>index.get(signature(code));
 const yes=v=>v===true||v==='true'||v==='1';
 const num=(v,d)=>Number.isFinite(Number(v))&&v!==''?Number(v):d;
@@ -45,7 +52,27 @@ function render(code,coordinates,name,rawValues={}){
  const center=[(left+right)/2,(bottom+top)/2];let span=Math.max(right-left,top-bottom,100),gap=span*.06;
  const cap=(end,prev,spec)=>{const parts=String(spec??'0').split(','),kind=num(parts[0],0);if(!kind)return;const dx=end[0]-prev[0],dy=end[1]-prev[1],len=Math.hypot(dx,dy);if(!len)return;const ux=dx/len,uy=dy/len,size=span*.07*Math.max(.2,num(parts[1],7)/7),w=size*.6*Math.max(.2,num(parts[2],5)/5);const back=[end[0]-ux*size,end[1]-uy*size];if(kind===18)line([[end[0]-uy*w,end[1]+ux*w],[end[0]+uy*w,end[1]-ux*w]]);else line([[back[0]-uy*w,back[1]+ux*w],end,[back[0]+uy*w,back[1]-ux*w]]);};
  let path=local;
- if([16,18].includes(e.type)){
+ if(e.type===10 && typeof e.support==='boolean'){
+   // ICOPS point 1 is the tip and point 2 is the tail.
+   const [tip,tail]=local;
+   const dx=tip[0]-tail[0],dy=tip[1]-tail[1];
+   if(Math.hypot(dx,dy)<0.01)throw Error('서로 다른 두 기준점이 필요합니다.');
+   const at=(along,across)=>[tail[0]+dx*along-dy*across,tail[1]+dy*along+dx*across];
+   const shaft=points=>line(points.map(([x,y])=>at(x,y)));
+   const notch=e.support?[[.05,0]]:[];
+   shaft([[.41,0],[.36,.095],[0,.095],...notch,[0,-.095],[.36,-.095],[.41,0]]);
+   const startIndex=features.length;
+   shaft([[.41,0],[.94,0]]);
+   if(!e.support)features[startIndex].properties.strokeDasharray=[4,4];
+   if(e.support){
+     const arrow=[[.93,.035],[1,0],[.93,-.035],[.93,.035]].map(([x,y])=>geo(at(x,y)));
+     feature('Polygon',[arrow],{...props,fillColor:color,fillOpacity:1});
+   }else{
+     shaft([[.91,.085],[1,0],[.91,-.085],[.91,-.045],[.96,0],[.91,.045],[.91,.085]]);
+   }
+   if(v.T)text(at(.63,.1),v.T);
+   return {type:'FeatureCollection',features};
+ }else if([16,18].includes(e.type)){
    const radii=(e.type===18?[v.AM,v.AM1,v.AM2]:[v.AM]).map(x=>Math.max(1,num(x,100)));
    for(const radius of radii){const ring=Array.from({length:64},(_,i)=>[local[0][0]+radius*Math.cos(i*Math.PI/32),local[0][1]+radius*Math.sin(i*Math.PI/32)]);polygon(ring);}
    const radius=Math.max(...radii);left=-radius;right=radius;top=radius;bottom=-radius;span=radius*2;gap=span*.06;
