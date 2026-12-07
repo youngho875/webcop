@@ -375,15 +375,22 @@
                 provider = await Cesium.IonImageryProvider.fromAssetId(2);
             }
             managedBaseLayer = viewer.imageryLayers.addImageryProvider(provider);
-            let errorCount = 0;
-            provider.errorEvent?.addEventListener(function () {
-                errorCount += 1;
-                if (errorCount < 3 || !managedBaseLayer || !viewer.imageryLayers.contains(managedBaseLayer)) return;
-                viewer.imageryLayers.remove(managedBaseLayer, true);
-                managedBaseLayer = null;
-                controls.status.textContent = "인터넷 연결 실패: 오프라인 지도로 자동 전환";
+            const onlineLayer = managedBaseLayer;
+            const updateNetworkVisibility = () => {
+                if (managedBaseLayer !== onlineLayer || !viewer.imageryLayers.contains(onlineLayer)) {
+                    root.removeEventListener("online", updateNetworkVisibility);
+                    root.removeEventListener("offline", updateNetworkVisibility);
+                    return;
+                }
+                onlineLayer.show = navigator.onLine;
+                const colorLayer = root.WebCopOfflineMap?.getColorLayer?.();
+                if (colorLayer) colorLayer.show = !navigator.onLine;
+                if (navigator.onLine) viewer.imageryLayers.raiseToTop(onlineLayer);
                 viewer.scene.requestRender();
-            });
+            };
+            root.addEventListener("online", updateNetworkVisibility);
+            root.addEventListener("offline", updateNetworkVisibility);
+            updateNetworkVisibility();
             applyScreenSettings();
             viewer.scene.requestRender();
             controls.status.textContent = `${controls.baseMap.options[controls.baseMap.selectedIndex].text} 적용`;

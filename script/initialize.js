@@ -105,15 +105,10 @@
         try {
             const provider = await Cesium.IonImageryProvider.fromAssetId(2);
             if (requestId !== onlineRequestId || !navigator.onLine) return false;
-            let errorCount = 0;
             automaticOnlineLayer = viewer.imageryLayers.addImageryProvider(provider);
             if (offlineColorLayer && viewer.imageryLayers.contains(offlineColorLayer)) {
-                viewer.imageryLayers.raiseToTop(offlineColorLayer);
+                offlineColorLayer.show = false;
             }
-            provider.errorEvent?.addEventListener(function () {
-                errorCount += 1;
-                if (errorCount >= 3) removeAutomaticOnlineLayer();
-            });
             viewer.scene.requestRender();
             return true;
         } catch (error) {
@@ -139,8 +134,10 @@
                 tileHeight: 256,
                 credit: item.name
             });
-            offlineColorLayer = viewer.imageryLayers.addImageryProvider(provider);
-            viewer.imageryLayers.raiseToTop(offlineColorLayer);
+            // Keep cached color imagery below online providers even if it loads later.
+            const baseIndex = viewer.imageryLayers.indexOf(localBaseLayer);
+            offlineColorLayer = viewer.imageryLayers.addImageryProvider(provider, baseIndex + 1);
+            offlineColorLayer.show = !automaticOnlineLayer;
             provider.errorEvent?.addEventListener(function (error) {
                 console.warn('[Base Map] 오프라인 컬러영상 타일을 읽지 못했습니다.', error);
             });
@@ -174,6 +171,7 @@
     });
     window.addEventListener('offline', function () {
         removeAutomaticOnlineLayer();
+        if (offlineColorLayer) offlineColorLayer.show = true;
         useEllipsoidTerrain();
     });
     window.addEventListener('online', function () {
