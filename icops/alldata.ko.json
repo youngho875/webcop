@@ -1,0 +1,6015 @@
+[
+  {
+    "id": "0",
+    "text": "미상/미상",
+    "data": "S*Z*-----------",
+    "parent": "#",
+    "textEn": "Unknown/Unknown"
+  },
+  {
+    "id": "1",
+    "text": "우주 항적",
+    "data": "S*P*------*****",
+    "parent": "0",
+    "textEn": "Space track"
+  },
+  {
+    "id": "2",
+    "text": "위성",
+    "data": "S*P*S-----*****",
+    "parent": "1",
+    "textEn": "Satellite"
+  },
+  {
+    "id": "3",
+    "text": "유인 우주선",
+    "data": "S*P*V-----*****",
+    "parent": "1",
+    "textEn": "Crewed space vehicle"
+  },
+  {
+    "id": "4",
+    "text": "우주 정거장",
+    "data": "S*P*T-----*****",
+    "parent": "1",
+    "textEn": "Space station"
+  },
+  {
+    "id": "5",
+    "text": "우주발사체",
+    "data": "S*P*L-----*****",
+    "parent": "1",
+    "textEn": "Space launch vehicle"
+  },
+  {
+    "id": "6",
+    "text": "항공 항적",
+    "data": "S*A*------*****",
+    "parent": "0",
+    "textEn": "Air track"
+  },
+  {
+    "id": "7",
+    "text": "군용",
+    "data": "S*A*M-----*****",
+    "parent": "6",
+    "textEn": "Military"
+  },
+  {
+    "id": "8",
+    "text": "고정익기",
+    "data": "S*A*MF----*****",
+    "parent": "7",
+    "textEn": "Fixed wing"
+  },
+  {
+    "id": "9",
+    "text": "폭격기",
+    "data": "S*A*MFB---*****",
+    "parent": "8",
+    "textEn": "Bomber"
+  },
+  {
+    "id": "10",
+    "text": "전투기",
+    "data": "S*A*MFF---*****",
+    "parent": "8",
+    "textEn": "Fighter"
+  },
+  {
+    "id": "11",
+    "text": "요격기",
+    "data": "S*A*MFFI--*****",
+    "parent": "10",
+    "textEn": "Interceptor"
+  },
+  {
+    "id": "12",
+    "text": "훈련자",
+    "data": "S*A*MFT---*****",
+    "parent": "8",
+    "textEn": "Trainer"
+  },
+  {
+    "id": "13",
+    "text": "공격/타격",
+    "data": "S*A*MFA---*****",
+    "parent": "8",
+    "textEn": "Attack/Strike"
+  },
+  {
+    "id": "14",
+    "text": "V/스톨",
+    "data": "S*A*MFL---*****",
+    "parent": "8",
+    "textEn": "V/STOL"
+  },
+  {
+    "id": "15",
+    "text": "탱커",
+    "data": "S*A*MFK---*****",
+    "parent": "8",
+    "textEn": "Tanker"
+  },
+  {
+    "id": "16",
+    "text": "붐 전용",
+    "data": "S*A*MFKB--*****",
+    "parent": "15",
+    "textEn": "Boom-only"
+  },
+  {
+    "id": "17",
+    "text": "드로그 전용",
+    "data": "S*A*MFKD--*****",
+    "parent": "15",
+    "textEn": "Drogue-only"
+  },
+  {
+    "id": "18",
+    "text": "화물 공수(운송)",
+    "data": "S*A*MFC---*****",
+    "parent": "8",
+    "textEn": "Cargo airlift (TRANSPORT)"
+  },
+  {
+    "id": "19",
+    "text": "빛",
+    "data": "S*A*MFCL--*****",
+    "parent": "18",
+    "textEn": "Light"
+  },
+  {
+    "id": "20",
+    "text": "중간",
+    "data": "S*A*MFCM--*****",
+    "parent": "18",
+    "textEn": "Medium"
+  },
+  {
+    "id": "21",
+    "text": "무거운",
+    "data": "S*A*MFCH--*****",
+    "parent": "18",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "22",
+    "text": "전자대응책(ECM/재밍)",
+    "data": "S*A*MFJ---*****",
+    "parent": "8",
+    "textEn": "Electronic countermeasures (ECM/JAMMER)"
+  },
+  {
+    "id": "23",
+    "text": "의료 후송(MEDEVAC)",
+    "data": "S*A*MFO---*****",
+    "parent": "8",
+    "textEn": "Medical evacuation (MEDEVAC)"
+  },
+  {
+    "id": "24",
+    "text": "정찰",
+    "data": "S*A*MFR---*****",
+    "parent": "8",
+    "textEn": "Reconnaissance"
+  },
+  {
+    "id": "25",
+    "text": "공중조기경보(AEW)",
+    "data": "S*A*MFRW--*****",
+    "parent": "24",
+    "textEn": "Airborne early warning (AEW)"
+  },
+  {
+    "id": "26",
+    "text": "전자감시수단",
+    "data": "S*A*MFRZ--*****",
+    "parent": "24",
+    "textEn": "Electronic surveillance measures"
+  },
+  {
+    "id": "27",
+    "text": "사진",
+    "data": "S*A*MFRX--*****",
+    "parent": "24",
+    "textEn": "Photographic"
+  },
+  {
+    "id": "28",
+    "text": "순찰",
+    "data": "S*A*MFP---*****",
+    "parent": "8",
+    "textEn": "Patrol"
+  },
+  {
+    "id": "29",
+    "text": "대함전(ASUW)",
+    "data": "S*A*MFPN--*****",
+    "parent": "28",
+    "textEn": "Antisurface warfare (ASUW)"
+  },
+  {
+    "id": "30",
+    "text": "기뢰대항",
+    "data": "S*A*MFPM--*****",
+    "parent": "28",
+    "textEn": "Mine countermeasures"
+  },
+  {
+    "id": "31",
+    "text": "공익사업",
+    "data": "S*A*MFU---*****",
+    "parent": "8",
+    "textEn": "Utility"
+  },
+  {
+    "id": "32",
+    "text": "빛",
+    "data": "S*A*MFUL--*****",
+    "parent": "31",
+    "textEn": "Light"
+  },
+  {
+    "id": "33",
+    "text": "중간",
+    "data": "S*A*MFUM--*****",
+    "parent": "31",
+    "textEn": "Medium"
+  },
+  {
+    "id": "34",
+    "text": "무거운",
+    "data": "S*A*MFUH--*****",
+    "parent": "31",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "35",
+    "text": "통신",
+    "data": "S*A*MFY---*****",
+    "parent": "8",
+    "textEn": "Communications"
+  },
+  {
+    "id": "36",
+    "text": "전투수색구조(CSAR)",
+    "data": "S*A*MFH---*****",
+    "parent": "8",
+    "textEn": "Combat search and rescue (CSAR)"
+  },
+  {
+    "id": "37",
+    "text": "공수지휘소(C2)",
+    "data": "S*A*MFD---*****",
+    "parent": "8",
+    "textEn": "Airborne command post (C2)"
+  },
+  {
+    "id": "38",
+    "text": "드론(RPV/UAV)",
+    "data": "S*A*MFQ---*****",
+    "parent": "8",
+    "textEn": "Drone (RPV/UAV)"
+  },
+  {
+    "id": "39",
+    "text": "공격",
+    "data": "S*A*MFQA--*****",
+    "parent": "38",
+    "textEn": "Attack"
+  },
+  {
+    "id": "40",
+    "text": "폭격기",
+    "data": "S*A*MFQB--*****",
+    "parent": "38",
+    "textEn": "Bomber"
+  },
+  {
+    "id": "41",
+    "text": "화물",
+    "data": "S*A*MFQC--*****",
+    "parent": "38",
+    "textEn": "Cargo"
+  },
+  {
+    "id": "42",
+    "text": "공수지휘소",
+    "data": "S*A*MFQD--*****",
+    "parent": "38",
+    "textEn": "Airborne command post"
+  },
+  {
+    "id": "43",
+    "text": "전투기",
+    "data": "S*A*MFQF--*****",
+    "parent": "38",
+    "textEn": "Fighter"
+  },
+  {
+    "id": "44",
+    "text": "수색 및 구조(CSAR)",
+    "data": "S*A*MFQH--*****",
+    "parent": "38",
+    "textEn": "Search & rescue (CSAR)"
+  },
+  {
+    "id": "45",
+    "text": "전자대응책(재머)",
+    "data": "S*A*MFQJ--*****",
+    "parent": "38",
+    "textEn": "Electronic countermeasures (JAMMER)"
+  },
+  {
+    "id": "46",
+    "text": "탱커",
+    "data": "S*A*MFQK--*****",
+    "parent": "38",
+    "textEn": "Tanker"
+  },
+  {
+    "id": "47",
+    "text": "V/스톨",
+    "data": "S*A*MFQL--*****",
+    "parent": "38",
+    "textEn": "V/STOL"
+  },
+  {
+    "id": "48",
+    "text": "특수작전부대(SOF)",
+    "data": "S*A*MFQM--*****",
+    "parent": "38",
+    "textEn": "Special operations forces (SOF)"
+  },
+  {
+    "id": "49",
+    "text": "기뢰대항",
+    "data": "S*A*MFQI---****",
+    "parent": "38",
+    "textEn": "Mine countermeasures"
+  },
+  {
+    "id": "50",
+    "text": "대표면 전투(ASUW)",
+    "data": "S*A*MFQN--*****",
+    "parent": "38",
+    "textEn": "Antisurface warface (ASUW)"
+  },
+  {
+    "id": "51",
+    "text": "순찰",
+    "data": "S*A*MFQP--*****",
+    "parent": "38",
+    "textEn": "Patrol"
+  },
+  {
+    "id": "52",
+    "text": "정찰",
+    "data": "S*A*MFQR--*****",
+    "parent": "38",
+    "textEn": "Reconnaissance"
+  },
+  {
+    "id": "53",
+    "text": "공중조기경보(AEW)",
+    "data": "S*A*MFQRW-*****",
+    "parent": "52",
+    "textEn": "Airborne early warning (AEW)"
+  },
+  {
+    "id": "54",
+    "text": "전자감시수단",
+    "data": "S*A*MFQRZ-*****",
+    "parent": "52",
+    "textEn": "Electronic surveillance measures"
+  },
+  {
+    "id": "55",
+    "text": "사진",
+    "data": "S*A*MFQRX-*****",
+    "parent": "52",
+    "textEn": "Photographic"
+  },
+  {
+    "id": "56",
+    "text": "대잠수함전(ASW)",
+    "data": "S*A*MFQS--*****",
+    "parent": "38",
+    "textEn": "Antisubmarine warfare (ASW)"
+  },
+  {
+    "id": "57",
+    "text": "훈련자",
+    "data": "S*A*MFQT--*****",
+    "parent": "38",
+    "textEn": "Trainer"
+  },
+  {
+    "id": "58",
+    "text": "공익사업",
+    "data": "S*A*MFQU--*****",
+    "parent": "38",
+    "textEn": "Utility"
+  },
+  {
+    "id": "59",
+    "text": "통신",
+    "data": "S*A*MFQY--*****",
+    "parent": "38",
+    "textEn": "Communications"
+  },
+  {
+    "id": "60",
+    "text": "의무후송",
+    "data": "S*A*MFQO--*****",
+    "parent": "38",
+    "textEn": "Medevac"
+  },
+  {
+    "id": "61",
+    "text": "ASW(대잠수함전) 항공모함 기반",
+    "data": "S*A*MFS---*****",
+    "parent": "8",
+    "textEn": "Antisubmarine warfare (ASW) carrier based"
+  },
+  {
+    "id": "62",
+    "text": "특수작전부대(SOF)",
+    "data": "S*A*MFM---*****",
+    "parent": "8",
+    "textEn": "Special operations forces (SOF)"
+  },
+  {
+    "id": "63",
+    "text": "회전익기",
+    "data": "S*A*MH----*****",
+    "parent": "7",
+    "textEn": "Rotary wing"
+  },
+  {
+    "id": "64",
+    "text": "공격",
+    "data": "S*A*MHA---*****",
+    "parent": "63",
+    "textEn": "Attack"
+  },
+  {
+    "id": "65",
+    "text": "대잠수함전/MPA",
+    "data": "S*A*MHS---*****",
+    "parent": "63",
+    "textEn": "Antisubmarine warfare/MPA"
+  },
+  {
+    "id": "66",
+    "text": "공익사업",
+    "data": "S*A*MHU---*****",
+    "parent": "63",
+    "textEn": "Utility"
+  },
+  {
+    "id": "67",
+    "text": "빛",
+    "data": "S*A*MHUL--*****",
+    "parent": "66",
+    "textEn": "Light"
+  },
+  {
+    "id": "68",
+    "text": "중간",
+    "data": "S*A*MHUM--*****",
+    "parent": "66",
+    "textEn": "Medium"
+  },
+  {
+    "id": "69",
+    "text": "무거운",
+    "data": "S*A*MHUH--*****",
+    "parent": "66",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "70",
+    "text": "기뢰대항",
+    "data": "S*A*MHI---*****",
+    "parent": "66",
+    "textEn": "Mine countermeasures"
+  },
+  {
+    "id": "71",
+    "text": "전투수색구조(CSAR)",
+    "data": "S*A*MHH---*****",
+    "parent": "66",
+    "textEn": "Combat search and rescue (CSAR)"
+  },
+  {
+    "id": "72",
+    "text": "정찰",
+    "data": "S*A*MHR---*****",
+    "parent": "66",
+    "textEn": "Reconnaissance"
+  },
+  {
+    "id": "73",
+    "text": "드론(RPV/UAV)",
+    "data": "S*A*MHQ---*****",
+    "parent": "66",
+    "textEn": "Drone (RPV/UAV)"
+  },
+  {
+    "id": "74",
+    "text": "화물 공수(운송)",
+    "data": "S*A*MHC---*****",
+    "parent": "66",
+    "textEn": "Cargo airlift (TRANSPORT)"
+  },
+  {
+    "id": "75",
+    "text": "빛",
+    "data": "S*A*MHCL--*****",
+    "parent": "74",
+    "textEn": "Light"
+  },
+  {
+    "id": "76",
+    "text": "중간",
+    "data": "S*A*MHCM--*****",
+    "parent": "74",
+    "textEn": "Medium"
+  },
+  {
+    "id": "77",
+    "text": "무거운",
+    "data": "S*A*MHCH--*****",
+    "parent": "74",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "78",
+    "text": "훈련자",
+    "data": "S*A*MHT---*****",
+    "parent": "66",
+    "textEn": "Trainer"
+  },
+  {
+    "id": "79",
+    "text": "의무후송",
+    "data": "S*A*MHO---*****",
+    "parent": "66",
+    "textEn": "Medevac"
+  },
+  {
+    "id": "80",
+    "text": "특수작전부대(SOF)",
+    "data": "S*A*MHM---*****",
+    "parent": "66",
+    "textEn": "Special operations forces (SOF)"
+  },
+  {
+    "id": "81",
+    "text": "공수지휘소(C2)",
+    "data": "S*A*MHD---*****",
+    "parent": "66",
+    "textEn": "Airborne command post (C2)"
+  },
+  {
+    "id": "82",
+    "text": "탱커",
+    "data": "S*A*MHK---*****",
+    "parent": "66",
+    "textEn": "Tanker"
+  },
+  {
+    "id": "83",
+    "text": "전자대응책(ECM/재밍)",
+    "data": "S*A*MHJ---*****",
+    "parent": "66",
+    "textEn": "Electronic countermeasures (ECM/JAMMER)"
+  },
+  {
+    "id": "84",
+    "text": "공기보다 가벼움",
+    "data": "S*A*ML----*****",
+    "parent": "7",
+    "textEn": "Lighter than air"
+  },
+  {
+    "id": "85",
+    "text": "요일",
+    "data": "S*A*MV----*****",
+    "parent": "7",
+    "textEn": "VIP"
+  },
+  {
+    "id": "86",
+    "text": "호위",
+    "data": "S*A*ME----*****",
+    "parent": "7",
+    "textEn": "Escort"
+  },
+  {
+    "id": "87",
+    "text": "무기",
+    "data": "S*A*W-----*****",
+    "parent": "6",
+    "textEn": "Weapon"
+  },
+  {
+    "id": "88",
+    "text": "비행중인 미사일",
+    "data": "S*A*WM----*****",
+    "parent": "87",
+    "textEn": "Missile in flight"
+  },
+  {
+    "id": "89",
+    "text": "수상발사미사일",
+    "data": "S*A*WMS---*****",
+    "parent": "88",
+    "textEn": "Surface launched missile"
+  },
+  {
+    "id": "90",
+    "text": "지대지 미사일(SSM)",
+    "data": "S*A*WMSS--*****",
+    "parent": "89",
+    "textEn": "Surface to surface missile (SSM)"
+  },
+  {
+    "id": "91",
+    "text": "지대공 미사일(SAM)",
+    "data": "S*A*WMSA--*****",
+    "parent": "89",
+    "textEn": "Surface to air missile (SAM)"
+  },
+  {
+    "id": "92",
+    "text": "지대지하 미사일",
+    "data": "S*A*WMSU--*****",
+    "parent": "89",
+    "textEn": "Surface to subsurface missile"
+  },
+  {
+    "id": "93",
+    "text": "대탄도미사일(ABM)",
+    "data": "S*A*WMSB--*****",
+    "parent": "89",
+    "textEn": "Antiballistic missile (ABM)"
+  },
+  {
+    "id": "94",
+    "text": "공중 발사 미사일",
+    "data": "S*A*WMA---*****",
+    "parent": "88",
+    "textEn": "Air launched missile"
+  },
+  {
+    "id": "95",
+    "text": "공대지 미사일(ASM)",
+    "data": "S*A*WMAS--*****",
+    "parent": "94",
+    "textEn": "Air to surface missile (ASM)"
+  },
+  {
+    "id": "96",
+    "text": "공대공 미사일(AAM)",
+    "data": "S*A*WMAA--*****",
+    "parent": "94",
+    "textEn": "Air to air missile (AAM)"
+  },
+  {
+    "id": "97",
+    "text": "공대우주 미사일",
+    "data": "S*A*WMAP--*****",
+    "parent": "94",
+    "textEn": "Air to space missile"
+  },
+  {
+    "id": "98",
+    "text": "지하대지 미사일(S/SSM)",
+    "data": "S*A*WMU---*****",
+    "parent": "88",
+    "textEn": "Subsurface to surface missile (S/SSM)"
+  },
+  {
+    "id": "99",
+    "text": "순항미사일",
+    "data": "S*A*WMCM--*****",
+    "parent": "88",
+    "textEn": "Cruise missile"
+  },
+  {
+    "id": "100",
+    "text": "탄도미사일",
+    "data": "S*A*WMB---*****",
+    "parent": "88",
+    "textEn": "Ballistic missile"
+  },
+  {
+    "id": "101",
+    "text": "폭탄",
+    "data": "S*A*WB----*****",
+    "parent": "88",
+    "textEn": "Bomb"
+  },
+  {
+    "id": "102",
+    "text": "기만체",
+    "data": "S*A*WD----*****",
+    "parent": "87",
+    "textEn": "Decoy"
+  },
+  {
+    "id": "103",
+    "text": "민간",
+    "data": "S*A*C-----*****",
+    "parent": "6",
+    "textEn": "Civil"
+  },
+  {
+    "id": "104",
+    "text": "고정익기",
+    "data": "S*A*CF----*****",
+    "parent": "103",
+    "textEn": "Fixed wing"
+  },
+  {
+    "id": "105",
+    "text": "회전익기",
+    "data": "S*A*CH----*****",
+    "parent": "103",
+    "textEn": "Rotary wing"
+  },
+  {
+    "id": "106",
+    "text": "공기보다 가벼움",
+    "data": "S*A*CL----*****",
+    "parent": "103",
+    "textEn": "Lighter than air"
+  },
+  {
+    "id": "107",
+    "text": "지상 항적",
+    "data": "S*G*------*****",
+    "parent": "0",
+    "textEn": "Ground track"
+  },
+  {
+    "id": "108",
+    "text": "부대",
+    "data": "S*G*U-----*****",
+    "parent": "107",
+    "textEn": "Unit"
+  },
+  {
+    "id": "109",
+    "text": "전투",
+    "data": "S*G*UC----*****",
+    "parent": "108",
+    "textEn": "Combat"
+  },
+  {
+    "id": "110",
+    "text": "방공",
+    "data": "S*G*UCD---*****",
+    "parent": "109",
+    "textEn": "Air defense"
+  },
+  {
+    "id": "111",
+    "text": "단거리",
+    "data": "S*G*UCDS--*****",
+    "parent": "110",
+    "textEn": "Short range"
+  },
+  {
+    "id": "112",
+    "text": "챠파랄",
+    "data": "S*G*UCDSC-*****",
+    "parent": "111",
+    "textEn": "Chaparral"
+  },
+  {
+    "id": "113",
+    "text": "찌르는 것",
+    "data": "S*G*UCDSS-*****",
+    "parent": "111",
+    "textEn": "Stinger"
+  },
+  {
+    "id": "114",
+    "text": "불카누스",
+    "data": "S*G*UCDSV-*****",
+    "parent": "111",
+    "textEn": "Vulcan"
+  },
+  {
+    "id": "115",
+    "text": "미사일",
+    "data": "S*G*UCDM--*****",
+    "parent": "110",
+    "textEn": "Missile"
+  },
+  {
+    "id": "116",
+    "text": "빛",
+    "data": "S*G*UCDML-*****",
+    "parent": "115",
+    "textEn": "Light"
+  },
+  {
+    "id": "117",
+    "text": "전동식(어벤저)",
+    "data": "S*G*UCDMLA*****",
+    "parent": "116",
+    "textEn": "Motorized (AVENGER)"
+  },
+  {
+    "id": "118",
+    "text": "중간",
+    "data": "S*G*UCDMM-*****",
+    "parent": "115",
+    "textEn": "Medium"
+  },
+  {
+    "id": "119",
+    "text": "무거운",
+    "data": "S*G*UCDMH-*****",
+    "parent": "115",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "120",
+    "text": "H/MAD",
+    "data": "S*G*UCDH--*****",
+    "parent": "115",
+    "textEn": "H/MAD"
+  },
+  {
+    "id": "121",
+    "text": "매",
+    "data": "S*G*UCDHH-*****",
+    "parent": "120",
+    "textEn": "Hawk"
+  },
+  {
+    "id": "122",
+    "text": "애국자",
+    "data": "S*G*UCDHP-*****",
+    "parent": "120",
+    "textEn": "Patriot"
+  },
+  {
+    "id": "123",
+    "text": "건 유닛",
+    "data": "S*G*UCDG--*****",
+    "parent": "110",
+    "textEn": "Gun unit"
+  },
+  {
+    "id": "124",
+    "text": "혼성",
+    "data": "S*G*UCDC--*****",
+    "parent": "110",
+    "textEn": "Composite"
+  },
+  {
+    "id": "125",
+    "text": "타겟팅 단위",
+    "data": "S*G*UCDT--*****",
+    "parent": "110",
+    "textEn": "Targeting unit"
+  },
+  {
+    "id": "126",
+    "text": "전구미사일방어부대",
+    "data": "S*G*UCDO--*****",
+    "parent": "110",
+    "textEn": "Theater missile defense unit"
+  },
+  {
+    "id": "127",
+    "text": "기갑",
+    "data": "S*G*UCA---*****",
+    "parent": "109",
+    "textEn": "Armor"
+  },
+  {
+    "id": "128",
+    "text": "추적됨",
+    "data": "S*G*UCAT--*****",
+    "parent": "127",
+    "textEn": "Tracked"
+  },
+  {
+    "id": "129",
+    "text": "공수",
+    "data": "S*G*UCATA-*****",
+    "parent": "128",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "130",
+    "text": "상륙",
+    "data": "S*G*UCATW-*****",
+    "parent": "128",
+    "textEn": "Amphibious"
+  },
+  {
+    "id": "131",
+    "text": "회복",
+    "data": "S*G*UCATWR*****",
+    "parent": "130",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "132",
+    "text": "빛",
+    "data": "S*G*UCATL-*****",
+    "parent": "128",
+    "textEn": "Light"
+  },
+  {
+    "id": "133",
+    "text": "중간",
+    "data": "S*G*UCATM-*****",
+    "parent": "128",
+    "textEn": "Medium"
+  },
+  {
+    "id": "134",
+    "text": "무거운",
+    "data": "S*G*UCATH-*****",
+    "parent": "128",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "135",
+    "text": "회복",
+    "data": "S*G*UCATR-*****",
+    "parent": "128",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "136",
+    "text": "바퀴 달린",
+    "data": "S*G*UCAW--*****",
+    "parent": "127",
+    "textEn": "Wheeled"
+  },
+  {
+    "id": "137",
+    "text": "공중강습",
+    "data": "S*G*UCAWS-*****",
+    "parent": "136",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "138",
+    "text": "공수",
+    "data": "S*G*UCAWA-*****",
+    "parent": "136",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "139",
+    "text": "상륙",
+    "data": "S*G*UCAWW-*****",
+    "parent": "136",
+    "textEn": "Amphibious"
+  },
+  {
+    "id": "140",
+    "text": "회복",
+    "data": "S*G*UCAWWR*****",
+    "parent": "139",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "141",
+    "text": "빛",
+    "data": "S*G*UCAWL-*****",
+    "parent": "136",
+    "textEn": "Light"
+  },
+  {
+    "id": "142",
+    "text": "중간",
+    "data": "S*G*UCAWM-*****",
+    "parent": "136",
+    "textEn": "Medium"
+  },
+  {
+    "id": "143",
+    "text": "무거운",
+    "data": "S*G*UCAWH-*****",
+    "parent": "136",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "144",
+    "text": "회복",
+    "data": "S*G*UCAWR-*****",
+    "parent": "136",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "145",
+    "text": "대장갑",
+    "data": "S*G*UCAA--*****",
+    "parent": "109",
+    "textEn": "Antiarmor"
+  },
+  {
+    "id": "146",
+    "text": "하차",
+    "data": "S*G*UCAAD-*****",
+    "parent": "145",
+    "textEn": "Dismounted"
+  },
+  {
+    "id": "147",
+    "text": "빛",
+    "data": "S*G*UCAAL-*****",
+    "parent": "145",
+    "textEn": "Light"
+  },
+  {
+    "id": "148",
+    "text": "공수",
+    "data": "S*G*UCAAM-*****",
+    "parent": "145",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "149",
+    "text": "공중강습",
+    "data": "S*G*UCAAS-*****",
+    "parent": "145",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "150",
+    "text": "산",
+    "data": "S*G*UCAAU-*****",
+    "parent": "145",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "151",
+    "text": "북극",
+    "data": "S*G*UCAAC-*****",
+    "parent": "145",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "152",
+    "text": "기갑",
+    "data": "S*G*UCAAA-*****",
+    "parent": "145",
+    "textEn": "Armored"
+  },
+  {
+    "id": "153",
+    "text": "추적됨",
+    "data": "S*G*UCAAAT*****",
+    "parent": "152",
+    "textEn": "Tracked"
+  },
+  {
+    "id": "154",
+    "text": "바퀴 달린",
+    "data": "S*G*UCAAAW*****",
+    "parent": "152",
+    "textEn": "Wheeled"
+  },
+  {
+    "id": "155",
+    "text": "공중강습",
+    "data": "S*G*UCAAAS*****",
+    "parent": "152",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "156",
+    "text": "전동식",
+    "data": "S*G*UCAAO-*****",
+    "parent": "145",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "157",
+    "text": "공중강습",
+    "data": "S*G*UCAAOS*****",
+    "parent": "156",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "158",
+    "text": "항공",
+    "data": "S*G*UCV---*****",
+    "parent": "109",
+    "textEn": "Aviation"
+  },
+  {
+    "id": "159",
+    "text": "고정익기",
+    "data": "S*G*UCVF--*****",
+    "parent": "158",
+    "textEn": "Fixed wing"
+  },
+  {
+    "id": "160",
+    "text": "공익사업",
+    "data": "S*G*UCVFU-*****",
+    "parent": "159",
+    "textEn": "Utility"
+  },
+  {
+    "id": "161",
+    "text": "공격",
+    "data": "S*G*UCVFA-*****",
+    "parent": "159",
+    "textEn": "Attack"
+  },
+  {
+    "id": "162",
+    "text": "정찰",
+    "data": "S*G*UCVFR-*****",
+    "parent": "159",
+    "textEn": "Recon"
+  },
+  {
+    "id": "163",
+    "text": "회전익기",
+    "data": "S*G*UCVR--*****",
+    "parent": "158",
+    "textEn": "Rotary wing"
+  },
+  {
+    "id": "164",
+    "text": "공격",
+    "data": "S*G*UCVRA-*****",
+    "parent": "163",
+    "textEn": "Attack"
+  },
+  {
+    "id": "165",
+    "text": "스카우트",
+    "data": "S*G*UCVRS-*****",
+    "parent": "163",
+    "textEn": "Scout"
+  },
+  {
+    "id": "166",
+    "text": "대잠수함전",
+    "data": "S*G*UCVRW-*****",
+    "parent": "163",
+    "textEn": "Antisubmarine warfare"
+  },
+  {
+    "id": "167",
+    "text": "공익사업",
+    "data": "S*G*UCVRU-*****",
+    "parent": "163",
+    "textEn": "Utility"
+  },
+  {
+    "id": "168",
+    "text": "빛",
+    "data": "S*G*UCVRUL*****",
+    "parent": "167",
+    "textEn": "Light"
+  },
+  {
+    "id": "169",
+    "text": "중간",
+    "data": "S*G*UCVRUM*****",
+    "parent": "167",
+    "textEn": "Medium"
+  },
+  {
+    "id": "170",
+    "text": "무거운",
+    "data": "S*G*UCVRUH*****",
+    "parent": "167",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "171",
+    "text": "C2",
+    "data": "S*G*UCVRUC*****",
+    "parent": "163",
+    "textEn": "C2"
+  },
+  {
+    "id": "172",
+    "text": "의무후송",
+    "data": "S*G*UCVRUE*****",
+    "parent": "163",
+    "textEn": "Medevac"
+  },
+  {
+    "id": "173",
+    "text": "기뢰대항",
+    "data": "S*G*UCVRM-*****",
+    "parent": "163",
+    "textEn": "Mine countermeasure"
+  },
+  {
+    "id": "174",
+    "text": "수색 및 구조",
+    "data": "S*G*UCVS--*****",
+    "parent": "158",
+    "textEn": "Search and rescue"
+  },
+  {
+    "id": "175",
+    "text": "혼성",
+    "data": "S*G*UCVC--*****",
+    "parent": "158",
+    "textEn": "Composite"
+  },
+  {
+    "id": "176",
+    "text": "V/스톨",
+    "data": "S*G*UCVV--*****",
+    "parent": "158",
+    "textEn": "V/STOL"
+  },
+  {
+    "id": "177",
+    "text": "무인항공기",
+    "data": "S*G*UCVU--*****",
+    "parent": "158",
+    "textEn": "Unmanned aircraft"
+  },
+  {
+    "id": "178",
+    "text": "고정익기",
+    "data": "S*G*UCVUF-*****",
+    "parent": "177",
+    "textEn": "Fixed wing"
+  },
+  {
+    "id": "179",
+    "text": "회전익기",
+    "data": "S*G*UCVUR-*****",
+    "parent": "177",
+    "textEn": "Rotary wing"
+  },
+  {
+    "id": "180",
+    "text": "보병",
+    "data": "S*G*UCI---*****",
+    "parent": "109",
+    "textEn": "Infantry"
+  },
+  {
+    "id": "181",
+    "text": "빛",
+    "data": "S*G*UCIL--*****",
+    "parent": "180",
+    "textEn": "Light"
+  },
+  {
+    "id": "182",
+    "text": "전동식",
+    "data": "S*G*UCIM--*****",
+    "parent": "180",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "183",
+    "text": "산",
+    "data": "S*G*UCIO--*****",
+    "parent": "180",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "184",
+    "text": "공수",
+    "data": "S*G*UCIA--*****",
+    "parent": "180",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "185",
+    "text": "공중강습",
+    "data": "S*G*UCIS--*****",
+    "parent": "180",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "186",
+    "text": "기계화",
+    "data": "S*G*UCIZ--*****",
+    "parent": "180",
+    "textEn": "Mechanized"
+  },
+  {
+    "id": "187",
+    "text": "해군",
+    "data": "S*G*UCIN--*****",
+    "parent": "180",
+    "textEn": "Naval"
+  },
+  {
+    "id": "188",
+    "text": "보병전투차량",
+    "data": "S*G*UCII--*****",
+    "parent": "180",
+    "textEn": "Infantry fighting vehicle"
+  },
+  {
+    "id": "189",
+    "text": "북극",
+    "data": "S*G*UCIC--*****",
+    "parent": "180",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "190",
+    "text": "공병",
+    "data": "S*G*UCE---*****",
+    "parent": "109",
+    "textEn": "Engineer"
+  },
+  {
+    "id": "191",
+    "text": "전투",
+    "data": "S*G*UCEC--*****",
+    "parent": "190",
+    "textEn": "Combat"
+  },
+  {
+    "id": "192",
+    "text": "공중강습",
+    "data": "S*G*UCECS-*****",
+    "parent": "191",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "193",
+    "text": "공수",
+    "data": "S*G*UCECA-*****",
+    "parent": "191",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "194",
+    "text": "북극",
+    "data": "S*G*UCECC-*****",
+    "parent": "191",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "195",
+    "text": "빛(공병)",
+    "data": "S*G*UCECL-*****",
+    "parent": "191",
+    "textEn": "Light (sapper)"
+  },
+  {
+    "id": "196",
+    "text": "중간",
+    "data": "S*G*UCECM-*****",
+    "parent": "191",
+    "textEn": "Medium"
+  },
+  {
+    "id": "197",
+    "text": "무거운",
+    "data": "S*G*UCECH-*****",
+    "parent": "191",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "198",
+    "text": "기계화(트랙)",
+    "data": "S*G*UCECT-*****",
+    "parent": "191",
+    "textEn": "Mechanized (track)"
+  },
+  {
+    "id": "199",
+    "text": "전동식",
+    "data": "S*G*UCECW-*****",
+    "parent": "191",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "200",
+    "text": "산",
+    "data": "S*G*UCECO-*****",
+    "parent": "191",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "201",
+    "text": "정찰",
+    "data": "S*G*UCECR-*****",
+    "parent": "191",
+    "textEn": "Recon"
+  },
+  {
+    "id": "202",
+    "text": "건설",
+    "data": "S*G*UCEN--*****",
+    "parent": "190",
+    "textEn": "Construction"
+  },
+  {
+    "id": "203",
+    "text": "해군",
+    "data": "S*G*UCENN-*****",
+    "parent": "202",
+    "textEn": "Naval"
+  },
+  {
+    "id": "204",
+    "text": "야전포병",
+    "data": "S*G*UCF---*****",
+    "parent": "109",
+    "textEn": "Field artillery"
+  },
+  {
+    "id": "205",
+    "text": "곡사포/총",
+    "data": "S*G*UCFH--*****",
+    "parent": "204",
+    "textEn": "Howitzer/gun"
+  },
+  {
+    "id": "206",
+    "text": "자주식",
+    "data": "S*G*UCFHE-*****",
+    "parent": "205",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "207",
+    "text": "공중강습",
+    "data": "S*G*UCFHS-*****",
+    "parent": "205",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "208",
+    "text": "공수",
+    "data": "S*G*UCFHA-*****",
+    "parent": "205",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "209",
+    "text": "북극",
+    "data": "S*G*UCFHC-*****",
+    "parent": "205",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "210",
+    "text": "산",
+    "data": "S*G*UCFHO-*****",
+    "parent": "205",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "211",
+    "text": "빛",
+    "data": "S*G*UCFHL-*****",
+    "parent": "205",
+    "textEn": "Light"
+  },
+  {
+    "id": "212",
+    "text": "중간",
+    "data": "S*G*UCFHM-*****",
+    "parent": "205",
+    "textEn": "Medium"
+  },
+  {
+    "id": "213",
+    "text": "무거운",
+    "data": "S*G*UCFHH-*****",
+    "parent": "205",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "214",
+    "text": "상륙",
+    "data": "S*G*UCFHX-*****",
+    "parent": "205",
+    "textEn": "Amphibious"
+  },
+  {
+    "id": "215",
+    "text": "로켓",
+    "data": "S*G*UCFR--*****",
+    "parent": "204",
+    "textEn": "Rocket"
+  },
+  {
+    "id": "216",
+    "text": "단일 로켓 발사기",
+    "data": "S*G*UCFRS-*****",
+    "parent": "215",
+    "textEn": "Single rocket launcher"
+  },
+  {
+    "id": "217",
+    "text": "단일 로켓 자체 추진",
+    "data": "S*G*UCFRSS*****",
+    "parent": "216",
+    "textEn": "Single rocket self-propelled"
+  },
+  {
+    "id": "218",
+    "text": "단일 로켓 트럭",
+    "data": "S*G*UCFRSR*****",
+    "parent": "216",
+    "textEn": "Single rocket truck"
+  },
+  {
+    "id": "219",
+    "text": "단일 로켓 견인",
+    "data": "S*G*UCFRST*****",
+    "parent": "216",
+    "textEn": "Single rocket towed"
+  },
+  {
+    "id": "220",
+    "text": "다연장로켓발사기",
+    "data": "S*G*UCFRM-*****",
+    "parent": "215",
+    "textEn": "Multiple rocket launcher"
+  },
+  {
+    "id": "221",
+    "text": "다중 로켓 자체 추진",
+    "data": "S*G*UCFRMS*****",
+    "parent": "220",
+    "textEn": "Multiple rocket self-propelled"
+  },
+  {
+    "id": "222",
+    "text": "다중 로켓 트럭",
+    "data": "S*G*UCFRMR*****",
+    "parent": "220",
+    "textEn": "Multiple rocket truck"
+  },
+  {
+    "id": "223",
+    "text": "다중 로켓 견인",
+    "data": "S*G*UCFRMT*****",
+    "parent": "220",
+    "textEn": "Multiple rocket towed"
+  },
+  {
+    "id": "224",
+    "text": "목표 획득",
+    "data": "S*G*UCFT--*****",
+    "parent": "204",
+    "textEn": "Target acquisition"
+  },
+  {
+    "id": "225",
+    "text": "레이더",
+    "data": "S*G*UCFTR-*****",
+    "parent": "224",
+    "textEn": "Radar"
+  },
+  {
+    "id": "226",
+    "text": "소리",
+    "data": "S*G*UCFTS-*****",
+    "parent": "224",
+    "textEn": "Sound"
+  },
+  {
+    "id": "227",
+    "text": "플래시(광학)",
+    "data": "S*G*UCFTF-*****",
+    "parent": "224",
+    "textEn": "Flash (optical)"
+  },
+  {
+    "id": "228",
+    "text": "콜트/주먹",
+    "data": "S*G*UCFTC-*****",
+    "parent": "224",
+    "textEn": "Colt/fist"
+  },
+  {
+    "id": "229",
+    "text": "하차",
+    "data": "S*G*UCFTCD*****",
+    "parent": "228",
+    "textEn": "Dismounted"
+  },
+  {
+    "id": "230",
+    "text": "추적됨",
+    "data": "S*G*UCFTCM*****",
+    "parent": "228",
+    "textEn": "Tracked"
+  },
+  {
+    "id": "231",
+    "text": "앵글리코",
+    "data": "S*G*UCFTA-*****",
+    "parent": "224",
+    "textEn": "Anglico"
+  },
+  {
+    "id": "232",
+    "text": "박격포",
+    "data": "S*G*UCFM--*****",
+    "parent": "204",
+    "textEn": "Mortar"
+  },
+  {
+    "id": "233",
+    "text": "자체 추진 추적",
+    "data": "S*G*UCFMS-*****",
+    "parent": "232",
+    "textEn": "Self-propelled tracked"
+  },
+  {
+    "id": "234",
+    "text": "자체 추진 바퀴",
+    "data": "S*G*UCFMW-*****",
+    "parent": "232",
+    "textEn": "Self-propelled wheeled"
+  },
+  {
+    "id": "235",
+    "text": "견인됨",
+    "data": "S*G*UCFMT-*****",
+    "parent": "232",
+    "textEn": "Towed"
+  },
+  {
+    "id": "236",
+    "text": "공수",
+    "data": "S*G*UCFMTA*****",
+    "parent": "235",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "237",
+    "text": "공중강습",
+    "data": "S*G*UCFMTS*****",
+    "parent": "235",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "238",
+    "text": "북극",
+    "data": "S*G*UCFMTC*****",
+    "parent": "235",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "239",
+    "text": "산",
+    "data": "S*G*UCFMTO*****",
+    "parent": "235",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "240",
+    "text": "상륙",
+    "data": "S*G*UCFML-*****",
+    "parent": "232",
+    "textEn": "Amphibious"
+  },
+  {
+    "id": "241",
+    "text": "포병 측지",
+    "data": "S*G*UCFS--*****",
+    "parent": "204",
+    "textEn": "Artillery survey"
+  },
+  {
+    "id": "242",
+    "text": "공중강습",
+    "data": "S*G*UCFSS-*****",
+    "parent": "241",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "243",
+    "text": "공수",
+    "data": "S*G*UCFSA-*****",
+    "parent": "241",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "244",
+    "text": "빛",
+    "data": "S*G*UCFSL-*****",
+    "parent": "241",
+    "textEn": "Light"
+  },
+  {
+    "id": "245",
+    "text": "산",
+    "data": "S*G*UCFSO-*****",
+    "parent": "241",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "246",
+    "text": "기상",
+    "data": "S*G*UCFO--*****",
+    "parent": "204",
+    "textEn": "Meteorological"
+  },
+  {
+    "id": "247",
+    "text": "공중강습",
+    "data": "S*G*UCFOS-*****",
+    "parent": "246",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "248",
+    "text": "공수",
+    "data": "S*G*UCFOA-*****",
+    "parent": "246",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "249",
+    "text": "빛",
+    "data": "S*G*UCFOL-*****",
+    "parent": "246",
+    "textEn": "Light"
+  },
+  {
+    "id": "250",
+    "text": "산",
+    "data": "S*G*UCFOO-*****",
+    "parent": "246",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "251",
+    "text": "정찰",
+    "data": "S*G*UCR---*****",
+    "parent": "109",
+    "textEn": "Reconnaissance"
+  },
+  {
+    "id": "252",
+    "text": "말",
+    "data": "S*G*UCRH--*****",
+    "parent": "251",
+    "textEn": "Horse"
+  },
+  {
+    "id": "253",
+    "text": "기병",
+    "data": "S*G*UCRV--*****",
+    "parent": "251",
+    "textEn": "Cavalry"
+  },
+  {
+    "id": "254",
+    "text": "기갑",
+    "data": "S*G*UCRVA-*****",
+    "parent": "253",
+    "textEn": "Armored"
+  },
+  {
+    "id": "255",
+    "text": "전동식",
+    "data": "S*G*UCRVM-*****",
+    "parent": "253",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "256",
+    "text": "지상",
+    "data": "S*G*UCRVG-*****",
+    "parent": "253",
+    "textEn": "Ground"
+  },
+  {
+    "id": "257",
+    "text": "공중",
+    "data": "S*G*UCRVO-*****",
+    "parent": "253",
+    "textEn": "Air"
+  },
+  {
+    "id": "258",
+    "text": "북극",
+    "data": "S*G*UCRC--*****",
+    "parent": "251",
+    "textEn": "Arctic"
+  },
+  {
+    "id": "259",
+    "text": "공중강습",
+    "data": "S*G*UCRS--*****",
+    "parent": "251",
+    "textEn": "Air assault"
+  },
+  {
+    "id": "260",
+    "text": "공수",
+    "data": "S*G*UCRA--*****",
+    "parent": "251",
+    "textEn": "Airborne"
+  },
+  {
+    "id": "261",
+    "text": "산",
+    "data": "S*G*UCRO--*****",
+    "parent": "251",
+    "textEn": "Mountain"
+  },
+  {
+    "id": "262",
+    "text": "빛",
+    "data": "S*G*UCRL--*****",
+    "parent": "251",
+    "textEn": "Light"
+  },
+  {
+    "id": "263",
+    "text": "선박",
+    "data": "S*G*UCRR--*****",
+    "parent": "251",
+    "textEn": "Marine"
+  },
+  {
+    "id": "264",
+    "text": "사단",
+    "data": "S*G*UCRRD-*****",
+    "parent": "263",
+    "textEn": "Division"
+  },
+  {
+    "id": "265",
+    "text": "부대",
+    "data": "S*G*UCRRF-*****",
+    "parent": "263",
+    "textEn": "Force"
+  },
+  {
+    "id": "266",
+    "text": "경장갑 정찰",
+    "data": "S*G*UCRRL-*****",
+    "parent": "263",
+    "textEn": "Light armored reconnaissance"
+  },
+  {
+    "id": "267",
+    "text": "장거리 감시(LRS)",
+    "data": "S*G*UCRX--*****",
+    "parent": "251",
+    "textEn": "Long range surveillance (LRS)"
+  },
+  {
+    "id": "268",
+    "text": "미사일(SURF-SURF)",
+    "data": "S*G*UCM---*****",
+    "parent": "109",
+    "textEn": "Missile (SURF-SURF)"
+  },
+  {
+    "id": "269",
+    "text": "전술적",
+    "data": "S*G*UCMT--*****",
+    "parent": "268",
+    "textEn": "Tactical"
+  },
+  {
+    "id": "270",
+    "text": "전략적",
+    "data": "S*G*UCMS--*****",
+    "parent": "268",
+    "textEn": "Strategic"
+  },
+  {
+    "id": "271",
+    "text": "내부 보안군",
+    "data": "S*G*UCS---*****",
+    "parent": "109",
+    "textEn": "Internal security forces"
+  },
+  {
+    "id": "272",
+    "text": "강의",
+    "data": "S*G*UCSW--*****",
+    "parent": "271",
+    "textEn": "Riverine"
+  },
+  {
+    "id": "273",
+    "text": "지상",
+    "data": "S*G*UCSG--*****",
+    "parent": "271",
+    "textEn": "Ground"
+  },
+  {
+    "id": "274",
+    "text": "하차",
+    "data": "S*G*UCSGD-*****",
+    "parent": "273",
+    "textEn": "Dismounted"
+  },
+  {
+    "id": "275",
+    "text": "전동식",
+    "data": "S*G*UCSGM-*****",
+    "parent": "273",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "276",
+    "text": "기계화",
+    "data": "S*G*UCSGA-*****",
+    "parent": "273",
+    "textEn": "Mechanized"
+  },
+  {
+    "id": "277",
+    "text": "바퀴 달린 기계화",
+    "data": "S*G*UCSM--*****",
+    "parent": "271",
+    "textEn": "Wheeled mechanized"
+  },
+  {
+    "id": "278",
+    "text": "철도",
+    "data": "S*G*UCSR--*****",
+    "parent": "271",
+    "textEn": "Railroad"
+  },
+  {
+    "id": "279",
+    "text": "항공",
+    "data": "S*G*UCSA--*****",
+    "parent": "271",
+    "textEn": "Aviation"
+  },
+  {
+    "id": "280",
+    "text": "전투지원",
+    "data": "S*G*UU----*****",
+    "parent": "108",
+    "textEn": "Combat support"
+  },
+  {
+    "id": "281",
+    "text": "화생방(CBRN)",
+    "data": "S*G*UUA---*****",
+    "parent": "280",
+    "textEn": "CBRN"
+  },
+  {
+    "id": "282",
+    "text": "화학",
+    "data": "S*G*UUAC--*****",
+    "parent": "281",
+    "textEn": "Chemical"
+  },
+  {
+    "id": "283",
+    "text": "연기/감소",
+    "data": "S*G*UUACC-*****",
+    "parent": "282",
+    "textEn": "Smoke/decon"
+  },
+  {
+    "id": "284",
+    "text": "기계화",
+    "data": "S*G*UUACCK*****",
+    "parent": "283",
+    "textEn": "Mechanized"
+  },
+  {
+    "id": "285",
+    "text": "전동식",
+    "data": "S*G*UUACCM*****",
+    "parent": "283",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "286",
+    "text": "연기",
+    "data": "S*G*UUACS-*****",
+    "parent": "282",
+    "textEn": "Smoke"
+  },
+  {
+    "id": "287",
+    "text": "전동식",
+    "data": "S*G*UUACSM*****",
+    "parent": "286",
+    "textEn": "Motorized"
+  },
+  {
+    "id": "288",
+    "text": "기갑",
+    "data": "S*G*UUACSA*****",
+    "parent": "286",
+    "textEn": "Armor"
+  },
+  {
+    "id": "289",
+    "text": "정찰",
+    "data": "S*G*UUACR-*****",
+    "parent": "286",
+    "textEn": "Recon"
+  },
+  {
+    "id": "290",
+    "text": "바퀴 달린 장갑차",
+    "data": "S*G*UUACRW*****",
+    "parent": "289",
+    "textEn": "Wheeled armored vehicle"
+  },
+  {
+    "id": "291",
+    "text": "바퀴 달린 장갑차 정찰",
+    "data": "S*G*UUACRS*****",
+    "parent": "289",
+    "textEn": "Wheeled armored vehicle reconnaissance"
+  },
+  {
+    "id": "292",
+    "text": "핵",
+    "data": "S*G*UUAN--*****",
+    "parent": "281",
+    "textEn": "Nuclear"
+  },
+  {
+    "id": "293",
+    "text": "생물학",
+    "data": "S*G*UUAB--*****",
+    "parent": "281",
+    "textEn": "Biological"
+  },
+  {
+    "id": "294",
+    "text": "정찰장비 장착",
+    "data": "S*G*UUABR-*****",
+    "parent": "293",
+    "textEn": "Recon equipped"
+  },
+  {
+    "id": "295",
+    "text": "오염 제거",
+    "data": "S*G*UUAD--*****",
+    "parent": "281",
+    "textEn": "Decontamination"
+  },
+  {
+    "id": "296",
+    "text": "군사정보",
+    "data": "S*G*UUM---*****",
+    "parent": "280",
+    "textEn": "Military intelligence"
+  },
+  {
+    "id": "297",
+    "text": "공중정보 활용",
+    "data": "S*G*UUMA--*****",
+    "parent": "296",
+    "textEn": "Aerial exploitation"
+  },
+  {
+    "id": "298",
+    "text": "신호정보(SIGINT)",
+    "data": "S*G*UUMS--*****",
+    "parent": "296",
+    "textEn": "Signal intelligence (SIGINT)"
+  },
+  {
+    "id": "299",
+    "text": "전자전",
+    "data": "S*G*UUMSE-*****",
+    "parent": "298",
+    "textEn": "Electronic warfare"
+  },
+  {
+    "id": "300",
+    "text": "장갑차륜차량",
+    "data": "S*G*UUMSEA*****",
+    "parent": "299",
+    "textEn": "Armored wheeled vehicle"
+  },
+  {
+    "id": "301",
+    "text": "방향탐지",
+    "data": "S*G*UUMSED*****",
+    "parent": "299",
+    "textEn": "Direction finding"
+  },
+  {
+    "id": "302",
+    "text": "인터셉트",
+    "data": "S*G*UUMSEI*****",
+    "parent": "299",
+    "textEn": "Intercept"
+  },
+  {
+    "id": "303",
+    "text": "방해",
+    "data": "S*G*UUMSEJ*****",
+    "parent": "299",
+    "textEn": "Jamming"
+  },
+  {
+    "id": "304",
+    "text": "극장",
+    "data": "S*G*UUMSET*****",
+    "parent": "299",
+    "textEn": "Theater"
+  },
+  {
+    "id": "305",
+    "text": "군단",
+    "data": "S*G*UUMSEC*****",
+    "parent": "299",
+    "textEn": "Corps"
+  },
+  {
+    "id": "306",
+    "text": "방첩",
+    "data": "S*G*UUMC--*****",
+    "parent": "296",
+    "textEn": "Counterintelligence"
+  },
+  {
+    "id": "307",
+    "text": "감시",
+    "data": "S*G*UUMR--*****",
+    "parent": "296",
+    "textEn": "Surveillance"
+  },
+  {
+    "id": "308",
+    "text": "지상 감시 레이더",
+    "data": "S*G*UUMRG-*****",
+    "parent": "307",
+    "textEn": "Ground surveillance radar"
+  },
+  {
+    "id": "309",
+    "text": "감지기",
+    "data": "S*G*UUMRS-*****",
+    "parent": "307",
+    "textEn": "Sensor"
+  },
+  {
+    "id": "310",
+    "text": "SCM",
+    "data": "S*G*UUMRSS*****",
+    "parent": "309",
+    "textEn": "SCM"
+  },
+  {
+    "id": "311",
+    "text": "지상국 모듈",
+    "data": "S*G*UUMRX-*****",
+    "parent": "307",
+    "textEn": "Ground station module"
+  },
+  {
+    "id": "312",
+    "text": "기상",
+    "data": "S*G*UUMMO-*****",
+    "parent": "307",
+    "textEn": "Meteorological"
+  },
+  {
+    "id": "313",
+    "text": "운영",
+    "data": "S*G*UUMO--*****",
+    "parent": "296",
+    "textEn": "Operations"
+  },
+  {
+    "id": "314",
+    "text": "전술적 악용",
+    "data": "S*G*UUMT--*****",
+    "parent": "296",
+    "textEn": "Tactical exploit"
+  },
+  {
+    "id": "315",
+    "text": "질문",
+    "data": "S*G*UUMQ--*****",
+    "parent": "296",
+    "textEn": "Interrogation"
+  },
+  {
+    "id": "316",
+    "text": "공동정보센터",
+    "data": "S*G*UUMJ--*****",
+    "parent": "296",
+    "textEn": "Joint intelligence center"
+  },
+  {
+    "id": "317",
+    "text": "법집행부대",
+    "data": "S*G*UUL---*****",
+    "parent": "280",
+    "textEn": "Law enforcement unit"
+  },
+  {
+    "id": "318",
+    "text": "해안 순찰",
+    "data": "S*G*UULS--*****",
+    "parent": "317",
+    "textEn": "Shore patrol"
+  },
+  {
+    "id": "319",
+    "text": "군사경찰",
+    "data": "S*G*UULM--*****",
+    "parent": "317",
+    "textEn": "Military police"
+  },
+  {
+    "id": "320",
+    "text": "민간 법 집행",
+    "data": "S*G*UULC--*****",
+    "parent": "317",
+    "textEn": "Civilian law enforcement"
+  },
+  {
+    "id": "321",
+    "text": "보안경찰(공중)",
+    "data": "S*G*UULF--*****",
+    "parent": "317",
+    "textEn": "Security police (air)"
+  },
+  {
+    "id": "322",
+    "text": "중앙정보부(CID)",
+    "data": "S*G*UULD--*****",
+    "parent": "317",
+    "textEn": "Central intelligence division (CID)"
+  },
+  {
+    "id": "323",
+    "text": "신호 유닛",
+    "data": "S*G*UUS---*****",
+    "parent": "280",
+    "textEn": "Signal unit"
+  },
+  {
+    "id": "324",
+    "text": "지역",
+    "data": "S*G*UUSA--*****",
+    "parent": "323",
+    "textEn": "Area"
+  },
+  {
+    "id": "325",
+    "text": "통신 구성 패키지",
+    "data": "S*G*UUSC--*****",
+    "parent": "323",
+    "textEn": "Communication configured package"
+  },
+  {
+    "id": "326",
+    "text": "LCCP(대규모 통신 구성 패키지)",
+    "data": "S*G*UUSCL-*****",
+    "parent": "325",
+    "textEn": "Large communication configured package (LCCP)"
+  },
+  {
+    "id": "327",
+    "text": "지휘작전",
+    "data": "S*G*UUSO--*****",
+    "parent": "323",
+    "textEn": "Command operations"
+  },
+  {
+    "id": "328",
+    "text": "전방통신",
+    "data": "S*G*UUSF--*****",
+    "parent": "323",
+    "textEn": "Forward communications"
+  },
+  {
+    "id": "329",
+    "text": "다중 가입자 요소",
+    "data": "S*G*UUSM--*****",
+    "parent": "323",
+    "textEn": "Multiple subscriber element"
+  },
+  {
+    "id": "330",
+    "text": "소형 확장 노드",
+    "data": "S*G*UUSMS-*****",
+    "parent": "329",
+    "textEn": "Small extension node"
+  },
+  {
+    "id": "331",
+    "text": "대규모 확장 노드",
+    "data": "S*G*UUSML-*****",
+    "parent": "329",
+    "textEn": "Large extension node"
+  },
+  {
+    "id": "332",
+    "text": "노드 센터",
+    "data": "S*G*UUSMN-*****",
+    "parent": "329",
+    "textEn": "Node center"
+  },
+  {
+    "id": "333",
+    "text": "무선 장치",
+    "data": "S*G*UUSR--*****",
+    "parent": "323",
+    "textEn": "Radio unit"
+  },
+  {
+    "id": "334",
+    "text": "전술위성",
+    "data": "S*G*UUSRS-*****",
+    "parent": "333",
+    "textEn": "Tactical satellite"
+  },
+  {
+    "id": "335",
+    "text": "텔레타이프 센터",
+    "data": "S*G*UUSRT-*****",
+    "parent": "333",
+    "textEn": "Teletype center"
+  },
+  {
+    "id": "336",
+    "text": "계전기",
+    "data": "S*G*UUSRW-*****",
+    "parent": "333",
+    "textEn": "Relay"
+  },
+  {
+    "id": "337",
+    "text": "신호 지원",
+    "data": "S*G*UUSS--*****",
+    "parent": "323",
+    "textEn": "Signal support"
+  },
+  {
+    "id": "338",
+    "text": "전화 스위치",
+    "data": "S*G*UUSW--*****",
+    "parent": "323",
+    "textEn": "Telephone switch"
+  },
+  {
+    "id": "339",
+    "text": "전자 거리측정",
+    "data": "S*G*UUSX--*****",
+    "parent": "323",
+    "textEn": "Electronic ranging"
+  },
+  {
+    "id": "340",
+    "text": "정보전부대",
+    "data": "S*G*UUI---*****",
+    "parent": "280",
+    "textEn": "Information warfare unit"
+  },
+  {
+    "id": "341",
+    "text": "착륙 지원",
+    "data": "S*G*UUP---*****",
+    "parent": "280",
+    "textEn": "Landing support"
+  },
+  {
+    "id": "342",
+    "text": "폭발물처리",
+    "data": "S*G*UUE---*****",
+    "parent": "280",
+    "textEn": "Explosive ordnance disposal"
+  },
+  {
+    "id": "343",
+    "text": "전투근무지원",
+    "data": "S*G*US----*****",
+    "parent": "108",
+    "textEn": "Combat service support"
+  },
+  {
+    "id": "344",
+    "text": "행정(ADMIN)",
+    "data": "S*G*USA---*****",
+    "parent": "343",
+    "textEn": "Administrative (ADMIN)"
+  },
+  {
+    "id": "345",
+    "text": "극장",
+    "data": "S*G*USAT--*****",
+    "parent": "344",
+    "textEn": "Theater"
+  },
+  {
+    "id": "346",
+    "text": "군단",
+    "data": "S*G*USAC--*****",
+    "parent": "343",
+    "textEn": "Corps"
+  },
+  {
+    "id": "347",
+    "text": "법무장관(JAG)",
+    "data": "S*G*USAJ--*****",
+    "parent": "343",
+    "textEn": "Judge advocate general (JAG)"
+  },
+  {
+    "id": "348",
+    "text": "극장",
+    "data": "S*G*USAJT-*****",
+    "parent": "347",
+    "textEn": "Theater"
+  },
+  {
+    "id": "349",
+    "text": "군단",
+    "data": "S*G*USAJC-*****",
+    "parent": "347",
+    "textEn": "Corps"
+  },
+  {
+    "id": "350",
+    "text": "우편 엽서",
+    "data": "S*G*USAO--*****",
+    "parent": "343",
+    "textEn": "Postal"
+  },
+  {
+    "id": "351",
+    "text": "극장",
+    "data": "S*G*USAOT-*****",
+    "parent": "350",
+    "textEn": "Theater"
+  },
+  {
+    "id": "352",
+    "text": "군단",
+    "data": "S*G*USAOC-*****",
+    "parent": "350",
+    "textEn": "Corps"
+  },
+  {
+    "id": "353",
+    "text": "재정",
+    "data": "S*G*USAF--*****",
+    "parent": "343",
+    "textEn": "Finance"
+  },
+  {
+    "id": "354",
+    "text": "극장",
+    "data": "S*G*USAFT-*****",
+    "parent": "353",
+    "textEn": "Theater"
+  },
+  {
+    "id": "355",
+    "text": "군단",
+    "data": "S*G*USAFC-*****",
+    "parent": "353",
+    "textEn": "Corps"
+  },
+  {
+    "id": "356",
+    "text": "인사 서비스",
+    "data": "S*G*USAS--*****",
+    "parent": "343",
+    "textEn": "Personnel services"
+  },
+  {
+    "id": "357",
+    "text": "극장",
+    "data": "S*G*USAST-*****",
+    "parent": "356",
+    "textEn": "Theater"
+  },
+  {
+    "id": "358",
+    "text": "군단",
+    "data": "S*G*USASC-*****",
+    "parent": "356",
+    "textEn": "Corps"
+  },
+  {
+    "id": "359",
+    "text": "영안실/무덤 등록소",
+    "data": "S*G*USAM--*****",
+    "parent": "343",
+    "textEn": "Mortuary/graves registry"
+  },
+  {
+    "id": "360",
+    "text": "극장",
+    "data": "S*G*USAMT-*****",
+    "parent": "359",
+    "textEn": "Theater"
+  },
+  {
+    "id": "361",
+    "text": "군단",
+    "data": "S*G*USAMC-*****",
+    "parent": "359",
+    "textEn": "Corps"
+  },
+  {
+    "id": "362",
+    "text": "종교인/목사",
+    "data": "S*G*USAR--*****",
+    "parent": "343",
+    "textEn": "Religious/chaplain"
+  },
+  {
+    "id": "363",
+    "text": "극장",
+    "data": "S*G*USART-*****",
+    "parent": "362",
+    "textEn": "Theater"
+  },
+  {
+    "id": "364",
+    "text": "군단",
+    "data": "S*G*USARC-*****",
+    "parent": "362",
+    "textEn": "Corps"
+  },
+  {
+    "id": "365",
+    "text": "공보",
+    "data": "S*G*USAP--*****",
+    "parent": "343",
+    "textEn": "Public affairs"
+  },
+  {
+    "id": "366",
+    "text": "극장",
+    "data": "S*G*USAPT-*****",
+    "parent": "365",
+    "textEn": "Theater"
+  },
+  {
+    "id": "367",
+    "text": "군단",
+    "data": "S*G*USAPC-*****",
+    "parent": "365",
+    "textEn": "Corps"
+  },
+  {
+    "id": "368",
+    "text": "방송",
+    "data": "S*G*USAPB-*****",
+    "parent": "365",
+    "textEn": "Broadcast"
+  },
+  {
+    "id": "369",
+    "text": "극장",
+    "data": "S*G*USAPBT*****",
+    "parent": "368",
+    "textEn": "Theater"
+  },
+  {
+    "id": "370",
+    "text": "군단",
+    "data": "S*G*USAPBC*****",
+    "parent": "368",
+    "textEn": "Corps"
+  },
+  {
+    "id": "371",
+    "text": "합동정보국(JIB)",
+    "data": "S*G*USAPM-*****",
+    "parent": "365",
+    "textEn": "Joint information bureau (JIB)"
+  },
+  {
+    "id": "372",
+    "text": "극장",
+    "data": "S*G*USAPMT*****",
+    "parent": "371",
+    "textEn": "Theater"
+  },
+  {
+    "id": "373",
+    "text": "군단",
+    "data": "S*G*USAPMC*****",
+    "parent": "371",
+    "textEn": "Corps"
+  },
+  {
+    "id": "374",
+    "text": "교체용 고정 장치(RHU)",
+    "data": "S*G*USAX--*****",
+    "parent": "343",
+    "textEn": "Replacement holding unit (RHU)"
+  },
+  {
+    "id": "375",
+    "text": "극장",
+    "data": "S*G*USAXT-*****",
+    "parent": "374",
+    "textEn": "Theater"
+  },
+  {
+    "id": "376",
+    "text": "군단",
+    "data": "S*G*USAXC-*****",
+    "parent": "374",
+    "textEn": "Corps"
+  },
+  {
+    "id": "377",
+    "text": "노동",
+    "data": "S*G*USAL--*****",
+    "parent": "343",
+    "textEn": "Labor"
+  },
+  {
+    "id": "378",
+    "text": "극장",
+    "data": "S*G*USALT-*****",
+    "parent": "377",
+    "textEn": "Theater"
+  },
+  {
+    "id": "379",
+    "text": "군단",
+    "data": "S*G*USALC-*****",
+    "parent": "377",
+    "textEn": "Corps"
+  },
+  {
+    "id": "380",
+    "text": "사기, 복지, 레크리에이션(MWR)",
+    "data": "S*G*USAW--*****",
+    "parent": "343",
+    "textEn": "Morale, welfare, recreation (MWR)"
+  },
+  {
+    "id": "381",
+    "text": "극장",
+    "data": "S*G*USAWT-*****",
+    "parent": "380",
+    "textEn": "Theater"
+  },
+  {
+    "id": "382",
+    "text": "군단",
+    "data": "S*G*USAWC-*****",
+    "parent": "380",
+    "textEn": "Corps"
+  },
+  {
+    "id": "383",
+    "text": "병참장교(보급)",
+    "data": "S*G*USAQ--*****",
+    "parent": "343",
+    "textEn": "Quartermaster (supply)"
+  },
+  {
+    "id": "384",
+    "text": "극장",
+    "data": "S*G*USAQT-*****",
+    "parent": "383",
+    "textEn": "Theater"
+  },
+  {
+    "id": "385",
+    "text": "군단",
+    "data": "S*G*USAQC-*****",
+    "parent": "383",
+    "textEn": "Corps"
+  },
+  {
+    "id": "386",
+    "text": "의무",
+    "data": "S*G*USM---*****",
+    "parent": "343",
+    "textEn": "Medical"
+  },
+  {
+    "id": "387",
+    "text": "극장",
+    "data": "S*G*USMT--*****",
+    "parent": "386",
+    "textEn": "Theater"
+  },
+  {
+    "id": "388",
+    "text": "군단",
+    "data": "S*G*USMC--*****",
+    "parent": "386",
+    "textEn": "Corps"
+  },
+  {
+    "id": "389",
+    "text": "의료시설",
+    "data": "S*G*USMM--*****",
+    "parent": "386",
+    "textEn": "Medical treatment facility"
+  },
+  {
+    "id": "390",
+    "text": "극장",
+    "data": "S*G*USMMT-*****",
+    "parent": "389",
+    "textEn": "Theater"
+  },
+  {
+    "id": "391",
+    "text": "군단",
+    "data": "S*G*USMMC-*****",
+    "parent": "389",
+    "textEn": "Corps"
+  },
+  {
+    "id": "392",
+    "text": "수의사",
+    "data": "S*G*USMV--*****",
+    "parent": "386",
+    "textEn": "Veterinary"
+  },
+  {
+    "id": "393",
+    "text": "극장",
+    "data": "S*G*USMVT-*****",
+    "parent": "392",
+    "textEn": "Theater"
+  },
+  {
+    "id": "394",
+    "text": "군단",
+    "data": "S*G*USMVC-*****",
+    "parent": "392",
+    "textEn": "Corps"
+  },
+  {
+    "id": "395",
+    "text": "치과",
+    "data": "S*G*USMD--*****",
+    "parent": "386",
+    "textEn": "Dental"
+  },
+  {
+    "id": "396",
+    "text": "극장",
+    "data": "S*G*USMDT-*****",
+    "parent": "395",
+    "textEn": "Theater"
+  },
+  {
+    "id": "397",
+    "text": "군단",
+    "data": "S*G*USMDC-*****",
+    "parent": "395",
+    "textEn": "Corps"
+  },
+  {
+    "id": "398",
+    "text": "심리적",
+    "data": "S*G*USMP--*****",
+    "parent": "386",
+    "textEn": "Psychological"
+  },
+  {
+    "id": "399",
+    "text": "극장",
+    "data": "S*G*USMPT-*****",
+    "parent": "398",
+    "textEn": "Theater"
+  },
+  {
+    "id": "400",
+    "text": "군단",
+    "data": "S*G*USMPC-*****",
+    "parent": "398",
+    "textEn": "Corps"
+  },
+  {
+    "id": "401",
+    "text": "보급",
+    "data": "S*G*USS---*****",
+    "parent": "343",
+    "textEn": "Supply"
+  },
+  {
+    "id": "402",
+    "text": "극장",
+    "data": "S*G*USST--*****",
+    "parent": "401",
+    "textEn": "Theater"
+  },
+  {
+    "id": "403",
+    "text": "군단",
+    "data": "S*G*USSC--*****",
+    "parent": "401",
+    "textEn": "Corps"
+  },
+  {
+    "id": "404",
+    "text": "1종 보급품",
+    "data": "S*G*USS1--*****",
+    "parent": "401",
+    "textEn": "Class I"
+  },
+  {
+    "id": "405",
+    "text": "극장",
+    "data": "S*G*USS1T-*****",
+    "parent": "404",
+    "textEn": "Theater"
+  },
+  {
+    "id": "406",
+    "text": "군단",
+    "data": "S*G*USS1C-*****",
+    "parent": "404",
+    "textEn": "Corps"
+  },
+  {
+    "id": "407",
+    "text": "2종 보급품",
+    "data": "S*G*USS2--*****",
+    "parent": "401",
+    "textEn": "Class II"
+  },
+  {
+    "id": "408",
+    "text": "극장",
+    "data": "S*G*USS2T-*****",
+    "parent": "407",
+    "textEn": "Theater"
+  },
+  {
+    "id": "409",
+    "text": "군단",
+    "data": "S*G*USS2C-*****",
+    "parent": "407",
+    "textEn": "Corps"
+  },
+  {
+    "id": "410",
+    "text": "3종 보급품",
+    "data": "S*G*USS3--*****",
+    "parent": "401",
+    "textEn": "Class III"
+  },
+  {
+    "id": "411",
+    "text": "극장",
+    "data": "S*G*USS3T-*****",
+    "parent": "410",
+    "textEn": "Theater"
+  },
+  {
+    "id": "412",
+    "text": "군단",
+    "data": "S*G*USS3C-*****",
+    "parent": "410",
+    "textEn": "Corps"
+  },
+  {
+    "id": "413",
+    "text": "항공",
+    "data": "S*G*USS3A-*****",
+    "parent": "410",
+    "textEn": "Aviation"
+  },
+  {
+    "id": "414",
+    "text": "극장",
+    "data": "S*G*USS3AT*****",
+    "parent": "413",
+    "textEn": "Theater"
+  },
+  {
+    "id": "415",
+    "text": "군단",
+    "data": "S*G*USS3AC*****",
+    "parent": "413",
+    "textEn": "Corps"
+  },
+  {
+    "id": "416",
+    "text": "4종 보급품",
+    "data": "S*G*USS4--*****",
+    "parent": "401",
+    "textEn": "Class IV"
+  },
+  {
+    "id": "417",
+    "text": "극장",
+    "data": "S*G*USS4T-*****",
+    "parent": "416",
+    "textEn": "Theater"
+  },
+  {
+    "id": "418",
+    "text": "군단",
+    "data": "S*G*USS4C-*****",
+    "parent": "416",
+    "textEn": "Corps"
+  },
+  {
+    "id": "419",
+    "text": "5종 보급품",
+    "data": "S*G*USS5--*****",
+    "parent": "401",
+    "textEn": "Class V"
+  },
+  {
+    "id": "420",
+    "text": "극장",
+    "data": "S*G*USS5T-*****",
+    "parent": "419",
+    "textEn": "Theater"
+  },
+  {
+    "id": "421",
+    "text": "군단",
+    "data": "S*G*USS5C-*****",
+    "parent": "419",
+    "textEn": "Corps"
+  },
+  {
+    "id": "422",
+    "text": "6종 보급품",
+    "data": "S*G*USS6--*****",
+    "parent": "401",
+    "textEn": "Class VI"
+  },
+  {
+    "id": "423",
+    "text": "극장",
+    "data": "S*G*USS6T-*****",
+    "parent": "422",
+    "textEn": "Theater"
+  },
+  {
+    "id": "424",
+    "text": "군단",
+    "data": "S*G*USS6C-*****",
+    "parent": "422",
+    "textEn": "Corps"
+  },
+  {
+    "id": "425",
+    "text": "7종 보급품",
+    "data": "S*G*USS7--*****",
+    "parent": "401",
+    "textEn": "Class VII"
+  },
+  {
+    "id": "426",
+    "text": "극장",
+    "data": "S*G*USS7T-*****",
+    "parent": "425",
+    "textEn": "Theater"
+  },
+  {
+    "id": "427",
+    "text": "군단",
+    "data": "S*G*USS7C-*****",
+    "parent": "425",
+    "textEn": "Corps"
+  },
+  {
+    "id": "428",
+    "text": "8종 보급품",
+    "data": "S*G*USS8--*****",
+    "parent": "401",
+    "textEn": "Class VIII"
+  },
+  {
+    "id": "429",
+    "text": "극장",
+    "data": "S*G*USS8T-*****",
+    "parent": "428",
+    "textEn": "Theater"
+  },
+  {
+    "id": "430",
+    "text": "군단",
+    "data": "S*G*USS8C-*****",
+    "parent": "428",
+    "textEn": "Corps"
+  },
+  {
+    "id": "431",
+    "text": "9종 보급품",
+    "data": "S*G*USS9--*****",
+    "parent": "401",
+    "textEn": "Class IX"
+  },
+  {
+    "id": "432",
+    "text": "극장",
+    "data": "S*G*USS9T-*****",
+    "parent": "431",
+    "textEn": "Theater"
+  },
+  {
+    "id": "433",
+    "text": "군단",
+    "data": "S*G*USS9C-*****",
+    "parent": "431",
+    "textEn": "Corps"
+  },
+  {
+    "id": "434",
+    "text": "10종 보급품",
+    "data": "S*G*USSX--*****",
+    "parent": "401",
+    "textEn": "Class X"
+  },
+  {
+    "id": "435",
+    "text": "극장",
+    "data": "S*G*USSXT-*****",
+    "parent": "434",
+    "textEn": "Theater"
+  },
+  {
+    "id": "436",
+    "text": "군단",
+    "data": "S*G*USSXC-*****",
+    "parent": "434",
+    "textEn": "Corps"
+  },
+  {
+    "id": "437",
+    "text": "세탁/욕실",
+    "data": "S*G*USSL--*****",
+    "parent": "401",
+    "textEn": "Laundry/bath"
+  },
+  {
+    "id": "438",
+    "text": "극장",
+    "data": "S*G*USSLT-*****",
+    "parent": "437",
+    "textEn": "Theater"
+  },
+  {
+    "id": "439",
+    "text": "군단",
+    "data": "S*G*USSLC-*****",
+    "parent": "437",
+    "textEn": "Corps"
+  },
+  {
+    "id": "440",
+    "text": "수상",
+    "data": "S*G*USSW--*****",
+    "parent": "401",
+    "textEn": "Water"
+  },
+  {
+    "id": "441",
+    "text": "극장",
+    "data": "S*G*USSWT-*****",
+    "parent": "440",
+    "textEn": "Theater"
+  },
+  {
+    "id": "442",
+    "text": "군단",
+    "data": "S*G*USSWC-*****",
+    "parent": "440",
+    "textEn": "Corps"
+  },
+  {
+    "id": "443",
+    "text": "정화",
+    "data": "S*G*USSWP-*****",
+    "parent": "440",
+    "textEn": "Purification"
+  },
+  {
+    "id": "444",
+    "text": "극장",
+    "data": "S*G*USSWPT*****",
+    "parent": "443",
+    "textEn": "Theater"
+  },
+  {
+    "id": "445",
+    "text": "군단",
+    "data": "S*G*USSWPC*****",
+    "parent": "443",
+    "textEn": "Corps"
+  },
+  {
+    "id": "446",
+    "text": "수송",
+    "data": "S*G*UST---*****",
+    "parent": "343",
+    "textEn": "Transportation"
+  },
+  {
+    "id": "447",
+    "text": "극장",
+    "data": "S*G*USTT--*****",
+    "parent": "446",
+    "textEn": "Theater"
+  },
+  {
+    "id": "448",
+    "text": "군단",
+    "data": "S*G*USTC--*****",
+    "parent": "446",
+    "textEn": "Corps"
+  },
+  {
+    "id": "449",
+    "text": "이동통제센터(MCC)",
+    "data": "S*G*USTM--*****",
+    "parent": "446",
+    "textEn": "Movement control center (MCC)"
+  },
+  {
+    "id": "450",
+    "text": "극장",
+    "data": "S*G*USTMT-*****",
+    "parent": "449",
+    "textEn": "Theater"
+  },
+  {
+    "id": "451",
+    "text": "군단",
+    "data": "S*G*USTMC-*****",
+    "parent": "449",
+    "textEn": "Corps"
+  },
+  {
+    "id": "452",
+    "text": "기점",
+    "data": "S*G*USTR--*****",
+    "parent": "446",
+    "textEn": "Railhead"
+  },
+  {
+    "id": "453",
+    "text": "극장",
+    "data": "S*G*USTRT-*****",
+    "parent": "452",
+    "textEn": "Theater"
+  },
+  {
+    "id": "454",
+    "text": "군단",
+    "data": "S*G*USTRC-*****",
+    "parent": "452",
+    "textEn": "Corps"
+  },
+  {
+    "id": "455",
+    "text": "SPOD/SPOE",
+    "data": "S*G*USTS--*****",
+    "parent": "446",
+    "textEn": "SPOD/SPOE"
+  },
+  {
+    "id": "456",
+    "text": "극장",
+    "data": "S*G*USTST-*****",
+    "parent": "455",
+    "textEn": "Theater"
+  },
+  {
+    "id": "457",
+    "text": "군단",
+    "data": "S*G*USTSC-*****",
+    "parent": "455",
+    "textEn": "Corps"
+  },
+  {
+    "id": "458",
+    "text": "APOD/APOE",
+    "data": "S*G*USTA--*****",
+    "parent": "446",
+    "textEn": "APOD/APOE"
+  },
+  {
+    "id": "459",
+    "text": "극장",
+    "data": "S*G*USTAT-*****",
+    "parent": "458",
+    "textEn": "Theater"
+  },
+  {
+    "id": "460",
+    "text": "군단",
+    "data": "S*G*USTAC-*****",
+    "parent": "458",
+    "textEn": "Corps"
+  },
+  {
+    "id": "461",
+    "text": "미사일",
+    "data": "S*G*USTI--*****",
+    "parent": "446",
+    "textEn": "Missile"
+  },
+  {
+    "id": "462",
+    "text": "극장",
+    "data": "S*G*USTIT-*****",
+    "parent": "461",
+    "textEn": "Theater"
+  },
+  {
+    "id": "463",
+    "text": "군단",
+    "data": "S*G*USTIC-*****",
+    "parent": "461",
+    "textEn": "Corps"
+  },
+  {
+    "id": "464",
+    "text": "정비",
+    "data": "S*G*USX---*****",
+    "parent": "343",
+    "textEn": "Maintenance"
+  },
+  {
+    "id": "465",
+    "text": "극장",
+    "data": "S*G*USXT--*****",
+    "parent": "464",
+    "textEn": "Theater"
+  },
+  {
+    "id": "466",
+    "text": "군단",
+    "data": "S*G*USXC--*****",
+    "parent": "464",
+    "textEn": "Corps"
+  },
+  {
+    "id": "467",
+    "text": "무거운",
+    "data": "S*G*USXH--*****",
+    "parent": "464",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "468",
+    "text": "극장",
+    "data": "S*G*USXHT-*****",
+    "parent": "467",
+    "textEn": "Theater"
+  },
+  {
+    "id": "469",
+    "text": "군단",
+    "data": "S*G*USXHC-*****",
+    "parent": "467",
+    "textEn": "Corps"
+  },
+  {
+    "id": "470",
+    "text": "회복",
+    "data": "S*G*USXR--*****",
+    "parent": "464",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "471",
+    "text": "극장",
+    "data": "S*G*USXRT-*****",
+    "parent": "470",
+    "textEn": "Theater"
+  },
+  {
+    "id": "472",
+    "text": "군단",
+    "data": "S*G*USXRC-*****",
+    "parent": "470",
+    "textEn": "Corps"
+  },
+  {
+    "id": "473",
+    "text": "병기",
+    "data": "S*G*USXO--*****",
+    "parent": "464",
+    "textEn": "Ordnance"
+  },
+  {
+    "id": "474",
+    "text": "극장",
+    "data": "S*G*USXOT-*****",
+    "parent": "473",
+    "textEn": "Theater"
+  },
+  {
+    "id": "475",
+    "text": "군단",
+    "data": "S*G*USXOC-*****",
+    "parent": "473",
+    "textEn": "Corps"
+  },
+  {
+    "id": "476",
+    "text": "미사일",
+    "data": "S*G*USXOM-*****",
+    "parent": "473",
+    "textEn": "Missile"
+  },
+  {
+    "id": "477",
+    "text": "극장",
+    "data": "S*G*USXOMT*****",
+    "parent": "476",
+    "textEn": "Theater"
+  },
+  {
+    "id": "478",
+    "text": "군단",
+    "data": "S*G*USXOMC*****",
+    "parent": "476",
+    "textEn": "Corps"
+  },
+  {
+    "id": "479",
+    "text": "전기광학",
+    "data": "S*G*USXE--*****",
+    "parent": "464",
+    "textEn": "Electro-optical"
+  },
+  {
+    "id": "480",
+    "text": "극장",
+    "data": "S*G*USXET-*****",
+    "parent": "479",
+    "textEn": "Theater"
+  },
+  {
+    "id": "481",
+    "text": "군단",
+    "data": "S*G*USXEC-*****",
+    "parent": "479",
+    "textEn": "Corps"
+  },
+  {
+    "id": "482",
+    "text": "특수 C2 본부 구성 요소",
+    "data": "S*G*UH----*****",
+    "parent": "108",
+    "textEn": "Special c2 headquarters component"
+  },
+  {
+    "id": "483",
+    "text": "지상 트랙 장비",
+    "data": "S*G*E-----*****",
+    "parent": "107",
+    "textEn": "Ground track equipment"
+  },
+  {
+    "id": "484",
+    "text": "미사일 발사기",
+    "data": "S*G*EWM---*****",
+    "parent": "483",
+    "textEn": "Missile launcher"
+  },
+  {
+    "id": "485",
+    "text": "대공방어(AD)",
+    "data": "S*G*EWMA--*****",
+    "parent": "484",
+    "textEn": "Air defense (AD)"
+  },
+  {
+    "id": "486",
+    "text": "단거리",
+    "data": "S*G*EWMAS-*****",
+    "parent": "485",
+    "textEn": "Short range"
+  },
+  {
+    "id": "487",
+    "text": "TLAR",
+    "data": "S*G*EWMASR*****",
+    "parent": "486",
+    "textEn": "TLAR"
+  },
+  {
+    "id": "488",
+    "text": "텔라르",
+    "data": "S*G*EWMASE*****",
+    "parent": "486",
+    "textEn": "TELAR"
+  },
+  {
+    "id": "489",
+    "text": "중간 범위",
+    "data": "S*G*EWMAI-*****",
+    "parent": "485",
+    "textEn": "Intermediate range"
+  },
+  {
+    "id": "490",
+    "text": "TLAR",
+    "data": "S*G*EWMAIR*****",
+    "parent": "489",
+    "textEn": "TLAR"
+  },
+  {
+    "id": "491",
+    "text": "텔라르",
+    "data": "S*G*EWMAIE*****",
+    "parent": "489",
+    "textEn": "TELAR"
+  },
+  {
+    "id": "492",
+    "text": "장거리",
+    "data": "S*G*EWMAL-*****",
+    "parent": "485",
+    "textEn": "Long range"
+  },
+  {
+    "id": "493",
+    "text": "TLAR",
+    "data": "S*G*EWMALR*****",
+    "parent": "492",
+    "textEn": "TLAR"
+  },
+  {
+    "id": "494",
+    "text": "텔라르",
+    "data": "S*G*EWMALE*****",
+    "parent": "492",
+    "textEn": "TELAR"
+  },
+  {
+    "id": "495",
+    "text": "극장",
+    "data": "S*G*EWMAT-*****",
+    "parent": "485",
+    "textEn": "Theater"
+  },
+  {
+    "id": "496",
+    "text": "TLAR",
+    "data": "S*G*EWMATR*****",
+    "parent": "495",
+    "textEn": "TLAR"
+  },
+  {
+    "id": "497",
+    "text": "텔라르",
+    "data": "S*G*EWMATE*****",
+    "parent": "495",
+    "textEn": "TELAR"
+  },
+  {
+    "id": "498",
+    "text": "서핑-서핑(SS)",
+    "data": "S*G*EWMS--*****",
+    "parent": "484",
+    "textEn": "Surf-surf (SS)"
+  },
+  {
+    "id": "499",
+    "text": "단거리",
+    "data": "S*G*EWMSS-*****",
+    "parent": "498",
+    "textEn": "Short range"
+  },
+  {
+    "id": "500",
+    "text": "중간 범위",
+    "data": "S*G*EWMSI-*****",
+    "parent": "498",
+    "textEn": "Intermediate range"
+  },
+  {
+    "id": "501",
+    "text": "장거리",
+    "data": "S*G*EWMSL-*****",
+    "parent": "498",
+    "textEn": "Long range"
+  },
+  {
+    "id": "502",
+    "text": "대전차(AT)",
+    "data": "S*G*EWMT--*****",
+    "parent": "484",
+    "textEn": "Antitank (AT)"
+  },
+  {
+    "id": "503",
+    "text": "빛",
+    "data": "S*G*EWMTL-*****",
+    "parent": "502",
+    "textEn": "Light"
+  },
+  {
+    "id": "504",
+    "text": "중간",
+    "data": "S*G*EWMTM-*****",
+    "parent": "502",
+    "textEn": "Medium"
+  },
+  {
+    "id": "505",
+    "text": "무거운",
+    "data": "S*G*EWMTH-*****",
+    "parent": "502",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "506",
+    "text": "단일 로켓 발사기",
+    "data": "S*G*EWS---*****",
+    "parent": "483",
+    "textEn": "Single rocket launcher"
+  },
+  {
+    "id": "507",
+    "text": "빛",
+    "data": "S*G*EWSL--*****",
+    "parent": "506",
+    "textEn": "Light"
+  },
+  {
+    "id": "508",
+    "text": "중간",
+    "data": "S*G*EWSM--*****",
+    "parent": "506",
+    "textEn": "Medium"
+  },
+  {
+    "id": "509",
+    "text": "무거운",
+    "data": "S*G*EWSH--*****",
+    "parent": "506",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "510",
+    "text": "다연장로켓발사기",
+    "data": "S*G*EWX---*****",
+    "parent": "483",
+    "textEn": "Multiple rocket launcher"
+  },
+  {
+    "id": "511",
+    "text": "빛",
+    "data": "S*G*EWXL--*****",
+    "parent": "510",
+    "textEn": "Light"
+  },
+  {
+    "id": "512",
+    "text": "중간",
+    "data": "S*G*EWXM--*****",
+    "parent": "510",
+    "textEn": "Medium"
+  },
+  {
+    "id": "513",
+    "text": "무거운",
+    "data": "S*G*EWXH--*****",
+    "parent": "510",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "514",
+    "text": "대전차로켓발사기",
+    "data": "S*G*EWT---*****",
+    "parent": "483",
+    "textEn": "Antitank rocket launcher"
+  },
+  {
+    "id": "515",
+    "text": "빛",
+    "data": "S*G*EWTL--*****",
+    "parent": "514",
+    "textEn": "Light"
+  },
+  {
+    "id": "516",
+    "text": "중간",
+    "data": "S*G*EWTM--*****",
+    "parent": "514",
+    "textEn": "Medium"
+  },
+  {
+    "id": "517",
+    "text": "무거운",
+    "data": "S*G*EWTH--*****",
+    "parent": "514",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "518",
+    "text": "소총/자동무기",
+    "data": "S*G*EWR---*****",
+    "parent": "483",
+    "textEn": "Rifle/automatic weapon"
+  },
+  {
+    "id": "519",
+    "text": "소총",
+    "data": "S*G*EWRR--*****",
+    "parent": "518",
+    "textEn": "Rifle"
+  },
+  {
+    "id": "520",
+    "text": "경기관총",
+    "data": "S*G*EWRL--*****",
+    "parent": "518",
+    "textEn": "Light machine gun"
+  },
+  {
+    "id": "521",
+    "text": "중기관총",
+    "data": "S*G*EWRH--*****",
+    "parent": "518",
+    "textEn": "Heavy machine gun"
+  },
+  {
+    "id": "522",
+    "text": "수류탄 발사기",
+    "data": "S*G*EWZ---*****",
+    "parent": "483",
+    "textEn": "Grenade launcher"
+  },
+  {
+    "id": "523",
+    "text": "빛",
+    "data": "S*G*EWZL--*****",
+    "parent": "522",
+    "textEn": "Light"
+  },
+  {
+    "id": "524",
+    "text": "중간",
+    "data": "S*G*EWZM--*****",
+    "parent": "522",
+    "textEn": "Medium"
+  },
+  {
+    "id": "525",
+    "text": "무거운",
+    "data": "S*G*EWZH--*****",
+    "parent": "522",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "526",
+    "text": "박격포",
+    "data": "S*G*EWO---*****",
+    "parent": "483",
+    "textEn": "Mortar"
+  },
+  {
+    "id": "527",
+    "text": "빛",
+    "data": "S*G*EWOL--*****",
+    "parent": "526",
+    "textEn": "Light"
+  },
+  {
+    "id": "528",
+    "text": "중간",
+    "data": "S*G*EWOM--*****",
+    "parent": "526",
+    "textEn": "Medium"
+  },
+  {
+    "id": "529",
+    "text": "무거운",
+    "data": "S*G*EWOH--*****",
+    "parent": "526",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "530",
+    "text": "곡사포",
+    "data": "S*G*EWH---*****",
+    "parent": "483",
+    "textEn": "Howitzer"
+  },
+  {
+    "id": "531",
+    "text": "빛",
+    "data": "S*G*EWHL--*****",
+    "parent": "530",
+    "textEn": "Light"
+  },
+  {
+    "id": "532",
+    "text": "자주식",
+    "data": "S*G*EWHLS-*****",
+    "parent": "531",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "533",
+    "text": "중간",
+    "data": "S*G*EWHM--*****",
+    "parent": "530",
+    "textEn": "Medium"
+  },
+  {
+    "id": "534",
+    "text": "자주식",
+    "data": "S*G*EWHMS-*****",
+    "parent": "533",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "535",
+    "text": "무거운",
+    "data": "S*G*EWHH--*****",
+    "parent": "530",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "536",
+    "text": "자주식",
+    "data": "S*G*EWHHS-*****",
+    "parent": "535",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "537",
+    "text": "대전차포",
+    "data": "S*G*EWG---*****",
+    "parent": "483",
+    "textEn": "Antitank gun"
+  },
+  {
+    "id": "538",
+    "text": "빛",
+    "data": "S*G*EWGL--*****",
+    "parent": "537",
+    "textEn": "Light"
+  },
+  {
+    "id": "539",
+    "text": "중간",
+    "data": "S*G*EWGM--*****",
+    "parent": "537",
+    "textEn": "Medium"
+  },
+  {
+    "id": "540",
+    "text": "무거운",
+    "data": "S*G*EWGH--*****",
+    "parent": "537",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "541",
+    "text": "무반동",
+    "data": "S*G*EWGR--*****",
+    "parent": "537",
+    "textEn": "Recoilless"
+  },
+  {
+    "id": "542",
+    "text": "직사포",
+    "data": "S*G*EWD---*****",
+    "parent": "483",
+    "textEn": "Direct fire gun"
+  },
+  {
+    "id": "543",
+    "text": "빛",
+    "data": "S*G*EWDL--*****",
+    "parent": "542",
+    "textEn": "Light"
+  },
+  {
+    "id": "544",
+    "text": "자주식",
+    "data": "S*G*EWDLS-*****",
+    "parent": "543",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "545",
+    "text": "중간",
+    "data": "S*G*EWDM--*****",
+    "parent": "542",
+    "textEn": "Medium"
+  },
+  {
+    "id": "546",
+    "text": "자주식",
+    "data": "S*G*EWDMS-*****",
+    "parent": "545",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "547",
+    "text": "무거운",
+    "data": "S*G*EWDH--*****",
+    "parent": "542",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "548",
+    "text": "자주식",
+    "data": "S*G*EWDHS-*****",
+    "parent": "547",
+    "textEn": "Self-propelled"
+  },
+  {
+    "id": "549",
+    "text": "대공포",
+    "data": "S*G*EWA---*****",
+    "parent": "483",
+    "textEn": "Air defense gun"
+  },
+  {
+    "id": "550",
+    "text": "빛",
+    "data": "S*G*EWAL--*****",
+    "parent": "549",
+    "textEn": "Light"
+  },
+  {
+    "id": "551",
+    "text": "중간",
+    "data": "S*G*EWAM--*****",
+    "parent": "549",
+    "textEn": "Medium"
+  },
+  {
+    "id": "552",
+    "text": "무거운",
+    "data": "S*G*EWAH--*****",
+    "parent": "549",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "553",
+    "text": "지상 차량",
+    "data": "S*G*EV----*****",
+    "parent": "483",
+    "textEn": "Ground vehicle"
+  },
+  {
+    "id": "554",
+    "text": "기갑",
+    "data": "S*G*EVA---*****",
+    "parent": "553",
+    "textEn": "Armored"
+  },
+  {
+    "id": "555",
+    "text": "전차",
+    "data": "S*G*EVAT--*****",
+    "parent": "554",
+    "textEn": "Tank"
+  },
+  {
+    "id": "556",
+    "text": "빛",
+    "data": "S*G*EVATL-*****",
+    "parent": "555",
+    "textEn": "Light"
+  },
+  {
+    "id": "557",
+    "text": "회복",
+    "data": "S*G*EVATLR*****",
+    "parent": "556",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "558",
+    "text": "중간",
+    "data": "S*G*EVATM-*****",
+    "parent": "555",
+    "textEn": "Medium"
+  },
+  {
+    "id": "559",
+    "text": "회복",
+    "data": "S*G*EVATMR*****",
+    "parent": "558",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "560",
+    "text": "무거운",
+    "data": "S*G*EVATH-*****",
+    "parent": "555",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "561",
+    "text": "회복",
+    "data": "S*G*EVATHR*****",
+    "parent": "560",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "562",
+    "text": "병력수송장갑차",
+    "data": "S*G*EVAA--*****",
+    "parent": "554",
+    "textEn": "Armored personnel carrier"
+  },
+  {
+    "id": "563",
+    "text": "회복",
+    "data": "S*G*EVAAR-*****",
+    "parent": "562",
+    "textEn": "Recovery"
+  },
+  {
+    "id": "564",
+    "text": "기갑보병",
+    "data": "S*G*EVAI--*****",
+    "parent": "554",
+    "textEn": "Armored infantry"
+  },
+  {
+    "id": "565",
+    "text": "C2V/ACV",
+    "data": "S*G*EVAC--*****",
+    "parent": "554",
+    "textEn": "C2V/ACV"
+  },
+  {
+    "id": "566",
+    "text": "전투근무지원차량",
+    "data": "S*G*EVAS--*****",
+    "parent": "554",
+    "textEn": "Combat service support vehicle"
+  },
+  {
+    "id": "567",
+    "text": "경장갑차량",
+    "data": "S*G*EVAL--*****",
+    "parent": "554",
+    "textEn": "Light armored vehicle"
+  },
+  {
+    "id": "568",
+    "text": "유틸리티 차량",
+    "data": "S*G*EVU---*****",
+    "parent": "553",
+    "textEn": "Utility vehicle"
+  },
+  {
+    "id": "569",
+    "text": "버스",
+    "data": "S*G*EVUB--*****",
+    "parent": "568",
+    "textEn": "Bus"
+  },
+  {
+    "id": "570",
+    "text": "두 가구 연립 주택",
+    "data": "S*G*EVUS--*****",
+    "parent": "568",
+    "textEn": "Semi"
+  },
+  {
+    "id": "571",
+    "text": "빛",
+    "data": "S*G*EVUSL-*****",
+    "parent": "570",
+    "textEn": "Light"
+  },
+  {
+    "id": "572",
+    "text": "중간",
+    "data": "S*G*EVUSM-*****",
+    "parent": "570",
+    "textEn": "Medium"
+  },
+  {
+    "id": "573",
+    "text": "무거운",
+    "data": "S*G*EVUSH-*****",
+    "parent": "570",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "574",
+    "text": "한정 크로스컨트리 트럭",
+    "data": "S*G*EVUL--*****",
+    "parent": "568",
+    "textEn": "Limited cross-country truck"
+  },
+  {
+    "id": "575",
+    "text": "크로스컨트리 트럭",
+    "data": "S*G*EVUX--*****",
+    "parent": "568",
+    "textEn": "Cross-country truck"
+  },
+  {
+    "id": "576",
+    "text": "수상 공예",
+    "data": "S*G*EVUR--*****",
+    "parent": "568",
+    "textEn": "Water craft"
+  },
+  {
+    "id": "577",
+    "text": "견인차",
+    "data": "S*G*EVUT--*****",
+    "parent": "568",
+    "textEn": "Tow truck"
+  },
+  {
+    "id": "578",
+    "text": "빛",
+    "data": "S*G*EVUTL-*****",
+    "parent": "568",
+    "textEn": "Light"
+  },
+  {
+    "id": "579",
+    "text": "무거운",
+    "data": "S*G*EVUTH-*****",
+    "parent": "568",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "580",
+    "text": "구급차",
+    "data": "S*G*EVUA--*****",
+    "parent": "568",
+    "textEn": "Ambulance"
+  },
+  {
+    "id": "581",
+    "text": "기갑",
+    "data": "S*G*EVUAA-*****",
+    "parent": "568",
+    "textEn": "Armored"
+  },
+  {
+    "id": "582",
+    "text": "공병차량",
+    "data": "S*G*EVE---*****",
+    "parent": "553",
+    "textEn": "Engineer vehicle"
+  },
+  {
+    "id": "583",
+    "text": "교량",
+    "data": "S*G*EVEB--*****",
+    "parent": "582",
+    "textEn": "Bridge"
+  },
+  {
+    "id": "584",
+    "text": "토공장비",
+    "data": "S*G*EVEE--*****",
+    "parent": "582",
+    "textEn": "Earthmover"
+  },
+  {
+    "id": "585",
+    "text": "건설 차량",
+    "data": "S*G*EVEC--*****",
+    "parent": "582",
+    "textEn": "Construction vehicle"
+  },
+  {
+    "id": "586",
+    "text": "지뢰살포차량",
+    "data": "S*G*EVEM--*****",
+    "parent": "582",
+    "textEn": "Mine laying vehicle"
+  },
+  {
+    "id": "587",
+    "text": "화산을 탑재한 장갑차",
+    "data": "S*G*EVEMV-*****",
+    "parent": "586",
+    "textEn": "Armored carrier with volcano"
+  },
+  {
+    "id": "588",
+    "text": "화산을 탑재한 트럭",
+    "data": "S*G*EVEML-*****",
+    "parent": "586",
+    "textEn": "Truck mounted with volcano"
+  },
+  {
+    "id": "589",
+    "text": "지뢰제거차량",
+    "data": "S*G*EVEA--*****",
+    "parent": "582",
+    "textEn": "Mine clearing vehicle"
+  },
+  {
+    "id": "590",
+    "text": "장갑차 탑재",
+    "data": "S*G*EVEAA-*****",
+    "parent": "589",
+    "textEn": "Armored vehicle mounted"
+  },
+  {
+    "id": "591",
+    "text": "트레일러 장착",
+    "data": "S*G*EVEAT-*****",
+    "parent": "589",
+    "textEn": "Trailer mounted"
+  },
+  {
+    "id": "592",
+    "text": "도저",
+    "data": "S*G*EVED--*****",
+    "parent": "582",
+    "textEn": "Dozer"
+  },
+  {
+    "id": "593",
+    "text": "기갑",
+    "data": "S*G*EVEDA-*****",
+    "parent": "582",
+    "textEn": "Armored"
+  },
+  {
+    "id": "594",
+    "text": "기갑 공격",
+    "data": "S*G*EVES--*****",
+    "parent": "582",
+    "textEn": "Armored assault"
+  },
+  {
+    "id": "595",
+    "text": "장갑공병정찰차량(AERV)",
+    "data": "S*G*EVER--*****",
+    "parent": "582",
+    "textEn": "Armored engineer recon vehicle (AERV)"
+  },
+  {
+    "id": "596",
+    "text": "백호",
+    "data": "S*G*EVEH--*****",
+    "parent": "582",
+    "textEn": "Backhoe"
+  },
+  {
+    "id": "597",
+    "text": "도하수송차량",
+    "data": "S*G*EVEF--*****",
+    "parent": "582",
+    "textEn": "Ferry transporter"
+  },
+  {
+    "id": "598",
+    "text": "기차 기관차",
+    "data": "S*G*EVT---*****",
+    "parent": "553",
+    "textEn": "Train locomotive"
+  },
+  {
+    "id": "599",
+    "text": "민간 차량",
+    "data": "S*G*EVC---*****",
+    "parent": "553",
+    "textEn": "Civilian vehicle"
+  },
+  {
+    "id": "600",
+    "text": "자동차",
+    "data": "S*G*EVCA--*****",
+    "parent": "553",
+    "textEn": "Automobile"
+  },
+  {
+    "id": "601",
+    "text": "콤팩트",
+    "data": "S*G*EVCAL-*****",
+    "parent": "553",
+    "textEn": "Compact"
+  },
+  {
+    "id": "602",
+    "text": "중형",
+    "data": "S*G*EVCAM-*****",
+    "parent": "553",
+    "textEn": "Midsize"
+  },
+  {
+    "id": "603",
+    "text": "의자 가마",
+    "data": "S*G*EVCAH-*****",
+    "parent": "553",
+    "textEn": "Sedan"
+  },
+  {
+    "id": "604",
+    "text": "오픈베드 트럭",
+    "data": "S*G*EVCO--*****",
+    "parent": "553",
+    "textEn": "Open-bed truck"
+  },
+  {
+    "id": "605",
+    "text": "찾다",
+    "data": "S*G*EVCOL-*****",
+    "parent": "553",
+    "textEn": "Pickup"
+  },
+  {
+    "id": "606",
+    "text": "작은",
+    "data": "S*G*EVCOM-*****",
+    "parent": "553",
+    "textEn": "Small"
+  },
+  {
+    "id": "607",
+    "text": "크기가 큰",
+    "data": "S*G*EVCOH-*****",
+    "parent": "553",
+    "textEn": "Large"
+  },
+  {
+    "id": "608",
+    "text": "다중승용차량",
+    "data": "S*G*EVCM--*****",
+    "parent": "553",
+    "textEn": "Multiple passenger vehicle"
+  },
+  {
+    "id": "609",
+    "text": "봉고차",
+    "data": "S*G*EVCML-*****",
+    "parent": "553",
+    "textEn": "Van"
+  },
+  {
+    "id": "610",
+    "text": "소형버스",
+    "data": "S*G*EVCMM-*****",
+    "parent": "553",
+    "textEn": "Small bus"
+  },
+  {
+    "id": "611",
+    "text": "대형버스",
+    "data": "S*G*EVCMH-*****",
+    "parent": "553",
+    "textEn": "Large bus"
+  },
+  {
+    "id": "612",
+    "text": "유틸리티 차량",
+    "data": "S*G*EVCU--*****",
+    "parent": "553",
+    "textEn": "Utility vehicle"
+  },
+  {
+    "id": "613",
+    "text": "스포츠 유틸리티 차량(SUV)",
+    "data": "S*G*EVCUL-*****",
+    "parent": "553",
+    "textEn": "Sport utility vehicle (SUV)"
+  },
+  {
+    "id": "614",
+    "text": "소형 박스 트럭",
+    "data": "S*G*EVCUM-*****",
+    "parent": "553",
+    "textEn": "Small box truck"
+  },
+  {
+    "id": "615",
+    "text": "대형 박스 트럭",
+    "data": "S*G*EVCUH-*****",
+    "parent": "553",
+    "textEn": "Large box truck"
+  },
+  {
+    "id": "616",
+    "text": "지프형 차량",
+    "data": "S*G*EVCJ--*****",
+    "parent": "553",
+    "textEn": "Jeep type vehicle"
+  },
+  {
+    "id": "617",
+    "text": "소형/경량",
+    "data": "S*G*EVCJL-*****",
+    "parent": "553",
+    "textEn": "Small/light"
+  },
+  {
+    "id": "618",
+    "text": "중간",
+    "data": "S*G*EVCJM-*****",
+    "parent": "553",
+    "textEn": "Medium"
+  },
+  {
+    "id": "619",
+    "text": "대형/무거움",
+    "data": "S*G*EVCJH-*****",
+    "parent": "553",
+    "textEn": "Large/heavy"
+  },
+  {
+    "id": "620",
+    "text": "박스 트레일러가 있는 트랙터 트레일러 트럭",
+    "data": "S*G*EVCT--*****",
+    "parent": "553",
+    "textEn": "Tractor trailer truck with box trailer"
+  },
+  {
+    "id": "621",
+    "text": "소형/경량 박스 트레일러",
+    "data": "S*G*EVCTL-*****",
+    "parent": "553",
+    "textEn": "Small/light box trailer"
+  },
+  {
+    "id": "622",
+    "text": "중형 박스 트레일러",
+    "data": "S*G*EVCTM-*****",
+    "parent": "553",
+    "textEn": "Medium box trailer"
+  },
+  {
+    "id": "623",
+    "text": "대형/무거운 박스 트레일러",
+    "data": "S*G*EVCTH-*****",
+    "parent": "553",
+    "textEn": "Large/heavy box trailer"
+  },
+  {
+    "id": "624",
+    "text": "평상형 트레일러가 장착된 트랙터 트레일러 트럭",
+    "data": "S*G*EVCF--*****",
+    "parent": "553",
+    "textEn": "Tractor trailer truck with flatbed trailer"
+  },
+  {
+    "id": "625",
+    "text": "소형/경량 평판 트레일러",
+    "data": "S*G*EVCFL-*****",
+    "parent": "553",
+    "textEn": "Small/light flatbed trailer"
+  },
+  {
+    "id": "626",
+    "text": "중형 평판 트레일러",
+    "data": "S*G*EVCFM-*****",
+    "parent": "553",
+    "textEn": "Medium flatbed trailer"
+  },
+  {
+    "id": "627",
+    "text": "대형/무거운 평상형 트레일러",
+    "data": "S*G*EVCFH-*****",
+    "parent": "553",
+    "textEn": "Large/heavy flatbed trailer"
+  },
+  {
+    "id": "628",
+    "text": "팩 동물",
+    "data": "S*G*EVM---*****",
+    "parent": "553",
+    "textEn": "Pack animal(s)"
+  },
+  {
+    "id": "629",
+    "text": "미사일 지원",
+    "data": "S*G*EVS---*****",
+    "parent": "553",
+    "textEn": "Missile support"
+  },
+  {
+    "id": "630",
+    "text": "트랜스로더",
+    "data": "S*G*EVST--*****",
+    "parent": "553",
+    "textEn": "Transloader"
+  },
+  {
+    "id": "631",
+    "text": "운송자",
+    "data": "S*G*EVSR--*****",
+    "parent": "553",
+    "textEn": "Transporter"
+  },
+  {
+    "id": "632",
+    "text": "크레인/적재 장치",
+    "data": "S*G*EVSC--*****",
+    "parent": "553",
+    "textEn": "Crane/loading device"
+  },
+  {
+    "id": "633",
+    "text": "추진제 수송기",
+    "data": "S*G*EVSP--*****",
+    "parent": "553",
+    "textEn": "Propellant transporter"
+  },
+  {
+    "id": "634",
+    "text": "탄두 수송기",
+    "data": "S*G*EVSW--*****",
+    "parent": "553",
+    "textEn": "Warhead transporter"
+  },
+  {
+    "id": "635",
+    "text": "감지기",
+    "data": "S*G*ES----*****",
+    "parent": "483",
+    "textEn": "Sensor"
+  },
+  {
+    "id": "636",
+    "text": "레이더",
+    "data": "S*G*ESR---*****",
+    "parent": "635",
+    "textEn": "Radar"
+  },
+  {
+    "id": "637",
+    "text": "배치됨",
+    "data": "S*G*ESE---*****",
+    "parent": "635",
+    "textEn": "Emplaced"
+  },
+  {
+    "id": "638",
+    "text": "IED",
+    "data": "S*G*EXI---*****",
+    "parent": "483",
+    "textEn": "IED"
+  },
+  {
+    "id": "639",
+    "text": "원자 램프",
+    "data": "S*G*EXL---*****",
+    "parent": "483",
+    "textEn": "Laser"
+  },
+  {
+    "id": "640",
+    "text": "CBRN 장비",
+    "data": "S*G*EXN---*****",
+    "parent": "483",
+    "textEn": "CBRN equipment"
+  },
+  {
+    "id": "641",
+    "text": "화염방사기",
+    "data": "S*G*EXF---*****",
+    "parent": "483",
+    "textEn": "Flame thrower"
+  },
+  {
+    "id": "642",
+    "text": "지뢰",
+    "data": "S*G*EXM---*****",
+    "parent": "483",
+    "textEn": "Land mines"
+  },
+  {
+    "id": "643",
+    "text": "클레이모어",
+    "data": "S*G*EXMC--*****",
+    "parent": "642",
+    "textEn": "Claymore"
+  },
+  {
+    "id": "644",
+    "text": "치명적이지 않음",
+    "data": "S*G*EXML--*****",
+    "parent": "642",
+    "textEn": "Less than lethal"
+  },
+  {
+    "id": "645",
+    "text": "시설",
+    "data": "S*G*I-----H****",
+    "parent": "107",
+    "textEn": "Installation"
+  },
+  {
+    "id": "646",
+    "text": "원료 생산/저장",
+    "data": "S*G*IR----H****",
+    "parent": "645",
+    "textEn": "Raw material production/storage"
+  },
+  {
+    "id": "647",
+    "text": "기뢰/지뢰",
+    "data": "S*G*IRM---H****",
+    "parent": "646",
+    "textEn": "Mine"
+  },
+  {
+    "id": "648",
+    "text": "석유/가스/석유",
+    "data": "S*G*IRP---H****",
+    "parent": "646",
+    "textEn": "Petroleum/gas/oil"
+  },
+  {
+    "id": "649",
+    "text": "화생방(CBRN)",
+    "data": "S*G*IRN---H****",
+    "parent": "646",
+    "textEn": "CBRN"
+  },
+  {
+    "id": "650",
+    "text": "생물학",
+    "data": "S*G*IRNB--H****",
+    "parent": "649",
+    "textEn": "Biological"
+  },
+  {
+    "id": "651",
+    "text": "화학",
+    "data": "S*G*IRNC--H****",
+    "parent": "649",
+    "textEn": "Chemical"
+  },
+  {
+    "id": "652",
+    "text": "핵",
+    "data": "S*G*IRNN--H****",
+    "parent": "649",
+    "textEn": "Nuclear"
+  },
+  {
+    "id": "653",
+    "text": "가공시설",
+    "data": "S*G*IP----H****",
+    "parent": "645",
+    "textEn": "Processing facility"
+  },
+  {
+    "id": "654",
+    "text": "오염 제거",
+    "data": "S*G*IPD---H****",
+    "parent": "653",
+    "textEn": "Decontamination"
+  },
+  {
+    "id": "655",
+    "text": "장비 제조",
+    "data": "S*G*IE----H****",
+    "parent": "645",
+    "textEn": "Equipment manufacture"
+  },
+  {
+    "id": "656",
+    "text": "서비스, ​​연구, 유틸리티 시설",
+    "data": "S*G*IU----H****",
+    "parent": "645",
+    "textEn": "Service, research, utility facility"
+  },
+  {
+    "id": "657",
+    "text": "기술연구시설",
+    "data": "S*G*IUR---H****",
+    "parent": "656",
+    "textEn": "Technological research facility"
+  },
+  {
+    "id": "658",
+    "text": "통신시설",
+    "data": "S*G*IUT---H****",
+    "parent": "656",
+    "textEn": "Telecommunications facility"
+  },
+  {
+    "id": "659",
+    "text": "전력설비",
+    "data": "S*G*IUE---H****",
+    "parent": "656",
+    "textEn": "Electric power facility"
+  },
+  {
+    "id": "660",
+    "text": "원자력 발전소",
+    "data": "S*G*IUEN--H****",
+    "parent": "659",
+    "textEn": "Nuclear plant"
+  },
+  {
+    "id": "661",
+    "text": "댐",
+    "data": "S*G*IUED--H****",
+    "parent": "659",
+    "textEn": "Dam"
+  },
+  {
+    "id": "662",
+    "text": "화석연료",
+    "data": "S*G*IUEF--H****",
+    "parent": "659",
+    "textEn": "Fossil fuel"
+  },
+  {
+    "id": "663",
+    "text": "공공 물 서비스",
+    "data": "S*G*IUP---H****",
+    "parent": "656",
+    "textEn": "Public water services"
+  },
+  {
+    "id": "664",
+    "text": "원자력",
+    "data": "S*G*IMF---H****",
+    "parent": "645",
+    "textEn": "Nuclear energy"
+  },
+  {
+    "id": "665",
+    "text": "원자력 원자로",
+    "data": "S*G*IMFA--H****",
+    "parent": "664",
+    "textEn": "Atomic energy reactor"
+  },
+  {
+    "id": "666",
+    "text": "핵물질 생산",
+    "data": "S*G*IMFP--H****",
+    "parent": "664",
+    "textEn": "Nuclear material production"
+  },
+  {
+    "id": "667",
+    "text": "무기등급",
+    "data": "S*G*IMFPW-H****",
+    "parent": "666",
+    "textEn": "Weapons grade"
+  },
+  {
+    "id": "668",
+    "text": "핵물질 저장",
+    "data": "S*G*IMFS--H****",
+    "parent": "664",
+    "textEn": "Nuclear material storage"
+  },
+  {
+    "id": "669",
+    "text": "항공기 생산 및 조립",
+    "data": "S*G*IMA---H****",
+    "parent": "645",
+    "textEn": "Aircraft production & assembly"
+  },
+  {
+    "id": "670",
+    "text": "탄약 및 폭발물 생산",
+    "data": "S*G*IME---H****",
+    "parent": "645",
+    "textEn": "Ammunition and explosives production"
+  },
+  {
+    "id": "671",
+    "text": "군비생산",
+    "data": "S*G*IMG---H****",
+    "parent": "645",
+    "textEn": "Armament production"
+  },
+  {
+    "id": "672",
+    "text": "군용 차량 생산",
+    "data": "S*G*IMV---H****",
+    "parent": "645",
+    "textEn": "Military vehicle production"
+  },
+  {
+    "id": "673",
+    "text": "공병장비 생산",
+    "data": "S*G*IMN---H****",
+    "parent": "645",
+    "textEn": "Engineering equipment production"
+  },
+  {
+    "id": "674",
+    "text": "교량",
+    "data": "S*G*IMNB--H****",
+    "parent": "673",
+    "textEn": "Bridge"
+  },
+  {
+    "id": "675",
+    "text": "화학 및 생물학전 생산",
+    "data": "S*G*IMC---H****",
+    "parent": "645",
+    "textEn": "Chemical & biological warfare production"
+  },
+  {
+    "id": "676",
+    "text": "선박 건조",
+    "data": "S*G*IMS---H****",
+    "parent": "645",
+    "textEn": "Ship construction"
+  },
+  {
+    "id": "677",
+    "text": "미사일 및 우주시스템 생산",
+    "data": "S*G*IMM---H****",
+    "parent": "645",
+    "textEn": "Missile & space system production"
+  },
+  {
+    "id": "678",
+    "text": "정부 리더십",
+    "data": "S*G*IG----H****",
+    "parent": "645",
+    "textEn": "Government leadership"
+  },
+  {
+    "id": "679",
+    "text": "군사기지/시설",
+    "data": "S*G*IB----H****",
+    "parent": "645",
+    "textEn": "Military base/facility"
+  },
+  {
+    "id": "680",
+    "text": "공항/공군기지",
+    "data": "S*G*IBA---H****",
+    "parent": "679",
+    "textEn": "Airport/airbase"
+  },
+  {
+    "id": "681",
+    "text": "항구/해군기지",
+    "data": "S*G*IBN---H****",
+    "parent": "679",
+    "textEn": "Seaport/naval base"
+  },
+  {
+    "id": "682",
+    "text": "교통시설",
+    "data": "S*G*IT----H****",
+    "parent": "645",
+    "textEn": "Transport facility"
+  },
+  {
+    "id": "683",
+    "text": "의료시설",
+    "data": "S*G*IX----H****",
+    "parent": "645",
+    "textEn": "Medical facility"
+  },
+  {
+    "id": "684",
+    "text": "병원",
+    "data": "S*G*IXH---H****",
+    "parent": "683",
+    "textEn": "Hospital"
+  },
+  {
+    "id": "685",
+    "text": "해상 항적",
+    "data": "S*S*------*****",
+    "parent": "0",
+    "textEn": "Sea surface track"
+  },
+  {
+    "id": "686",
+    "text": "전투원",
+    "data": "S*S*C-----*****",
+    "parent": "685",
+    "textEn": "Combatant"
+  },
+  {
+    "id": "687",
+    "text": "선",
+    "data": "S*S*CL----*****",
+    "parent": "686",
+    "textEn": "Line"
+  },
+  {
+    "id": "688",
+    "text": "항공모함",
+    "data": "S*S*CLCV--*****",
+    "parent": "687",
+    "textEn": "Carrier"
+  },
+  {
+    "id": "689",
+    "text": "전함",
+    "data": "S*S*CLBB--*****",
+    "parent": "687",
+    "textEn": "Battleship"
+  },
+  {
+    "id": "690",
+    "text": "순양함",
+    "data": "S*S*CLCC--*****",
+    "parent": "687",
+    "textEn": "Cruiser"
+  },
+  {
+    "id": "691",
+    "text": "구축함",
+    "data": "S*S*CLDD--*****",
+    "parent": "687",
+    "textEn": "Destroyer"
+  },
+  {
+    "id": "692",
+    "text": "호위함/초계함",
+    "data": "S*S*CLFF--*****",
+    "parent": "687",
+    "textEn": "Frigate/corvette"
+  },
+  {
+    "id": "693",
+    "text": "연안 전투원",
+    "data": "S*S*CLLL--*****",
+    "parent": "687",
+    "textEn": "Littoral combatant"
+  },
+  {
+    "id": "694",
+    "text": "대잠전 임무 패키지",
+    "data": "S*S*CLLLAS*****",
+    "parent": "687",
+    "textEn": "Antisubmarine warfare mission package"
+  },
+  {
+    "id": "695",
+    "text": "광산 전쟁 임무 패키지",
+    "data": "S*S*CLLLMI*****",
+    "parent": "687",
+    "textEn": "Mine warfare mission package"
+  },
+  {
+    "id": "696",
+    "text": "SUW(수상전) 임무 패키지",
+    "data": "S*S*CLLLSU*****",
+    "parent": "687",
+    "textEn": "Surface warfare (SUW) mission package"
+  },
+  {
+    "id": "697",
+    "text": "수륙 양용 전투함",
+    "data": "S*S*CA----*****",
+    "parent": "686",
+    "textEn": "Amphibious warfare ship"
+  },
+  {
+    "id": "698",
+    "text": "강습함정",
+    "data": "S*S*CALA--*****",
+    "parent": "697",
+    "textEn": "Assault vessel"
+  },
+  {
+    "id": "699",
+    "text": "상륙함",
+    "data": "S*S*CALS--*****",
+    "parent": "697",
+    "textEn": "Landing ship"
+  },
+  {
+    "id": "700",
+    "text": "중간",
+    "data": "S*S*CALSM-*****",
+    "parent": "699",
+    "textEn": "Medium"
+  },
+  {
+    "id": "701",
+    "text": "전차",
+    "data": "S*S*CALST-*****",
+    "parent": "699",
+    "textEn": "Tank"
+  },
+  {
+    "id": "702",
+    "text": "상륙정",
+    "data": "S*S*CALC--*****",
+    "parent": "697",
+    "textEn": "Landing craft"
+  },
+  {
+    "id": "703",
+    "text": "기뢰전함정",
+    "data": "S*S*CM----*****",
+    "parent": "686",
+    "textEn": "Mine warfare vessel"
+  },
+  {
+    "id": "704",
+    "text": "기뢰부설함",
+    "data": "S*S*CMML--*****",
+    "parent": "703",
+    "textEn": "Minelayer"
+  },
+  {
+    "id": "705",
+    "text": "소해함",
+    "data": "S*S*CMMS--*****",
+    "parent": "703",
+    "textEn": "Minesweeper"
+  },
+  {
+    "id": "706",
+    "text": "기뢰탐색함",
+    "data": "S*S*CMMH--*****",
+    "parent": "703",
+    "textEn": "Minehunter"
+  },
+  {
+    "id": "707",
+    "text": "MCM 지원",
+    "data": "S*S*CMMA--*****",
+    "parent": "703",
+    "textEn": "MCM support"
+  },
+  {
+    "id": "708",
+    "text": "순찰",
+    "data": "S*S*CP----*****",
+    "parent": "686",
+    "textEn": "Patrol"
+  },
+  {
+    "id": "709",
+    "text": "대잠수함전",
+    "data": "S*S*CPSB--*****",
+    "parent": "708",
+    "textEn": "Antisubmarine warfare"
+  },
+  {
+    "id": "710",
+    "text": "대함전",
+    "data": "S*S*CPSU--*****",
+    "parent": "708",
+    "textEn": "Antisurface warfare"
+  },
+  {
+    "id": "711",
+    "text": "대함미사일",
+    "data": "S*S*CPSUM-*****",
+    "parent": "710",
+    "textEn": "Antiship missile"
+  },
+  {
+    "id": "712",
+    "text": "수뢰",
+    "data": "S*S*CPSUT-*****",
+    "parent": "710",
+    "textEn": "Torpedo"
+  },
+  {
+    "id": "713",
+    "text": "총",
+    "data": "S*S*CPSUG-*****",
+    "parent": "710",
+    "textEn": "Gun"
+  },
+  {
+    "id": "714",
+    "text": "호버크라프트",
+    "data": "S*S*CH----*****",
+    "parent": "686",
+    "textEn": "Hovercraft"
+  },
+  {
+    "id": "715",
+    "text": "해군 그룹",
+    "data": "S*S*G-----*****",
+    "parent": "686",
+    "textEn": "Navy group"
+  },
+  {
+    "id": "716",
+    "text": "해군 특무부대",
+    "data": "S*S*GT----*****",
+    "parent": "715",
+    "textEn": "Navy task force"
+  },
+  {
+    "id": "717",
+    "text": "해군 태스크 그룹",
+    "data": "S*S*GG----*****",
+    "parent": "715",
+    "textEn": "Navy task group"
+  },
+  {
+    "id": "718",
+    "text": "해군특무부대",
+    "data": "S*S*GU----*****",
+    "parent": "715",
+    "textEn": "Navy task unit"
+  },
+  {
+    "id": "719",
+    "text": "호송",
+    "data": "S*S*GC----*****",
+    "parent": "715",
+    "textEn": "Convoy"
+  },
+  {
+    "id": "720",
+    "text": "표면 미끼",
+    "data": "S*S*CD----*****",
+    "parent": "686",
+    "textEn": "Surface decoy"
+  },
+  {
+    "id": "721",
+    "text": "무인수상차량",
+    "data": "S*S*CU----*****",
+    "parent": "686",
+    "textEn": "Unmanned surface vehicle"
+  },
+  {
+    "id": "722",
+    "text": "기뢰대항",
+    "data": "S*S*CUM---*****",
+    "parent": "686",
+    "textEn": "Mine countermeasures"
+  },
+  {
+    "id": "723",
+    "text": "대잠수함전",
+    "data": "S*S*CUS---*****",
+    "parent": "686",
+    "textEn": "Antisubmarine warfare"
+  },
+  {
+    "id": "724",
+    "text": "대함전",
+    "data": "S*S*CUN---*****",
+    "parent": "686",
+    "textEn": "Antisurface warfare"
+  },
+  {
+    "id": "725",
+    "text": "원격 다중 임무 차량",
+    "data": "S*S*CUR---*****",
+    "parent": "686",
+    "textEn": "Remote multimission vehicle"
+  },
+  {
+    "id": "726",
+    "text": "비전투원",
+    "data": "S*S*N-----*****",
+    "parent": "685",
+    "textEn": "Noncombatant"
+  },
+  {
+    "id": "727",
+    "text": "보충 진행 중",
+    "data": "S*S*NR----*****",
+    "parent": "726",
+    "textEn": "Underway replenishment"
+  },
+  {
+    "id": "728",
+    "text": "함대 지원(텐더/예인선)",
+    "data": "S*S*NF----*****",
+    "parent": "726",
+    "textEn": "Fleet support (tender/tug)"
+  },
+  {
+    "id": "729",
+    "text": "지능(해양학, AGI)",
+    "data": "S*S*NI----*****",
+    "parent": "726",
+    "textEn": "Intelligence (oceanographic, AGI)"
+  },
+  {
+    "id": "730",
+    "text": "서비스 및 지원 항구",
+    "data": "S*S*NS----*****",
+    "parent": "726",
+    "textEn": "Service & support harbor"
+  },
+  {
+    "id": "731",
+    "text": "병원선",
+    "data": "S*S*NM----*****",
+    "parent": "726",
+    "textEn": "Hospital ship"
+  },
+  {
+    "id": "732",
+    "text": "호버크라프트",
+    "data": "S*S*NH----*****",
+    "parent": "726",
+    "textEn": "Hovercraft"
+  },
+  {
+    "id": "733",
+    "text": "상인",
+    "data": "S*S*XM----*****",
+    "parent": "685",
+    "textEn": "Merchant"
+  },
+  {
+    "id": "734",
+    "text": "화물",
+    "data": "S*S*XMC---*****",
+    "parent": "733",
+    "textEn": "Cargo"
+  },
+  {
+    "id": "735",
+    "text": "롤온/롤오프",
+    "data": "S*S*XMR---*****",
+    "parent": "733",
+    "textEn": "Roll on/roll off"
+  },
+  {
+    "id": "736",
+    "text": "급유/탱커",
+    "data": "S*S*XMO---*****",
+    "parent": "733",
+    "textEn": "Oiler/tanker"
+  },
+  {
+    "id": "737",
+    "text": "예인선",
+    "data": "S*S*XMTU--*****",
+    "parent": "733",
+    "textEn": "Tug"
+  },
+  {
+    "id": "738",
+    "text": "도선",
+    "data": "S*S*XMF---*****",
+    "parent": "733",
+    "textEn": "Ferry"
+  },
+  {
+    "id": "739",
+    "text": "승객",
+    "data": "S*S*XMP---*****",
+    "parent": "733",
+    "textEn": "Passenger"
+  },
+  {
+    "id": "740",
+    "text": "위험물질(HAZMAT)",
+    "data": "S*S*XMH---*****",
+    "parent": "733",
+    "textEn": "Hazardous materials (HAZMAT)"
+  },
+  {
+    "id": "741",
+    "text": "예인선",
+    "data": "S*S*XMTO--*****",
+    "parent": "733",
+    "textEn": "Towing vessel"
+  },
+  {
+    "id": "742",
+    "text": "어업",
+    "data": "S*S*XF----*****",
+    "parent": "685",
+    "textEn": "Fishing"
+  },
+  {
+    "id": "743",
+    "text": "표류자",
+    "data": "S*S*XFDF--*****",
+    "parent": "742",
+    "textEn": "Drifter"
+  },
+  {
+    "id": "744",
+    "text": "준설선",
+    "data": "S*S*XFDR--*****",
+    "parent": "742",
+    "textEn": "Dredge"
+  },
+  {
+    "id": "745",
+    "text": "트롤 어선",
+    "data": "S*S*XFTR--*****",
+    "parent": "742",
+    "textEn": "Trawler"
+  },
+  {
+    "id": "746",
+    "text": "레저 공예",
+    "data": "S*S*XR----*****",
+    "parent": "685",
+    "textEn": "Leisure craft"
+  },
+  {
+    "id": "747",
+    "text": "법 집행 선박",
+    "data": "S*S*XL----*****",
+    "parent": "685",
+    "textEn": "Law enforcement vessel"
+  },
+  {
+    "id": "748",
+    "text": "호버크라프트",
+    "data": "S*S*XH----*****",
+    "parent": "685",
+    "textEn": "Hovercraft"
+  },
+  {
+    "id": "749",
+    "text": "고속 레저선박",
+    "data": "S*S*XA----*****",
+    "parent": "685",
+    "textEn": "Fast recreational craft"
+  },
+  {
+    "id": "750",
+    "text": "견고한 선체 풍선 보트",
+    "data": "S*S*XAR---*****",
+    "parent": "685",
+    "textEn": "Rigid-hull inflatable boat"
+  },
+  {
+    "id": "751",
+    "text": "스피드 보트",
+    "data": "S*S*XAS---*****",
+    "parent": "685",
+    "textEn": "Speed boat"
+  },
+  {
+    "id": "752",
+    "text": "개인용 선박",
+    "data": "S*S*XP----*****",
+    "parent": "685",
+    "textEn": "Personal watercraft"
+  },
+  {
+    "id": "753",
+    "text": "자신의 트랙",
+    "data": "S*S*O-----*****",
+    "parent": "685",
+    "textEn": "Own track"
+  },
+  {
+    "id": "754",
+    "text": "수중 항적",
+    "data": "S*U*------*****",
+    "parent": "0",
+    "textEn": "Subsurface track"
+  },
+  {
+    "id": "755",
+    "text": "잠수함",
+    "data": "S*U*S-----*****",
+    "parent": "754",
+    "textEn": "Submarine"
+  },
+  {
+    "id": "756",
+    "text": "표면화",
+    "data": "S*U*SF----*****",
+    "parent": "755",
+    "textEn": "Surfaced"
+  },
+  {
+    "id": "757",
+    "text": "해저 착저",
+    "data": "S*U*SB----*****",
+    "parent": "755",
+    "textEn": "Bottomed"
+  },
+  {
+    "id": "758",
+    "text": "Certsub",
+    "data": "S*U*SR----*****",
+    "parent": "755",
+    "textEn": "Certsub"
+  },
+  {
+    "id": "759",
+    "text": "잠수함이 아닌",
+    "data": "S*U*SX----*****",
+    "parent": "755",
+    "textEn": "Nonsubmarine"
+  },
+  {
+    "id": "760",
+    "text": "핵 추진",
+    "data": "S*U*SN----*****",
+    "parent": "755",
+    "textEn": "Nuclear propulsion"
+  },
+  {
+    "id": "761",
+    "text": "표면화",
+    "data": "S*U*SNF---*****",
+    "parent": "760",
+    "textEn": "Surfaced"
+  },
+  {
+    "id": "762",
+    "text": "공격(SSN)",
+    "data": "S*U*SNA---*****",
+    "parent": "760",
+    "textEn": "Attack (SSN)"
+  },
+  {
+    "id": "763",
+    "text": "미사일(유형 불명)",
+    "data": "S*U*SNM---*****",
+    "parent": "760",
+    "textEn": "Missile (type unknown)"
+  },
+  {
+    "id": "764",
+    "text": "유도미사일(SSGN)",
+    "data": "S*U*SNG---*****",
+    "parent": "760",
+    "textEn": "Guided missile (SSGN)"
+  },
+  {
+    "id": "765",
+    "text": "탄도미사일(SSBN)",
+    "data": "S*U*SNB---*****",
+    "parent": "760",
+    "textEn": "Ballistic missile (SSBN)"
+  },
+  {
+    "id": "766",
+    "text": "재래식 추진",
+    "data": "S*U*SC----*****",
+    "parent": "755",
+    "textEn": "Conventional propulsion"
+  },
+  {
+    "id": "767",
+    "text": "표면화",
+    "data": "S*U*SCF---*****",
+    "parent": "766",
+    "textEn": "Surfaced"
+  },
+  {
+    "id": "768",
+    "text": "공격 (SS)",
+    "data": "S*U*SCA---*****",
+    "parent": "766",
+    "textEn": "Attack (SS)"
+  },
+  {
+    "id": "769",
+    "text": "미사일(유형 불명)",
+    "data": "S*U*SCM---*****",
+    "parent": "766",
+    "textEn": "Missile (type unknown)"
+  },
+  {
+    "id": "770",
+    "text": "유도미사일(SSG)",
+    "data": "S*U*SCG---*****",
+    "parent": "766",
+    "textEn": "Guided missile (SSG)"
+  },
+  {
+    "id": "771",
+    "text": "탄도미사일(SSB)",
+    "data": "S*U*SCB---*****",
+    "parent": "766",
+    "textEn": "Ballistic missile (SSB)"
+  },
+  {
+    "id": "772",
+    "text": "기타 잠수정",
+    "data": "S*U*SO----*****",
+    "parent": "755",
+    "textEn": "Other submersible"
+  },
+  {
+    "id": "773",
+    "text": "표면화",
+    "data": "S*U*SOF---*****",
+    "parent": "772",
+    "textEn": "Surfaced"
+  },
+  {
+    "id": "774",
+    "text": "무인잠수정(UUV)",
+    "data": "S*U*SU----*****",
+    "parent": "772",
+    "textEn": "Unmanned underwater vehicle (UUV)"
+  },
+  {
+    "id": "775",
+    "text": "기뢰전",
+    "data": "S*U*SUM---*****",
+    "parent": "772",
+    "textEn": "Mine warfare"
+  },
+  {
+    "id": "776",
+    "text": "대잠수함전",
+    "data": "S*U*SUS---*****",
+    "parent": "772",
+    "textEn": "Antisubmarine warfare"
+  },
+  {
+    "id": "777",
+    "text": "대함전",
+    "data": "S*U*SUN---*****",
+    "parent": "772",
+    "textEn": "Antisurface warfare"
+  },
+  {
+    "id": "778",
+    "text": "POSSUB-1",
+    "data": "S*U*S1----*****",
+    "parent": "772",
+    "textEn": "POSSUB-1"
+  },
+  {
+    "id": "779",
+    "text": "POSSUB-2",
+    "data": "S*U*S2----*****",
+    "parent": "772",
+    "textEn": "POSSUB-2"
+  },
+  {
+    "id": "780",
+    "text": "POSSUB-3",
+    "data": "S*U*S3----*****",
+    "parent": "772",
+    "textEn": "POSSUB-3"
+  },
+  {
+    "id": "781",
+    "text": "POSSUB-4",
+    "data": "S*U*S4----*****",
+    "parent": "772",
+    "textEn": "POSSUB-4"
+  },
+  {
+    "id": "782",
+    "text": "문제",
+    "data": "S*U*SL----*****",
+    "parent": "772",
+    "textEn": "PROBSUB"
+  },
+  {
+    "id": "783",
+    "text": "스노클링",
+    "data": "S*U*SK----*****",
+    "parent": "772",
+    "textEn": "Snorkeling"
+  },
+  {
+    "id": "784",
+    "text": "수중무기",
+    "data": "S*U*W-----*****",
+    "parent": "754",
+    "textEn": "Underwater weapon"
+  },
+  {
+    "id": "785",
+    "text": "수뢰",
+    "data": "S*U*WT----*****",
+    "parent": "784",
+    "textEn": "Torpedo"
+  },
+  {
+    "id": "786",
+    "text": "기뢰",
+    "data": "S*U*WM----*****",
+    "parent": "784",
+    "textEn": "Sea mine"
+  },
+  {
+    "id": "787",
+    "text": "중화됨",
+    "data": "S*U*WMD---*****",
+    "parent": "786",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "788",
+    "text": "해저기뢰",
+    "data": "S*U*WMG---*****",
+    "parent": "786",
+    "textEn": "Sea mine (ground)"
+  },
+  {
+    "id": "789",
+    "text": "중화됨",
+    "data": "S*U*WMGD--*****",
+    "parent": "788",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "790",
+    "text": "해저 훈련기뢰",
+    "data": "S*U*WMGX--*****",
+    "parent": "788",
+    "textEn": "Ground (bottom) exercise mine"
+  },
+  {
+    "id": "791",
+    "text": "그라운드(하단) MILEC",
+    "data": "S*U*WMGE--*****",
+    "parent": "788",
+    "textEn": "Ground (bottom) MILEC"
+  },
+  {
+    "id": "792",
+    "text": "그라운드(하단) MILCO",
+    "data": "S*U*WMGC--*****",
+    "parent": "788",
+    "textEn": "Ground (bottom) MILCO"
+  },
+  {
+    "id": "793",
+    "text": "접지(하단) 네거티브 재획득",
+    "data": "S*U*WMGR--*****",
+    "parent": "788",
+    "textEn": "Ground (bottom) negative reacquisition"
+  },
+  {
+    "id": "794",
+    "text": "지상(하단) 비광산 유사 접촉",
+    "data": "S*U*WMGO--*****",
+    "parent": "788",
+    "textEn": "Ground (bottom) non-mine mine-like contact"
+  },
+  {
+    "id": "795",
+    "text": "계류기뢰",
+    "data": "S*U*WMM---*****",
+    "parent": "786",
+    "textEn": "Sea mine (moored)"
+  },
+  {
+    "id": "796",
+    "text": "중화됨",
+    "data": "S*U*WMMD--*****",
+    "parent": "788",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "797",
+    "text": "계류 훈련기뢰",
+    "data": "S*U*WMMX--*****",
+    "parent": "786",
+    "textEn": "Moored exercise mine"
+  },
+  {
+    "id": "798",
+    "text": "정박된 MILEC",
+    "data": "S*U*WMME--*****",
+    "parent": "786",
+    "textEn": "Moored MILEC"
+  },
+  {
+    "id": "799",
+    "text": "정박된 MILCO",
+    "data": "S*U*WMMC--*****",
+    "parent": "786",
+    "textEn": "Moored MILCO"
+  },
+  {
+    "id": "800",
+    "text": "정박된 부정적인 재획득",
+    "data": "S*U*WMMR--*****",
+    "parent": "786",
+    "textEn": "Moored negative reacquisition"
+  },
+  {
+    "id": "801",
+    "text": "광산이 아닌 광산과 유사한 물체가 정박되어 있음",
+    "data": "S*U*WMMO--*****",
+    "parent": "786",
+    "textEn": "Moored non-mine mine-like object"
+  },
+  {
+    "id": "802",
+    "text": "부유기뢰",
+    "data": "S*U*WMF---*****",
+    "parent": "786",
+    "textEn": "Sea mine (floating)"
+  },
+  {
+    "id": "803",
+    "text": "중화됨",
+    "data": "S*U*WMFD--*****",
+    "parent": "802",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "804",
+    "text": "부유 훈련기뢰",
+    "data": "S*U*WMFX--*****",
+    "parent": "802",
+    "textEn": "Floating exercise mine"
+  },
+  {
+    "id": "805",
+    "text": "플로팅 밀렉",
+    "data": "S*U*WMFE--*****",
+    "parent": "802",
+    "textEn": "Floating MILEC"
+  },
+  {
+    "id": "806",
+    "text": "플로팅 밀코",
+    "data": "S*U*WMFC--*****",
+    "parent": "802",
+    "textEn": "Floating MILCO"
+  },
+  {
+    "id": "807",
+    "text": "플로팅 네거티브 재획득",
+    "data": "S*U*WMFR--*****",
+    "parent": "802",
+    "textEn": "Floating negative reacquisition"
+  },
+  {
+    "id": "808",
+    "text": "광산이 아닌 부유형 광산 유사 접점",
+    "data": "S*U*WMFO--*****",
+    "parent": "802",
+    "textEn": "Floating non-mine mine-like contact"
+  },
+  {
+    "id": "809",
+    "text": "기타 위치 기뢰",
+    "data": "S*U*WMO---*****",
+    "parent": "786",
+    "textEn": "Sea mine (other position)"
+  },
+  {
+    "id": "810",
+    "text": "중화됨",
+    "data": "S*U*WMOD--*****",
+    "parent": "809",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "811",
+    "text": "일반 훈련기뢰",
+    "data": "S*U*WMX---*****",
+    "parent": "786",
+    "textEn": "General exercise mine"
+  },
+  {
+    "id": "812",
+    "text": "일반 MILEC",
+    "data": "S*U*WME---*****",
+    "parent": "786",
+    "textEn": "General MILEC"
+  },
+  {
+    "id": "813",
+    "text": "일반 광산 앵커",
+    "data": "S*U*WMA---*****",
+    "parent": "786",
+    "textEn": "General mine anchor"
+  },
+  {
+    "id": "814",
+    "text": "일반 MILCO",
+    "data": "S*U*WMC---*****",
+    "parent": "786",
+    "textEn": "General MILCO"
+  },
+  {
+    "id": "815",
+    "text": "일반 부정적 재취득",
+    "data": "S*U*WMR---*****",
+    "parent": "786",
+    "textEn": "General negative reacquisition"
+  },
+  {
+    "id": "816",
+    "text": "일반 방해물",
+    "data": "S*U*WMB---*****",
+    "parent": "786",
+    "textEn": "General obstructor"
+  },
+  {
+    "id": "817",
+    "text": "중화됨",
+    "data": "S*U*WMBD--*****",
+    "parent": "786",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "818",
+    "text": "일반 비광산 광산 유사 물체",
+    "data": "S*U*WMN---*****",
+    "parent": "786",
+    "textEn": "General non-mine mine-like object"
+  },
+  {
+    "id": "819",
+    "text": "부상기뢰",
+    "data": "S*U*WMS---*****",
+    "parent": "786",
+    "textEn": "Rising mine"
+  },
+  {
+    "id": "820",
+    "text": "부상 훈련기뢰",
+    "data": "S*U*WMSX--*****",
+    "parent": "786",
+    "textEn": "Rising exercise mine"
+  },
+  {
+    "id": "821",
+    "text": "중화됨",
+    "data": "S*U*WMSD--*****",
+    "parent": "786",
+    "textEn": "Neutralized"
+  },
+  {
+    "id": "822",
+    "text": "수중 미끼",
+    "data": "S*U*WD----*****",
+    "parent": "754",
+    "textEn": "Underwater decoy"
+  },
+  {
+    "id": "823",
+    "text": "기뢰 기만체",
+    "data": "S*U*WDM---*****",
+    "parent": "822",
+    "textEn": "Sea mine decoy"
+  },
+  {
+    "id": "824",
+    "text": "지상(하단) 미끼",
+    "data": "S*U*WDMG--*****",
+    "parent": "822",
+    "textEn": "Ground (bottom) decoy"
+  },
+  {
+    "id": "825",
+    "text": "정박된 미끼",
+    "data": "S*U*WDMM--*****",
+    "parent": "822",
+    "textEn": "Moored decoy"
+  },
+  {
+    "id": "826",
+    "text": "잠수부",
+    "data": "S*U*ND----*****",
+    "parent": "754",
+    "textEn": "Diver"
+  },
+  {
+    "id": "827",
+    "text": "환경보고서 위치",
+    "data": "S*U*E-----*****",
+    "parent": "754",
+    "textEn": "Environmental report location"
+  },
+  {
+    "id": "828",
+    "text": "다이빙 보고 위치",
+    "data": "S*U*V-----*****",
+    "parent": "754",
+    "textEn": "Dive report location"
+  },
+  {
+    "id": "829",
+    "text": "불발탄 지역",
+    "data": "S*U*X-----*****",
+    "parent": "754",
+    "textEn": "Unexploded ordnance area"
+  },
+  {
+    "id": "830",
+    "text": "특수작전부대(SOF) 부대",
+    "data": "S*F*------*****",
+    "parent": "0",
+    "textEn": "Special operations forces (SOF) unit"
+  },
+  {
+    "id": "831",
+    "text": "항공",
+    "data": "S*F*A-----*****",
+    "parent": "830",
+    "textEn": "Aviation"
+  },
+  {
+    "id": "832",
+    "text": "고정익기",
+    "data": "S*F*AF----*****",
+    "parent": "831",
+    "textEn": "Fixed wing"
+  },
+  {
+    "id": "833",
+    "text": "공격",
+    "data": "S*F*AFA---*****",
+    "parent": "832",
+    "textEn": "Attack"
+  },
+  {
+    "id": "834",
+    "text": "연료를 보급하다",
+    "data": "S*F*AFK---*****",
+    "parent": "832",
+    "textEn": "Refuel"
+  },
+  {
+    "id": "835",
+    "text": "공익사업",
+    "data": "S*F*AFU---*****",
+    "parent": "832",
+    "textEn": "Utility"
+  },
+  {
+    "id": "836",
+    "text": "빛",
+    "data": "S*F*AFUL--*****",
+    "parent": "835",
+    "textEn": "Light"
+  },
+  {
+    "id": "837",
+    "text": "중간",
+    "data": "S*F*AFUM--*****",
+    "parent": "835",
+    "textEn": "Medium"
+  },
+  {
+    "id": "838",
+    "text": "무거운",
+    "data": "S*F*AFUH--*****",
+    "parent": "835",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "839",
+    "text": "V/스톨",
+    "data": "S*F*AV----*****",
+    "parent": "831",
+    "textEn": "V/STOL"
+  },
+  {
+    "id": "840",
+    "text": "회전익기",
+    "data": "S*F*AH----*****",
+    "parent": "831",
+    "textEn": "Rotary wing"
+  },
+  {
+    "id": "841",
+    "text": "전투 수색 및 구조",
+    "data": "S*F*AHH---*****",
+    "parent": "840",
+    "textEn": "Combat search and rescue"
+  },
+  {
+    "id": "842",
+    "text": "공격",
+    "data": "S*F*AHA---*****",
+    "parent": "840",
+    "textEn": "Attack"
+  },
+  {
+    "id": "843",
+    "text": "공익사업",
+    "data": "S*F*AHU---*****",
+    "parent": "840",
+    "textEn": "Utility"
+  },
+  {
+    "id": "844",
+    "text": "빛",
+    "data": "S*F*AHUL--*****",
+    "parent": "843",
+    "textEn": "Light"
+  },
+  {
+    "id": "845",
+    "text": "중간",
+    "data": "S*F*AHUM--*****",
+    "parent": "843",
+    "textEn": "Medium"
+  },
+  {
+    "id": "846",
+    "text": "무거운",
+    "data": "S*F*AHUH--*****",
+    "parent": "843",
+    "textEn": "Heavy"
+  },
+  {
+    "id": "847",
+    "text": "해군",
+    "data": "S*F*N-----*****",
+    "parent": "830",
+    "textEn": "Naval"
+  },
+  {
+    "id": "848",
+    "text": "밀봉하다",
+    "data": "S*F*NS----*****",
+    "parent": "847",
+    "textEn": "Seal"
+  },
+  {
+    "id": "849",
+    "text": "수중파괴팀",
+    "data": "S*F*NU----*****",
+    "parent": "847",
+    "textEn": "Underwater demolition team"
+  },
+  {
+    "id": "850",
+    "text": "특수 보트",
+    "data": "S*F*NB----*****",
+    "parent": "847",
+    "textEn": "Special boat"
+  },
+  {
+    "id": "851",
+    "text": "특수 SSNR",
+    "data": "S*F*NN----*****",
+    "parent": "847",
+    "textEn": "Special SSNR"
+  },
+  {
+    "id": "852",
+    "text": "지상",
+    "data": "S*F*G-----*****",
+    "parent": "830",
+    "textEn": "Ground"
+  },
+  {
+    "id": "853",
+    "text": "특수부대",
+    "data": "S*F*GS----*****",
+    "parent": "852",
+    "textEn": "Special forces"
+  },
+  {
+    "id": "854",
+    "text": "레인저",
+    "data": "S*F*GR----*****",
+    "parent": "852",
+    "textEn": "Ranger"
+  },
+  {
+    "id": "855",
+    "text": "심리작전(PSYOP)",
+    "data": "S*F*GP----*****",
+    "parent": "852",
+    "textEn": "Psychological operations (PSYOP)"
+  },
+  {
+    "id": "856",
+    "text": "고정익 항공",
+    "data": "S*F*GPA---*****",
+    "parent": "855",
+    "textEn": "Fixed wing aviation"
+  },
+  {
+    "id": "857",
+    "text": "민사",
+    "data": "S*F*GC----*****",
+    "parent": "852",
+    "textEn": "Civil affairs"
+  },
+  {
+    "id": "858",
+    "text": "지원하다",
+    "data": "S*F*B-----*****",
+    "parent": "830",
+    "textEn": "Support"
+  }
+]

@@ -1,0 +1,6732 @@
+[
+  
+
+  { "id" :
+    "0", "text" :
+      "Unknown/Unknown",
+      "data":"S*Z*-----------",
+      "parent" : "#"
+
+  },
+  { "id" :
+    "1", "text" :
+      "Space track",
+      "data":"S*P*------*****",
+      "parent" : "0"
+
+  },
+  { "id" :
+    "2", "text" :
+      "Satellite",
+      "data":"S*P*S-----*****",
+      "parent" : "1"
+
+  },
+  { "id" :
+    "3", "text" :
+      "Crewed space vehicle",
+      "data":"S*P*V-----*****",
+      "parent" : "1"
+
+  },
+  { "id" :
+    "4", "text" :
+      "Space station",
+      "data":"S*P*T-----*****",
+      "parent" : "1"
+
+  },
+  { "id" :
+    "5", "text" :
+      "Space launch vehicle",
+      "data":"S*P*L-----*****",
+      "parent" : "1"
+
+  },
+  { "id" :
+    "6", "text" :
+      "Air track",
+      "data":"S*A*------*****",
+      "parent" : "0"
+
+  },
+  { "id" :
+    "7", "text" :
+      "Military",
+      "data":"S*A*M-----*****",
+      "parent" : "6"
+
+  },
+  { "id" :
+    "8", "text" :
+      "Fixed wing",
+      "data":"S*A*MF----*****",
+      "parent" : "7"
+
+  },
+  { "id" :
+    "9", "text" :
+      "Bomber",
+      "data":"S*A*MFB---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "10", "text" :
+      "Fighter",
+      "data":"S*A*MFF---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "11", "text" :
+      "Interceptor",
+      "data":"S*A*MFFI--*****",
+      "parent" : "10"
+
+  },
+  { "id" :
+    "12", "text" :
+      "Trainer",
+      "data":"S*A*MFT---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "13", "text" :
+      "Attack/Strike",
+      "data":"S*A*MFA---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "14", "text" :
+      "V/STOL",
+      "data":"S*A*MFL---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "15", "text" :
+      "Tanker",
+      "data":"S*A*MFK---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "16", "text" :
+      "Boom-only",
+      "data":"S*A*MFKB--*****",
+      "parent" : "15"
+
+  },
+  { "id" :
+    "17", "text" :
+      "Drogue-only",
+      "data":"S*A*MFKD--*****",
+      "parent" : "15"
+
+  },
+  { "id" :
+    "18", "text" :
+      "Cargo airlift (TRANSPORT)",
+      "data":"S*A*MFC---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "19", "text" :
+      "Light",
+      "data":"S*A*MFCL--*****",
+      "parent" : "18"
+
+  },
+  { "id" :
+    "20", "text" :
+      "Medium",
+      "data":"S*A*MFCM--*****",
+      "parent" : "18"
+
+  },
+  { "id" :
+    "21", "text" :
+      "Heavy",
+      "data":"S*A*MFCH--*****",
+      "parent" : "18"
+
+  },
+  { "id" :
+    "22", "text" :
+      "Electronic countermeasures (ECM/JAMMER)",
+      "data":"S*A*MFJ---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "23", "text" :
+      "Medical evacuation (MEDEVAC)",
+      "data":"S*A*MFO---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "24", "text" :
+      "Reconnaissance",
+      "data":"S*A*MFR---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "25", "text" :
+      "Airborne early warning (AEW)",
+      "data":"S*A*MFRW--*****",
+      "parent" : "24"
+
+  },
+  { "id" :
+    "26", "text" :
+      "Electronic surveillance measures",
+      "data":"S*A*MFRZ--*****",
+      "parent" : "24"
+
+  },
+  { "id" :
+    "27", "text" :
+      "Photographic",
+      "data":"S*A*MFRX--*****",
+      "parent" : "24"
+
+  },
+  { "id" :
+    "28", "text" :
+      "Patrol",
+      "data":"S*A*MFP---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "29", "text" :
+      "Antisurface warfare (ASUW)",
+      "data":"S*A*MFPN--*****",
+      "parent" : "28"
+
+  },
+  { "id" :
+    "30", "text" :
+      "Mine countermeasures",
+      "data":"S*A*MFPM--*****",
+      "parent" : "28"
+
+  },
+  { "id" :
+    "31", "text" :
+      "Utility",
+      "data":"S*A*MFU---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "32", "text" :
+      "Light",
+      "data":"S*A*MFUL--*****",
+      "parent" : "31"
+
+  },
+  { "id" :
+    "33", "text" :
+      "Medium",
+      "data":"S*A*MFUM--*****",
+      "parent" : "31"
+
+  },
+  { "id" :
+    "34", "text" :
+      "Heavy",
+      "data":"S*A*MFUH--*****",
+      "parent" : "31"
+
+  },
+  { "id" :
+    "35", "text" :
+      "Communications",
+      "data":"S*A*MFY---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "36", "text" :
+      "Combat search and rescue (CSAR)",
+      "data":"S*A*MFH---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "37", "text" :
+      "Airborne command post (C2)",
+      "data":"S*A*MFD---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "38", "text" :
+      "Drone (RPV/UAV)",
+      "data":"S*A*MFQ---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "39", "text" :
+      "Attack",
+      "data":"S*A*MFQA--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "40", "text" :
+      "Bomber",
+      "data":"S*A*MFQB--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "41", "text" :
+      "Cargo",
+      "data":"S*A*MFQC--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "42", "text" :
+      "Airborne command post",
+      "data":"S*A*MFQD--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "43", "text" :
+      "Fighter",
+      "data":"S*A*MFQF--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "44", "text" :
+      "Search &amp; rescue (CSAR)",
+      "data":"S*A*MFQH--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "45", "text" :
+      "Electronic countermeasures (JAMMER)",
+      "data":"S*A*MFQJ--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "46", "text" :
+      "Tanker",
+      "data":"S*A*MFQK--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "47", "text" :
+      "V/STOL",
+      "data":"S*A*MFQL--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "48", "text" :
+      "Special operations forces (SOF)",
+      "data":"S*A*MFQM--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "49", "text" :
+      "Mine countermeasures",
+      "data":"S*A*MFQI---****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "50", "text" :
+      "Antisurface warface (ASUW)",
+      "data":"S*A*MFQN--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "51", "text" :
+      "Patrol",
+      "data":"S*A*MFQP--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "52", "text" :
+      "Reconnaissance",
+      "data":"S*A*MFQR--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "53", "text" :
+      "Airborne early warning (AEW)",
+      "data":"S*A*MFQRW-*****",
+      "parent" : "52"
+
+  },
+  { "id" :
+    "54", "text" :
+      "Electronic surveillance measures",
+      "data":"S*A*MFQRZ-*****",
+      "parent" : "52"
+
+  },
+  { "id" :
+    "55", "text" :
+      "Photographic",
+      "data":"S*A*MFQRX-*****",
+      "parent" : "52"
+
+  },
+  { "id" :
+    "56", "text" :
+      "Antisubmarine warfare (ASW)",
+      "data":"S*A*MFQS--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "57", "text" :
+      "Trainer",
+      "data":"S*A*MFQT--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "58", "text" :
+      "Utility",
+      "data":"S*A*MFQU--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "59", "text" :
+      "Communications",
+      "data":"S*A*MFQY--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "60", "text" :
+      "Medevac",
+      "data":"S*A*MFQO--*****",
+      "parent" : "38"
+
+  },
+  { "id" :
+    "61", "text" :
+      "Antisubmarine warfare (ASW) carrier based",
+      "data":"S*A*MFS---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "62", "text" :
+      "Special operations forces (SOF)",
+      "data":"S*A*MFM---*****",
+      "parent" : "8"
+
+  },
+  { "id" :
+    "63", "text" :
+      "Rotary wing",
+      "data":"S*A*MH----*****",
+      "parent" : "7"
+
+  },
+  { "id" :
+    "64", "text" :
+      "Attack",
+      "data":"S*A*MHA---*****",
+      "parent" : "63"
+
+  },
+  { "id" :
+    "65", "text" :
+      "Antisubmarine warfare/MPA",
+      "data":"S*A*MHS---*****",
+      "parent" : "63"
+
+  },
+  { "id" :
+    "66", "text" :
+      "Utility",
+      "data":"S*A*MHU---*****",
+      "parent" : "63"
+
+  },
+  { "id" :
+    "67", "text" :
+      "Light",
+      "data":"S*A*MHUL--*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "68", "text" :
+      "Medium",
+      "data":"S*A*MHUM--*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "69", "text" :
+      "Heavy",
+      "data":"S*A*MHUH--*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "70", "text" :
+      "Mine countermeasures",
+      "data":"S*A*MHI---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "71", "text" :
+      "Combat search and rescue (CSAR)",
+      "data":"S*A*MHH---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "72", "text" :
+      "Reconnaissance",
+      "data":"S*A*MHR---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "73", "text" :
+      "Drone (RPV/UAV)",
+      "data":"S*A*MHQ---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "74", "text" :
+      "Cargo airlift (TRANSPORT)",
+      "data":"S*A*MHC---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "75", "text" :
+      "Light",
+      "data":"S*A*MHCL--*****",
+      "parent" : "74"
+
+  },
+  { "id" :
+    "76", "text" :
+      "Medium",
+      "data":"S*A*MHCM--*****",
+      "parent" : "74"
+
+  },
+  { "id" :
+    "77", "text" :
+      "Heavy",
+      "data":"S*A*MHCH--*****",
+      "parent" : "74"
+
+  },
+  { "id" :
+    "78", "text" :
+      "Trainer",
+      "data":"S*A*MHT---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "79", "text" :
+      "Medevac",
+      "data":"S*A*MHO---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "80", "text" :
+      "Special operations forces (SOF)",
+      "data":"S*A*MHM---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "81", "text" :
+      "Airborne command post (C2)",
+      "data":"S*A*MHD---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "82", "text" :
+      "Tanker",
+      "data":"S*A*MHK---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "83", "text" :
+      "Electronic countermeasures (ECM/JAMMER)",
+      "data":"S*A*MHJ---*****",
+      "parent" : "66"
+
+  },
+  { "id" :
+    "84", "text" :
+      "Lighter than air",
+      "data":"S*A*ML----*****",
+      "parent" : "7"
+
+  },
+  { "id" :
+    "85", "text" :
+      "VIP",
+      "data":"S*A*MV----*****",
+      "parent" : "7"
+
+  },
+  { "id" :
+    "86", "text" :
+      "Escort",
+      "data":"S*A*ME----*****",
+      "parent" : "7"
+
+
+  },
+  { "id" :
+    "87", "text" :
+      "Weapon",
+      "data":"S*A*W-----*****",
+      "parent" : "6"
+
+  },
+  { "id" :
+    "88", "text" :
+      "Missile in flight",
+      "data":"S*A*WM----*****",
+      "parent" : "87"
+
+  },
+  { "id" :
+    "89", "text" :
+      "Surface launched missile",
+      "data":"S*A*WMS---*****",
+      "parent" : "88"
+
+  },
+  { "id" :
+    "90", "text" :
+      "Surface to surface missile (SSM)",
+      "data":"S*A*WMSS--*****",
+      "parent" : "89"
+
+  },
+  { "id" :
+    "91", "text" :
+      "Surface to air missile (SAM)",
+      "data":"S*A*WMSA--*****",
+      "parent" : "89"
+
+  },
+  { "id" :
+    "92", "text" :
+      "Surface to subsurface missile",
+      "data":"S*A*WMSU--*****",
+      "parent" : "89"
+
+
+  },
+  { "id" :
+    "93", "text" :
+      "Antiballistic missile (ABM)",
+      "data":"S*A*WMSB--*****",
+      "parent" : "89"
+
+
+  },
+  { "id" :
+    "94", "text" :
+      "Air launched missile",
+      "data":"S*A*WMA---*****",
+      "parent" : "88"
+
+  },
+  { "id" :
+    "95", "text" :
+      "Air to surface missile (ASM)",
+      "data":"S*A*WMAS--*****",
+      "parent" : "94"
+
+  },
+  { "id" :
+    "96", "text" :
+      "Air to air missile (AAM)",
+      "data":"S*A*WMAA--*****",
+      "parent" : "94"
+
+  },
+  { "id" :
+    "97", "text" :
+      "Air to space missile",
+      "data":"S*A*WMAP--*****",
+      "parent" : "94"
+
+
+  },
+  { "id" :
+    "98", "text" :
+      "Subsurface to surface missile (S/SSM)",
+      "data":"S*A*WMU---*****",
+      "parent" : "88"
+
+  },
+  { "id" :
+    "99", "text" :
+      "Cruise missile",
+      "data":"S*A*WMCM--*****",
+      "parent" : "88"
+
+  },
+  { "id" :
+    "100", "text" :
+      "Ballistic missile",
+      "data":"S*A*WMB---*****",
+      "parent" : "88"
+
+
+  },
+  { "id" :
+    "101", "text" :
+      "Bomb",
+      "data":"S*A*WB----*****",
+      "parent" : "88"
+
+
+  },
+  { "id" :
+    "102", "text" :
+      "Decoy",
+      "data":"S*A*WD----*****",
+      "parent" : "87"
+
+  },
+  { "id" :
+    "103", "text" :
+      "Civil",
+      "data":"S*A*C-----*****",
+      "parent" : "6"
+
+  },
+  { "id" :
+    "104", "text" :
+      "Fixed wing",
+      "data":"S*A*CF----*****",
+      "parent" : "103"
+
+  },
+  { "id" :
+    "105", "text" :
+      "Rotary wing",
+      "data":"S*A*CH----*****",
+      "parent" : "103"
+
+  },
+  { "id" :
+    "106", "text" :
+      "Lighter than air",
+      "data":"S*A*CL----*****",
+      "parent" : "103"
+
+  },
+  { "id" :
+    "107", "text" :
+      "Ground track",
+      "data":"S*G*------*****",
+      "parent" : "0"
+
+  },
+  { "id" :
+    "108", "text" :
+      "Unit",
+      "data":"S*G*U-----*****",
+      "parent" : "107"
+
+  },
+  { "id" :
+    "109", "text" :
+      "Combat",
+      "data":"S*G*UC----*****",
+      "parent" : "108"
+
+  },
+  { "id" :
+    "110", "text" :
+      "Air defense",
+      "data":"S*G*UCD---*****",
+      "parent" : "109"
+
+  },
+  { "id" :
+    "111", "text" :
+      "Short range",
+      "data":"S*G*UCDS--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "112", "text" :
+      "Chaparral",
+      "data":"S*G*UCDSC-*****",
+      "parent" : "111"
+
+  },
+  { "id" :
+    "113", "text" :
+      "Stinger",
+      "data":"S*G*UCDSS-*****",
+      "parent" : "111"
+
+  },
+  { "id" :
+    "114", "text" :
+      "Vulcan",
+      "data":"S*G*UCDSV-*****",
+      "parent" : "111"
+
+  },
+  { "id" :
+    "115", "text" :
+      "Missile",
+      "data":"S*G*UCDM--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "116", "text" :
+      "Light",
+      "data":"S*G*UCDML-*****",
+      "parent" : "115"
+
+  },
+  { "id" :
+    "117", "text" :
+      "Motorized (AVENGER)",
+      "data":"S*G*UCDMLA*****",
+      "parent" : "116"
+
+  },
+  { "id" :
+    "118", "text" :
+      "Medium",
+      "data":"S*G*UCDMM-*****",
+      "parent" : "115"
+
+  },
+  { "id" :
+    "119", "text" :
+      "Heavy",
+      "data":"S*G*UCDMH-*****",
+      "parent" : "115"
+
+  },
+  { "id" :
+    "120", "text" :
+      "H/MAD",
+      "data":"S*G*UCDH--*****",
+      "parent" : "115"
+
+  },
+  { "id" :
+    "121", "text" :
+      "Hawk",
+      "data":"S*G*UCDHH-*****",
+      "parent" : "120"
+
+  },
+  { "id" :
+    "122", "text" :
+      "Patriot",
+      "data":"S*G*UCDHP-*****",
+      "parent" : "120"
+
+  },
+  { "id" :
+    "123", "text" :
+      "Gun unit",
+      "data":"S*G*UCDG--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "124", "text" :
+      "Composite",
+      "data":"S*G*UCDC--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "125", "text" :
+      "Targeting unit",
+      "data":"S*G*UCDT--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "126", "text" :
+      "Theater missile defense unit",
+      "data":"S*G*UCDO--*****",
+      "parent" : "110"
+
+  },
+  { "id" :
+    "127", "text" :
+      "Armor",
+      "data":"S*G*UCA---*****",
+      "parent" : "109"
+
+  },
+  { "id" :
+    "128", "text" :
+      "Tracked",
+      "data":"S*G*UCAT--*****",
+      "parent" : "127"
+
+  },
+  { "id" :
+    "129", "text" :
+      "Airborne",
+      "data":"S*G*UCATA-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "130", "text" :
+      "Amphibious",
+      "data":"S*G*UCATW-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "131", "text" :
+      "Recovery",
+      "data":"S*G*UCATWR*****",
+      "parent" : "130"
+
+  },
+  { "id" :
+    "132", "text" :
+      "Light",
+      "data":"S*G*UCATL-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "133", "text" :
+      "Medium",
+      "data":"S*G*UCATM-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "134", "text" :
+      "Heavy",
+      "data":"S*G*UCATH-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "135", "text" :
+      "Recovery",
+      "data":"S*G*UCATR-*****",
+      "parent" : "128"
+
+  },
+  { "id" :
+    "136", "text" :
+      "Wheeled",
+      "data":"S*G*UCAW--*****",
+      "parent" : "127"
+
+  },
+  { "id" :
+    "137", "text" :
+      "Air assault",
+      "data":"S*G*UCAWS-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "138", "text" :
+      "Airborne",
+      "data":"S*G*UCAWA-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "139", "text" :
+      "Amphibious",
+      "data":"S*G*UCAWW-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "140", "text" :
+      "Recovery",
+      "data":"S*G*UCAWWR*****",
+      "parent" : "139"
+
+  },
+  { "id" :
+    "141", "text" :
+      "Light",
+      "data":"S*G*UCAWL-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "142", "text" :
+      "Medium",
+      "data":"S*G*UCAWM-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "143", "text" :
+      "Heavy",
+      "data":"S*G*UCAWH-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "144", "text" :
+      "Recovery",
+      "data":"S*G*UCAWR-*****",
+      "parent" : "136"
+
+  },
+  { "id" :
+    "145", "text" :
+      "Antiarmor",
+      "data":"S*G*UCAA--*****",
+      "parent" : "109"
+
+  },
+  { "id" :
+    "146", "text" :
+      "Dismounted",
+      "data":"S*G*UCAAD-*****",
+      "parent" : "145"
+
+  },
+  { "id" :
+    "147", "text" :
+      "Light",
+      "data":"S*G*UCAAL-*****",
+      "parent" : "145"
+
+  },
+  { "id" :
+    "148", "text" :
+      "Airborne",
+      "data":"S*G*UCAAM-*****",
+      "parent" : "145"
+
+  },
+  { "id" :
+    "149", "text" :
+      "Air assault",
+      "data":"S*G*UCAAS-*****",
+      "parent" : "145"
+
+  },
+  { "id" :
+    "150", "text" :
+      "Mountain",
+      "data":"S*G*UCAAU-*****",
+      "parent" : "145"
+    
+
+  },
+  { "id" :
+    "151", "text" :
+      "Arctic",
+      "data":"S*G*UCAAC-*****",
+      "parent" : "145"
+    
+
+  },
+  { "id" :
+    "152", "text" :
+      "Armored",
+      "data":"S*G*UCAAA-*****",
+      "parent" : "145"
+    
+
+  },
+  { "id" :
+    "153", "text" :
+      "Tracked",
+      "data":"S*G*UCAAAT*****",
+      "parent" : "152"
+    
+
+  },
+  { "id" :
+    "154", "text" :
+      "Wheeled",
+      "data":"S*G*UCAAAW*****",
+      "parent" : "152"
+    
+
+  },
+  { "id" :
+    "155", "text" :
+      "Air assault",
+      "data":"S*G*UCAAAS*****",
+      "parent" : "152"
+    
+
+  },
+  { "id" :
+    "156", "text" :
+      "Motorized",
+      "data":"S*G*UCAAO-*****",
+      "parent" : "145"
+    
+
+  },
+  { "id" :
+    "157", "text" :
+      "Air assault",
+      "data":"S*G*UCAAOS*****",
+      "parent" : "156"
+    
+
+  },
+  { "id" :
+    "158", "text" :
+      "Aviation",
+      "data":"S*G*UCV---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "159", "text" :
+      "Fixed wing",
+      "data":"S*G*UCVF--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "160", "text" :
+      "Utility",
+      "data":"S*G*UCVFU-*****",
+      "parent" : "159"
+    
+
+  },
+  { "id" :
+    "161", "text" :
+      "Attack",
+      "data":"S*G*UCVFA-*****",
+      "parent" : "159"
+    
+
+  },
+  { "id" :
+    "162", "text" :
+      "Recon",
+      "data":"S*G*UCVFR-*****",
+      "parent" : "159"
+    
+
+  },
+  { "id" :
+    "163", "text" :
+      "Rotary wing",
+      "data":"S*G*UCVR--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "164", "text" :
+      "Attack",
+      "data":"S*G*UCVRA-*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "165", "text" :
+      "Scout",
+      "data":"S*G*UCVRS-*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "166", "text" :
+      "Antisubmarine warfare",
+      "data":"S*G*UCVRW-*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "167", "text" :
+      "Utility",
+      "data":"S*G*UCVRU-*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "168", "text" :
+      "Light",
+      "data":"S*G*UCVRUL*****",
+      "parent" : "167"
+    
+
+  },
+  { "id" :
+    "169", "text" :
+      "Medium",
+      "data":"S*G*UCVRUM*****",
+      "parent" : "167"
+    
+
+  },
+  { "id" :
+    "170", "text" :
+      "Heavy",
+      "data":"S*G*UCVRUH*****",
+      "parent" : "167"
+    
+
+  },
+  { "id" :
+    "171", "text" :
+      "C2",
+      "data":"S*G*UCVRUC*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "172", "text" :
+      "Medevac",
+      "data":"S*G*UCVRUE*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "173", "text" :
+      "Mine countermeasure",
+      "data":"S*G*UCVRM-*****",
+      "parent" : "163"
+    
+
+  },
+  { "id" :
+    "174", "text" :
+      "Search and rescue",
+      "data":"S*G*UCVS--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "175", "text" :
+      "Composite",
+      "data":"S*G*UCVC--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "176", "text" :
+      "V/STOL",
+      "data":"S*G*UCVV--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "177", "text" :
+      "Unmanned aircraft",
+      "data":"S*G*UCVU--*****",
+      "parent" : "158"
+    
+
+  },
+  { "id" :
+    "178", "text" :
+      "Fixed wing",
+      "data":"S*G*UCVUF-*****",
+      "parent" : "177"
+    
+
+  },
+  { "id" :
+    "179", "text" :
+      "Rotary wing",
+      "data":"S*G*UCVUR-*****",
+      "parent" : "177"
+    
+
+  },
+  { "id" :
+    "180", "text" :
+      "Infantry",
+      "data":"S*G*UCI---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "181", "text" :
+      "Light",
+      "data":"S*G*UCIL--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "182", "text" :
+      "Motorized",
+      "data":"S*G*UCIM--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "183", "text" :
+      "Mountain",
+      "data":"S*G*UCIO--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "184", "text" :
+      "Airborne",
+      "data":"S*G*UCIA--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "185", "text" :
+      "Air assault",
+      "data":"S*G*UCIS--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "186", "text" :
+      "Mechanized",
+      "data":"S*G*UCIZ--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "187", "text" :
+      "Naval",
+      "data":"S*G*UCIN--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "188", "text" :
+      "Infantry fighting vehicle",
+      "data":"S*G*UCII--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "189", "text" :
+      "Arctic",
+      "data":"S*G*UCIC--*****",
+      "parent" : "180"
+    
+
+  },
+  { "id" :
+    "190", "text" :
+      "Engineer",
+      "data":"S*G*UCE---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "191", "text" :
+      "Combat",
+      "data":"S*G*UCEC--*****",
+      "parent" : "190"
+    
+
+  },
+  { "id" :
+    "192", "text" :
+      "Air assault",
+      "data":"S*G*UCECS-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "193", "text" :
+      "Airborne",
+      "data":"S*G*UCECA-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "194", "text" :
+      "Arctic",
+      "data":"S*G*UCECC-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "195", "text" :
+      "Light (sapper)",
+      "data":"S*G*UCECL-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "196", "text" :
+      "Medium",
+      "data":"S*G*UCECM-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "197", "text" :
+      "Heavy",
+      "data":"S*G*UCECH-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "198", "text" :
+      "Mechanized (track)",
+      "data":"S*G*UCECT-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "199", "text" :
+      "Motorized",
+      "data":"S*G*UCECW-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "200", "text" :
+      "Mountain",
+      "data":"S*G*UCECO-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "201", "text" :
+      "Recon",
+      "data":"S*G*UCECR-*****",
+      "parent" : "191"
+    
+
+  },
+  { "id" :
+    "202", "text" :
+      "Construction",
+      "data":"S*G*UCEN--*****",
+      "parent" : "190"
+    
+
+  },
+  { "id" :
+    "203", "text" :
+      "Naval",
+      "data":"S*G*UCENN-*****",
+      "parent" : "202"
+    
+
+  },
+  { "id" :
+    "204", "text" :
+      "Field artillery",
+      "data":"S*G*UCF---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "205", "text" :
+      "Howitzer/gun",
+      "data":"S*G*UCFH--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "206", "text" :
+      "Self-propelled",
+      "data":"S*G*UCFHE-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "207", "text" :
+      "Air assault",
+      "data":"S*G*UCFHS-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "208", "text" :
+      "Airborne",
+      "data":"S*G*UCFHA-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "209", "text" :
+      "Arctic",
+      "data":"S*G*UCFHC-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "210", "text" :
+      "Mountain",
+      "data":"S*G*UCFHO-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "211", "text" :
+      "Light",
+      "data":"S*G*UCFHL-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "212", "text" :
+      "Medium",
+      "data":"S*G*UCFHM-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "213", "text" :
+      "Heavy",
+      "data":"S*G*UCFHH-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "214", "text" :
+      "Amphibious",
+      "data":"S*G*UCFHX-*****",
+      "parent" : "205"
+    
+
+  },
+  { "id" :
+    "215", "text" :
+      "Rocket",
+      "data":"S*G*UCFR--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "216", "text" :
+      "Single rocket launcher",
+      "data":"S*G*UCFRS-*****",
+      "parent" : "215"
+    
+
+  },
+  { "id" :
+    "217", "text" :
+      "Single rocket self-propelled",
+      "data":"S*G*UCFRSS*****",
+      "parent" : "216"
+    
+
+  },
+  { "id" :
+    "218", "text" :
+      "Single rocket truck",
+      "data":"S*G*UCFRSR*****",
+      "parent" : "216"
+    
+
+  },
+  { "id" :
+    "219", "text" :
+      "Single rocket towed",
+      "data":"S*G*UCFRST*****",
+      "parent" : "216"
+    
+
+  },
+  { "id" :
+    "220", "text" :
+      "Multiple rocket launcher",
+      "data":"S*G*UCFRM-*****",
+      "parent" : "215"
+    
+
+  },
+  { "id" :
+    "221", "text" :
+      "Multiple rocket self-propelled",
+      "data":"S*G*UCFRMS*****",
+      "parent" : "220"
+    
+
+  },
+  { "id" :
+    "222", "text" :
+      "Multiple rocket truck",
+      "data":"S*G*UCFRMR*****",
+      "parent" : "220"
+    
+
+  },
+  { "id" :
+    "223", "text" :
+      "Multiple rocket towed",
+      "data":"S*G*UCFRMT*****",
+      "parent" : "220"
+    
+
+  },
+  { "id" :
+    "224", "text" :
+      "Target acquisition",
+      "data":"S*G*UCFT--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "225", "text" :
+      "Radar",
+      "data":"S*G*UCFTR-*****",
+      "parent" : "224"
+    
+
+  },
+  { "id" :
+    "226", "text" :
+      "Sound",
+      "data":"S*G*UCFTS-*****",
+      "parent" : "224"
+    
+
+  },
+  { "id" :
+    "227", "text" :
+      "Flash (optical)",
+      "data":"S*G*UCFTF-*****",
+      "parent" : "224"
+    
+
+  },
+  { "id" :
+    "228", "text" :
+      "Colt/fist",
+      "data":"S*G*UCFTC-*****",
+      "parent" : "224"
+    
+
+  },
+  { "id" :
+    "229", "text" :
+      "Dismounted",
+      "data":"S*G*UCFTCD*****",
+      "parent" : "228"
+    
+
+  },
+  { "id" :
+    "230", "text" :
+      "Tracked",
+      "data":"S*G*UCFTCM*****",
+      "parent" : "228"
+    
+
+  },
+  { "id" :
+    "231", "text" :
+      "Anglico",
+      "data":"S*G*UCFTA-*****",
+      "parent" : "224"
+    
+
+  },
+  { "id" :
+    "232", "text" :
+      "Mortar",
+      "data":"S*G*UCFM--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "233", "text" :
+      "Self-propelled tracked",
+      "data":"S*G*UCFMS-*****",
+      "parent" : "232"
+    
+
+  },
+  { "id" :
+    "234", "text" :
+      "Self-propelled wheeled",
+      "data":"S*G*UCFMW-*****",
+      "parent" : "232"
+    
+
+  },
+  { "id" :
+    "235", "text" :
+      "Towed",
+      "data":"S*G*UCFMT-*****",
+      "parent" : "232"
+    
+
+  },
+  { "id" :
+    "236", "text" :
+      "Airborne",
+      "data":"S*G*UCFMTA*****",
+      "parent" : "235"
+    
+
+  },
+  { "id" :
+    "237", "text" :
+      "Air assault",
+      "data":"S*G*UCFMTS*****",
+      "parent" : "235"
+    
+
+  },
+  { "id" :
+    "238", "text" :
+      "Arctic",
+      "data":"S*G*UCFMTC*****",
+      "parent" : "235"
+    
+
+  },
+  { "id" :
+    "239", "text" :
+      "Mountain",
+      "data":"S*G*UCFMTO*****",
+      "parent" : "235"
+    
+
+  },
+  { "id" :
+    "240", "text" :
+      "Amphibious",
+      "data":"S*G*UCFML-*****",
+      "parent" : "232"
+    
+
+  },
+  { "id" :
+    "241", "text" :
+      "Artillery survey",
+      "data":"S*G*UCFS--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "242", "text" :
+      "Air assault",
+      "data":"S*G*UCFSS-*****",
+      "parent" : "241"
+    
+
+  },
+  { "id" :
+    "243", "text" :
+      "Airborne",
+      "data":"S*G*UCFSA-*****",
+      "parent" : "241"
+    
+
+  },
+  { "id" :
+    "244", "text" :
+      "Light",
+      "data":"S*G*UCFSL-*****",
+      "parent" : "241"
+    
+
+  },
+  { "id" :
+    "245", "text" :
+      "Mountain",
+      "data":"S*G*UCFSO-*****",
+      "parent" : "241"
+    
+
+  },
+  { "id" :
+    "246", "text" :
+      "Meteorological",
+      "data":"S*G*UCFO--*****",
+      "parent" : "204"
+    
+
+  },
+  { "id" :
+    "247", "text" :
+      "Air assault",
+      "data":"S*G*UCFOS-*****",
+      "parent" : "246"
+    
+
+  },
+  { "id" :
+    "248", "text" :
+      "Airborne",
+      "data":"S*G*UCFOA-*****",
+      "parent" : "246"
+    
+
+  },
+  { "id" :
+    "249", "text" :
+      "Light",
+      "data":"S*G*UCFOL-*****",
+      "parent" : "246"
+    
+
+  },
+  { "id" :
+    "250", "text" :
+      "Mountain",
+      "data":"S*G*UCFOO-*****",
+      "parent" : "246"
+    
+
+  },
+  { "id" :
+    "251", "text" :
+      "Reconnaissance",
+      "data":"S*G*UCR---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "252", "text" :
+      "Horse",
+      "data":"S*G*UCRH--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "253", "text" :
+      "Cavalry",
+      "data":"S*G*UCRV--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "254", "text" :
+      "Armored",
+      "data":"S*G*UCRVA-*****",
+      "parent" : "253"
+    
+
+  },
+  { "id" :
+    "255", "text" :
+      "Motorized",
+      "data":"S*G*UCRVM-*****",
+      "parent" : "253"
+    
+
+  },
+  { "id" :
+    "256", "text" :
+      "Ground",
+      "data":"S*G*UCRVG-*****",
+      "parent" : "253"
+    
+
+  },
+  { "id" :
+    "257", "text" :
+      "Air",
+      "data":"S*G*UCRVO-*****",
+      "parent" : "253"
+    
+
+  },
+  { "id" :
+    "258", "text" :
+      "Arctic",
+      "data":"S*G*UCRC--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "259", "text" :
+      "Air assault",
+      "data":"S*G*UCRS--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "260", "text" :
+      "Airborne",
+      "data":"S*G*UCRA--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "261", "text" :
+      "Mountain",
+      "data":"S*G*UCRO--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "262", "text" :
+      "Light",
+      "data":"S*G*UCRL--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "263", "text" :
+      "Marine",
+      "data":"S*G*UCRR--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "264", "text" :
+      "Division",
+      "data":"S*G*UCRRD-*****",
+      "parent" : "263"
+    
+
+  },
+  { "id" :
+    "265", "text" :
+      "Force",
+      "data":"S*G*UCRRF-*****",
+      "parent" : "263"
+    
+
+  },
+  { "id" :
+    "266", "text" :
+      "Light armored reconnaissance",
+      "data":"S*G*UCRRL-*****",
+      "parent" : "263"
+    
+
+  },
+  { "id" :
+    "267", "text" :
+      "Long range surveillance (LRS)",
+      "data":"S*G*UCRX--*****",
+      "parent" : "251"
+    
+
+  },
+  { "id" :
+    "268", "text" :
+      "Missile (SURF-SURF)",
+      "data":"S*G*UCM---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "269", "text" :
+      "Tactical",
+      "data":"S*G*UCMT--*****",
+      "parent" : "268"
+    
+
+  },
+  { "id" :
+    "270", "text" :
+      "Strategic",
+      "data":"S*G*UCMS--*****",
+      "parent" : "268"
+    
+
+  },
+  { "id" :
+    "271", "text" :
+      "Internal security forces",
+      "data":"S*G*UCS---*****",
+      "parent" : "109"
+    
+
+  },
+  { "id" :
+    "272", "text" :
+      "Riverine",
+      "data":"S*G*UCSW--*****",
+      "parent" : "271"
+    
+
+  },
+  { "id" :
+    "273", "text" :
+      "Ground",
+      "data":"S*G*UCSG--*****",
+      "parent" : "271"
+    
+
+  },
+  { "id" :
+    "274", "text" :
+      "Dismounted",
+      "data":"S*G*UCSGD-*****",
+      "parent" : "273"
+    
+
+  },
+  { "id" :
+    "275", "text" :
+      "Motorized",
+      "data":"S*G*UCSGM-*****",
+      "parent" : "273"
+    
+
+  },
+  { "id" :
+    "276", "text" :
+      "Mechanized",
+      "data":"S*G*UCSGA-*****",
+      "parent" : "273"
+    
+
+  },
+  { "id" :
+    "277", "text" :
+      "Wheeled mechanized",
+      "data":"S*G*UCSM--*****",
+      "parent" : "271"
+    
+
+  },
+  { "id" :
+    "278", "text" :
+      "Railroad",
+      "data":"S*G*UCSR--*****",
+      "parent" : "271"
+    
+
+  },
+  { "id" :
+    "279", "text" :
+      "Aviation",
+      "data":"S*G*UCSA--*****",
+      "parent" : "271"
+    
+
+  },
+  { "id" :
+    "280", "text" :
+      "Combat support",
+      "data":"S*G*UU----*****",
+      "parent" : "108"
+    
+
+  },
+  { "id" :
+    "281", "text" :
+      "CBRN",
+      "data":"S*G*UUA---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "282", "text" :
+      "Chemical",
+      "data":"S*G*UUAC--*****",
+      "parent" : "281"
+    
+
+  },
+  { "id" :
+    "283", "text" :
+      "Smoke/decon",
+      "data":"S*G*UUACC-*****",
+      "parent" : "282"
+    
+
+  },
+  { "id" :
+    "284", "text" :
+      "Mechanized",
+      "data":"S*G*UUACCK*****",
+      "parent" : "283"
+    
+
+  },
+  { "id" :
+    "285", "text" :
+      "Motorized",
+      "data":"S*G*UUACCM*****",
+      "parent" : "283"
+    
+
+  },
+  { "id" :
+    "286", "text" :
+      "Smoke",
+      "data":"S*G*UUACS-*****",
+      "parent" : "282"
+    
+
+  },
+  { "id" :
+    "287", "text" :
+      "Motorized",
+      "data":"S*G*UUACSM*****",
+      "parent" : "286"
+    
+
+  },
+  { "id" :
+    "288", "text" :
+      "Armor",
+      "data":"S*G*UUACSA*****",
+      "parent" : "286"
+    
+
+  },
+  { "id" :
+    "289", "text" :
+      "Recon",
+      "data":"S*G*UUACR-*****",
+      "parent" : "286"
+    
+
+  },
+  { "id" :
+    "290", "text" :
+      "Wheeled armored vehicle",
+      "data":"S*G*UUACRW*****",
+      "parent" : "289"
+    
+
+  },
+  { "id" :
+    "291", "text" :
+      "Wheeled armored vehicle reconnaissance",
+      "data":"S*G*UUACRS*****",
+      "parent" : "289"
+    
+
+  },
+  { "id" :
+    "292", "text" :
+      "Nuclear",
+      "data":"S*G*UUAN--*****",
+      "parent" : "281"
+    
+
+  },
+  { "id" :
+    "293", "text" :
+      "Biological",
+      "data":"S*G*UUAB--*****",
+      "parent" : "281"
+    
+
+  },
+  { "id" :
+    "294", "text" :
+      "Recon equipped",
+      "data":"S*G*UUABR-*****",
+      "parent" : "293"
+    
+
+  },
+  { "id" :
+    "295", "text" :
+      "Decontamination",
+      "data":"S*G*UUAD--*****",
+      "parent" : "281"
+    
+
+  },
+  { "id" :
+    "296", "text" :
+      "Military intelligence",
+      "data":"S*G*UUM---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "297", "text" :
+      "Aerial exploitation",
+      "data":"S*G*UUMA--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "298", "text" :
+      "Signal intelligence (SIGINT)",
+      "data":"S*G*UUMS--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "299", "text" :
+      "Electronic warfare",
+      "data":"S*G*UUMSE-*****",
+      "parent" : "298"
+    
+
+  },
+  { "id" :
+    "300", "text" :
+      "Armored wheeled vehicle",
+      "data":"S*G*UUMSEA*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "301", "text" :
+      "Direction finding",
+      "data":"S*G*UUMSED*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "302", "text" :
+      "Intercept",
+      "data":"S*G*UUMSEI*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "303", "text" :
+      "Jamming",
+      "data":"S*G*UUMSEJ*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "304", "text" :
+      "Theater",
+      "data":"S*G*UUMSET*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "305", "text" :
+      "Corps",
+      "data":"S*G*UUMSEC*****",
+      "parent" : "299"
+    
+
+  },
+  { "id" :
+    "306", "text" :
+      "Counterintelligence",
+      "data":"S*G*UUMC--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "307", "text" :
+      "Surveillance",
+      "data":"S*G*UUMR--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "308", "text" :
+      "Ground surveillance radar",
+      "data":"S*G*UUMRG-*****",
+      "parent" : "307"
+    
+
+  },
+  { "id" :
+    "309", "text" :
+      "Sensor",
+      "data":"S*G*UUMRS-*****",
+      "parent" : "307"
+    
+
+  },
+  { "id" :
+    "310", "text" :
+      "SCM",
+      "data":"S*G*UUMRSS*****",
+      "parent" : "309"
+    
+
+  },
+  { "id" :
+    "311", "text" :
+      "Ground station module",
+      "data":"S*G*UUMRX-*****",
+      "parent" : "307"
+    
+
+  },
+  { "id" :
+    "312", "text" :
+      "Meteorological",
+      "data":"S*G*UUMMO-*****",
+      "parent" : "307"
+    
+
+  },
+  { "id" :
+    "313", "text" :
+      "Operations",
+      "data":"S*G*UUMO--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "314", "text" :
+      "Tactical exploit",
+      "data":"S*G*UUMT--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "315", "text" :
+      "Interrogation",
+      "data":"S*G*UUMQ--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "316", "text" :
+      "Joint intelligence center",
+      "data":"S*G*UUMJ--*****",
+      "parent" : "296"
+    
+
+  },
+  { "id" :
+    "317", "text" :
+      "Law enforcement unit",
+      "data":"S*G*UUL---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "318", "text" :
+      "Shore patrol",
+      "data":"S*G*UULS--*****",
+      "parent" : "317"
+    
+
+  },
+  { "id" :
+    "319", "text" :
+      "Military police",
+      "data":"S*G*UULM--*****",
+      "parent" : "317"
+    
+
+  },
+  { "id" :
+    "320", "text" :
+      "Civilian law enforcement",
+      "data":"S*G*UULC--*****",
+      "parent" : "317"
+    
+
+  },
+  { "id" :
+    "321", "text" :
+      "Security police (air)",
+      "data":"S*G*UULF--*****",
+      "parent" : "317"
+    
+
+  },
+  { "id" :
+    "322", "text" :
+      "Central intelligence division (CID)",
+      "data":"S*G*UULD--*****",
+      "parent" : "317"
+    
+
+  },
+  { "id" :
+    "323", "text" :
+      "Signal unit",
+      "data":"S*G*UUS---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "324", "text" :
+      "Area",
+      "data":"S*G*UUSA--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "325", "text" :
+      "Communication configured package",
+      "data":"S*G*UUSC--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "326", "text" :
+      "Large communication configured package (LCCP)",
+      "data":"S*G*UUSCL-*****",
+      "parent" : "325"
+    
+
+  },
+  { "id" :
+    "327", "text" :
+      "Command operations",
+      "data":"S*G*UUSO--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "328", "text" :
+      "Forward communications",
+      "data":"S*G*UUSF--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "329", "text" :
+      "Multiple subscriber element",
+      "data":"S*G*UUSM--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "330", "text" :
+      "Small extension node",
+      "data":"S*G*UUSMS-*****",
+      "parent" : "329"
+    
+
+  },
+  { "id" :
+    "331", "text" :
+      "Large extension node",
+      "data":"S*G*UUSML-*****",
+      "parent" : "329"
+    
+
+  },
+  { "id" :
+    "332", "text" :
+      "Node center",
+      "data":"S*G*UUSMN-*****",
+      "parent" : "329"
+    
+
+  },
+  { "id" :
+    "333", "text" :
+      "Radio unit",
+      "data":"S*G*UUSR--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "334", "text" :
+      "Tactical satellite",
+      "data":"S*G*UUSRS-*****",
+      "parent" : "333"
+    
+
+  },
+  { "id" :
+    "335", "text" :
+      "Teletype center",
+      "data":"S*G*UUSRT-*****",
+      "parent" : "333"
+    
+
+  },
+  { "id" :
+    "336", "text" :
+      "Relay",
+      "data":"S*G*UUSRW-*****",
+      "parent" : "333"
+    
+
+  },
+  { "id" :
+    "337", "text" :
+      "Signal support",
+      "data":"S*G*UUSS--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "338", "text" :
+      "Telephone switch",
+      "data":"S*G*UUSW--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "339", "text" :
+      "Electronic ranging",
+      "data":"S*G*UUSX--*****",
+      "parent" : "323"
+    
+
+  },
+  { "id" :
+    "340", "text" :
+      "Information warfare unit",
+      "data":"S*G*UUI---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "341", "text" :
+      "Landing support",
+      "data":"S*G*UUP---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "342", "text" :
+      "Explosive ordnance disposal",
+      "data":"S*G*UUE---*****",
+      "parent" : "280"
+    
+
+  },
+  { "id" :
+    "343", "text" :
+      "Combat service support",
+      "data":"S*G*US----*****",
+      "parent" : "108"
+    
+
+  },
+  { "id" :
+    "344", "text" :
+      "Administrative (ADMIN)",
+      "data":"S*G*USA---*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "345", "text" :
+      "Theater",
+      "data":"S*G*USAT--*****",
+      "parent" : "344"
+    
+
+  },
+  { "id" :
+    "346", "text" :
+      "Corps",
+      "data":"S*G*USAC--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "347", "text" :
+      "Judge advocate general (JAG)",
+      "data":"S*G*USAJ--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "348", "text" :
+      "Theater",
+      "data":"S*G*USAJT-*****",
+      "parent" : "347"
+    
+
+  },
+  { "id" :
+    "349", "text" :
+      "Corps",
+      "data":"S*G*USAJC-*****",
+      "parent" : "347"
+    
+
+  },
+  { "id" :
+    "350", "text" :
+      "Postal",
+      "data":"S*G*USAO--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "351", "text" :
+      "Theater",
+      "data":"S*G*USAOT-*****",
+      "parent" : "350"
+    
+
+  },
+  { "id" :
+    "352", "text" :
+      "Corps",
+      "data":"S*G*USAOC-*****",
+      "parent" : "350"
+    
+
+  },
+  { "id" :
+    "353", "text" :
+      "Finance",
+      "data":"S*G*USAF--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "354", "text" :
+      "Theater",
+      "data":"S*G*USAFT-*****",
+      "parent" : "353"
+    
+
+  },
+  { "id" :
+    "355", "text" :
+      "Corps",
+      "data":"S*G*USAFC-*****",
+      "parent" : "353"
+    
+
+  },
+  { "id" :
+    "356", "text" :
+      "Personnel services",
+      "data":"S*G*USAS--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "357", "text" :
+      "Theater",
+      "data":"S*G*USAST-*****",
+      "parent" : "356"
+    
+
+  },
+  { "id" :
+    "358", "text" :
+      "Corps",
+      "data":"S*G*USASC-*****",
+      "parent" : "356"
+    
+
+  },
+  { "id" :
+    "359", "text" :
+      "Mortuary/graves registry",
+      "data":"S*G*USAM--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "360", "text" :
+      "Theater",
+      "data":"S*G*USAMT-*****",
+      "parent" : "359"
+    
+
+  },
+  { "id" :
+    "361", "text" :
+      "Corps",
+      "data":"S*G*USAMC-*****",
+      "parent" : "359"
+    
+
+  },
+  { "id" :
+    "362", "text" :
+      "Religious/chaplain",
+      "data":"S*G*USAR--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "363", "text" :
+      "Theater",
+      "data":"S*G*USART-*****",
+      "parent" : "362"
+    
+
+  },
+  { "id" :
+    "364", "text" :
+      "Corps",
+      "data":"S*G*USARC-*****",
+      "parent" : "362"
+    
+
+  },
+  { "id" :
+    "365", "text" :
+      "Public affairs",
+      "data":"S*G*USAP--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "366", "text" :
+      "Theater",
+      "data":"S*G*USAPT-*****",
+      "parent" : "365"
+    
+
+  },
+  { "id" :
+    "367", "text" :
+      "Corps",
+      "data":"S*G*USAPC-*****",
+      "parent" : "365"
+    
+
+  },
+  { "id" :
+    "368", "text" :
+      "Broadcast",
+      "data":"S*G*USAPB-*****",
+      "parent" : "365"
+    
+
+  },
+  { "id" :
+    "369", "text" :
+      "Theater",
+      "data":"S*G*USAPBT*****",
+      "parent" : "368"
+    
+
+  },
+  { "id" :
+    "370", "text" :
+      "Corps",
+      "data":"S*G*USAPBC*****",
+      "parent" : "368"
+    
+
+  },
+  { "id" :
+    "371", "text" :
+      "Joint information bureau (JIB)",
+      "data":"S*G*USAPM-*****",
+      "parent" : "365"
+    
+
+  },
+  { "id" :
+    "372", "text" :
+      "Theater",
+      "data":"S*G*USAPMT*****",
+      "parent" : "371"
+    
+
+  },
+  { "id" :
+    "373", "text" :
+      "Corps",
+      "data":"S*G*USAPMC*****",
+      "parent" : "371"
+    
+
+  },
+  { "id" :
+    "374", "text" :
+      "Replacement holding unit (RHU)",
+      "data":"S*G*USAX--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "375", "text" :
+      "Theater",
+      "data":"S*G*USAXT-*****",
+      "parent" : "374"
+    
+
+  },
+  { "id" :
+    "376", "text" :
+      "Corps",
+      "data":"S*G*USAXC-*****",
+      "parent" : "374"
+    
+
+  },
+  { "id" :
+    "377", "text" :
+      "Labor",
+      "data":"S*G*USAL--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "378", "text" :
+      "Theater",
+      "data":"S*G*USALT-*****",
+      "parent" : "377"
+    
+
+  },
+  { "id" :
+    "379", "text" :
+      "Corps",
+      "data":"S*G*USALC-*****",
+      "parent" : "377"
+    
+
+  },
+  { "id" :
+    "380", "text" :
+      "Morale, welfare, recreation (MWR)",
+      "data":"S*G*USAW--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "381", "text" :
+      "Theater",
+      "data":"S*G*USAWT-*****",
+      "parent" : "380"
+    
+
+  },
+  { "id" :
+    "382", "text" :
+      "Corps",
+      "data":"S*G*USAWC-*****",
+      "parent" : "380"
+    
+
+  },
+  { "id" :
+    "383", "text" :
+      "Quartermaster (supply)",
+      "data":"S*G*USAQ--*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "384", "text" :
+      "Theater",
+      "data":"S*G*USAQT-*****",
+      "parent" : "383"
+    
+
+  },
+  { "id" :
+    "385", "text" :
+      "Corps",
+      "data":"S*G*USAQC-*****",
+      "parent" : "383"
+    
+
+  },
+  { "id" :
+    "386", "text" :
+      "Medical",
+      "data":"S*G*USM---*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "387", "text" :
+      "Theater",
+      "data":"S*G*USMT--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "388", "text" :
+      "Corps",
+      "data":"S*G*USMC--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "389", "text" :
+      "Medical treatment facility",
+      "data":"S*G*USMM--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "390", "text" :
+      "Theater",
+      "data":"S*G*USMMT-*****",
+      "parent" : "389"
+    
+
+  },
+  { "id" :
+    "391", "text" :
+      "Corps",
+      "data":"S*G*USMMC-*****",
+      "parent" : "389"
+    
+
+  },
+  { "id" :
+    "392", "text" :
+      "Veterinary",
+      "data":"S*G*USMV--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "393", "text" :
+      "Theater",
+      "data":"S*G*USMVT-*****",
+      "parent" : "392"
+    
+
+  },
+  { "id" :
+    "394", "text" :
+      "Corps",
+      "data":"S*G*USMVC-*****",
+      "parent" : "392"
+    
+
+  },
+  { "id" :
+    "395", "text" :
+      "Dental",
+      "data":"S*G*USMD--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "396", "text" :
+      "Theater",
+      "data":"S*G*USMDT-*****",
+      "parent" : "395"
+    
+
+  },
+  { "id" :
+    "397", "text" :
+      "Corps",
+      "data":"S*G*USMDC-*****",
+      "parent" : "395"
+    
+
+  },
+  { "id" :
+    "398", "text" :
+      "Psychological",
+      "data":"S*G*USMP--*****",
+      "parent" : "386"
+    
+
+  },
+  { "id" :
+    "399", "text" :
+      "Theater",
+      "data":"S*G*USMPT-*****",
+      "parent" : "398"
+    
+
+  },
+  { "id" :
+    "400", "text" :
+      "Corps",
+      "data":"S*G*USMPC-*****",
+      "parent" : "398"
+    
+
+  },
+  { "id" :
+    "401", "text" :
+      "Supply",
+      "data":"S*G*USS---*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "402", "text" :
+      "Theater",
+      "data":"S*G*USST--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "403", "text" :
+      "Corps",
+      "data":"S*G*USSC--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "404", "text" :
+      "Class I",
+      "data":"S*G*USS1--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "405", "text" :
+      "Theater",
+      "data":"S*G*USS1T-*****",
+      "parent" : "404"
+    
+
+  },
+  { "id" :
+    "406", "text" :
+      "Corps",
+      "data":"S*G*USS1C-*****",
+      "parent" : "404"
+    
+
+  },
+  { "id" :
+    "407", "text" :
+      "Class II",
+      "data":"S*G*USS2--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "408", "text" :
+      "Theater",
+      "data":"S*G*USS2T-*****",
+      "parent" : "407"
+    
+
+  },
+  { "id" :
+    "409", "text" :
+      "Corps",
+      "data":"S*G*USS2C-*****",
+      "parent" : "407"
+    
+
+  },
+  { "id" :
+    "410", "text" :
+      "Class III",
+      "data":"S*G*USS3--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "411", "text" :
+      "Theater",
+      "data":"S*G*USS3T-*****",
+      "parent" : "410"
+    
+
+  },
+  { "id" :
+    "412", "text" :
+      "Corps",
+      "data":"S*G*USS3C-*****",
+      "parent" : "410"
+    
+
+  },
+  { "id" :
+    "413", "text" :
+      "Aviation",
+      "data":"S*G*USS3A-*****",
+      "parent" : "410"
+    
+
+  },
+  { "id" :
+    "414", "text" :
+      "Theater",
+      "data":"S*G*USS3AT*****",
+      "parent" : "413"
+    
+
+  },
+  { "id" :
+    "415", "text" :
+      "Corps",
+      "data":"S*G*USS3AC*****",
+      "parent" : "413"
+    
+
+  },
+  { "id" :
+    "416", "text" :
+      "Class IV",
+      "data":"S*G*USS4--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "417", "text" :
+      "Theater",
+      "data":"S*G*USS4T-*****",
+      "parent" : "416"
+    
+
+  },
+  { "id" :
+    "418", "text" :
+      "Corps",
+      "data":"S*G*USS4C-*****",
+      "parent" : "416"
+    
+
+  },
+  { "id" :
+    "419", "text" :
+      "Class V",
+      "data":"S*G*USS5--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "420", "text" :
+      "Theater",
+      "data":"S*G*USS5T-*****",
+      "parent" : "419"
+    
+
+  },
+  { "id" :
+    "421", "text" :
+      "Corps",
+      "data":"S*G*USS5C-*****",
+      "parent" : "419"
+    
+
+  },
+  { "id" :
+    "422", "text" :
+      "Class VI",
+      "data":"S*G*USS6--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "423", "text" :
+      "Theater",
+      "data":"S*G*USS6T-*****",
+      "parent" : "422"
+    
+
+  },
+  { "id" :
+    "424", "text" :
+      "Corps",
+      "data":"S*G*USS6C-*****",
+      "parent" : "422"
+    
+
+  },
+  { "id" :
+    "425", "text" :
+      "Class VII",
+      "data":"S*G*USS7--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "426", "text" :
+      "Theater",
+      "data":"S*G*USS7T-*****",
+      "parent" : "425"
+    
+
+  },
+  { "id" :
+    "427", "text" :
+      "Corps",
+      "data":"S*G*USS7C-*****",
+      "parent" : "425"
+    
+
+  },
+  { "id" :
+    "428", "text" :
+      "Class VIII",
+      "data":"S*G*USS8--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "429", "text" :
+      "Theater",
+      "data":"S*G*USS8T-*****",
+      "parent" : "428"
+    
+
+  },
+  { "id" :
+    "430", "text" :
+      "Corps",
+      "data":"S*G*USS8C-*****",
+      "parent" : "428"
+    
+
+  },
+  { "id" :
+    "431", "text" :
+      "Class IX",
+      "data":"S*G*USS9--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "432", "text" :
+      "Theater",
+      "data":"S*G*USS9T-*****",
+      "parent" : "431"
+    
+
+  },
+  { "id" :
+    "433", "text" :
+      "Corps",
+      "data":"S*G*USS9C-*****",
+      "parent" : "431"
+    
+
+  },
+  { "id" :
+    "434", "text" :
+      "Class X",
+      "data":"S*G*USSX--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "435", "text" :
+      "Theater",
+      "data":"S*G*USSXT-*****",
+      "parent" : "434"
+    
+
+  },
+  { "id" :
+    "436", "text" :
+      "Corps",
+      "data":"S*G*USSXC-*****",
+      "parent" : "434"
+    
+
+  },
+  { "id" :
+    "437", "text" :
+      "Laundry/bath",
+      "data":"S*G*USSL--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "438", "text" :
+      "Theater",
+      "data":"S*G*USSLT-*****",
+      "parent" : "437"
+    
+
+  },
+  { "id" :
+    "439", "text" :
+      "Corps",
+      "data":"S*G*USSLC-*****",
+      "parent" : "437"
+    
+
+  },
+  { "id" :
+    "440", "text" :
+      "Water",
+      "data":"S*G*USSW--*****",
+      "parent" : "401"
+    
+
+  },
+  { "id" :
+    "441", "text" :
+      "Theater",
+      "data":"S*G*USSWT-*****",
+      "parent" : "440"
+    
+
+  },
+  { "id" :
+    "442", "text" :
+      "Corps",
+      "data":"S*G*USSWC-*****",
+      "parent" : "440"
+    
+
+  },
+  { "id" :
+    "443", "text" :
+      "Purification",
+      "data":"S*G*USSWP-*****",
+      "parent" : "440"
+    
+
+  },
+  { "id" :
+    "444", "text" :
+      "Theater",
+      "data":"S*G*USSWPT*****",
+      "parent" : "443"
+    
+
+  },
+  { "id" :
+    "445", "text" :
+      "Corps",
+      "data":"S*G*USSWPC*****",
+      "parent" : "443"
+    
+
+  },
+  { "id" :
+    "446", "text" :
+      "Transportation",
+      "data":"S*G*UST---*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "447", "text" :
+      "Theater",
+      "data":"S*G*USTT--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "448", "text" :
+      "Corps",
+      "data":"S*G*USTC--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "449", "text" :
+      "Movement control center (MCC)",
+      "data":"S*G*USTM--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "450", "text" :
+      "Theater",
+      "data":"S*G*USTMT-*****",
+      "parent" : "449"
+    
+
+  },
+  { "id" :
+    "451", "text" :
+      "Corps",
+      "data":"S*G*USTMC-*****",
+      "parent" : "449"
+    
+
+  },
+  { "id" :
+    "452", "text" :
+      "Railhead",
+      "data":"S*G*USTR--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "453", "text" :
+      "Theater",
+      "data":"S*G*USTRT-*****",
+      "parent" : "452"
+    
+
+  },
+  { "id" :
+    "454", "text" :
+      "Corps",
+      "data":"S*G*USTRC-*****",
+      "parent" : "452"
+    
+
+  },
+  { "id" :
+    "455", "text" :
+      "SPOD/SPOE",
+      "data":"S*G*USTS--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "456", "text" :
+      "Theater",
+      "data":"S*G*USTST-*****",
+      "parent" : "455"
+    
+
+  },
+  { "id" :
+    "457", "text" :
+      "Corps",
+      "data":"S*G*USTSC-*****",
+      "parent" : "455"
+    
+
+  },
+  { "id" :
+    "458", "text" :
+      "APOD/APOE",
+      "data":"S*G*USTA--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "459", "text" :
+      "Theater",
+      "data":"S*G*USTAT-*****",
+      "parent" : "458"
+    
+
+  },
+  { "id" :
+    "460", "text" :
+      "Corps",
+      "data":"S*G*USTAC-*****",
+      "parent" : "458"
+    
+
+  },
+  { "id" :
+    "461", "text" :
+      "Missile",
+      "data":"S*G*USTI--*****",
+      "parent" : "446"
+    
+
+  },
+  { "id" :
+    "462", "text" :
+      "Theater",
+      "data":"S*G*USTIT-*****",
+      "parent" : "461"
+    
+
+  },
+  { "id" :
+    "463", "text" :
+      "Corps",
+      "data":"S*G*USTIC-*****",
+      "parent" : "461"
+    
+
+  },
+  { "id" :
+    "464", "text" :
+      "Maintenance",
+      "data":"S*G*USX---*****",
+      "parent" : "343"
+    
+
+  },
+  { "id" :
+    "465", "text" :
+      "Theater",
+      "data":"S*G*USXT--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "466", "text" :
+      "Corps",
+      "data":"S*G*USXC--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "467", "text" :
+      "Heavy",
+      "data":"S*G*USXH--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "468", "text" :
+      "Theater",
+      "data":"S*G*USXHT-*****",
+      "parent" : "467"
+    
+
+  },
+  { "id" :
+    "469", "text" :
+      "Corps",
+      "data":"S*G*USXHC-*****",
+      "parent" : "467"
+    
+
+  },
+  { "id" :
+    "470", "text" :
+      "Recovery",
+      "data":"S*G*USXR--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "471", "text" :
+      "Theater",
+      "data":"S*G*USXRT-*****",
+      "parent" : "470"
+    
+
+  },
+  { "id" :
+    "472", "text" :
+      "Corps",
+      "data":"S*G*USXRC-*****",
+      "parent" : "470"
+    
+
+  },
+  { "id" :
+    "473", "text" :
+      "Ordnance",
+      "data":"S*G*USXO--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "474", "text" :
+      "Theater",
+      "data":"S*G*USXOT-*****",
+      "parent" : "473"
+    
+
+  },
+  { "id" :
+    "475", "text" :
+      "Corps",
+      "data":"S*G*USXOC-*****",
+      "parent" : "473"
+    
+
+  },
+  { "id" :
+    "476", "text" :
+      "Missile",
+      "data":"S*G*USXOM-*****",
+      "parent" : "473"
+    
+
+  },
+  { "id" :
+    "477", "text" :
+      "Theater",
+      "data":"S*G*USXOMT*****",
+      "parent" : "476"
+    
+
+  },
+  { "id" :
+    "478", "text" :
+      "Corps",
+      "data":"S*G*USXOMC*****",
+      "parent" : "476"
+    
+
+  },
+  { "id" :
+    "479", "text" :
+      "Electro-optical",
+      "data":"S*G*USXE--*****",
+      "parent" : "464"
+    
+
+  },
+  { "id" :
+    "480", "text" :
+      "Theater",
+      "data":"S*G*USXET-*****",
+      "parent" : "479"
+    
+
+  },
+  { "id" :
+    "481", "text" :
+      "Corps",
+      "data":"S*G*USXEC-*****",
+      "parent" : "479"
+    
+
+  },
+  { "id" :
+    "482", "text" :
+      "Special c2 headquarters component",
+      "data":"S*G*UH----*****",
+      "parent" : "108"
+    
+
+  },
+  { "id" :
+    "483", "text" :
+      "Ground track equipment",
+      "data":"S*G*E-----*****",
+      "parent" : "107"
+    
+
+  },
+  { "id" :
+    "484", "text" :
+      "Missile launcher",
+      "data":"S*G*EWM---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "485", "text" :
+      "Air defense (AD)",
+      "data":"S*G*EWMA--*****",
+      "parent" : "484"
+    
+
+  },
+  { "id" :
+    "486", "text" :
+      "Short range",
+      "data":"S*G*EWMAS-*****",
+      "parent" : "485"
+    
+
+  },
+  { "id" :
+    "487", "text" :
+      "TLAR",
+      "data":"S*G*EWMASR*****",
+      "parent" : "486"
+
+
+  },
+  { "id" :
+    "488", "text" :
+      "TELAR",
+      "data":"S*G*EWMASE*****",
+      "parent" : "486"
+
+
+  },
+  { "id" :
+    "489", "text" :
+      "Intermediate range",
+      "data":"S*G*EWMAI-*****",
+      "parent" : "485"
+    
+
+  },
+  { "id" :
+    "490", "text" :
+      "TLAR",
+      "data":"S*G*EWMAIR*****",
+      "parent" : "489"
+
+
+  },
+  { "id" :
+    "491", "text" :
+      "TELAR",
+      "data":"S*G*EWMAIE*****",
+      "parent" : "489"
+
+
+  },
+  { "id" :
+    "492", "text" :
+      "Long range",
+      "data":"S*G*EWMAL-*****",
+      "parent" : "485"
+    
+
+  },
+  { "id" :
+    "493", "text" :
+      "TLAR",
+      "data":"S*G*EWMALR*****",
+      "parent" : "492"
+
+
+  },
+  { "id" :
+    "494", "text" :
+      "TELAR",
+      "data":"S*G*EWMALE*****",
+      "parent" : "492"
+
+
+  },
+  { "id" :
+    "495", "text" :
+      "Theater",
+      "data":"S*G*EWMAT-*****",
+      "parent" : "485"
+    
+
+  },
+  { "id" :
+    "496", "text" :
+      "TLAR",
+      "data":"S*G*EWMATR*****",
+      "parent" : "495"
+
+
+  },
+  { "id" :
+    "497", "text" :
+      "TELAR",
+      "data":"S*G*EWMATE*****",
+      "parent" : "495"
+
+
+  },
+  { "id" :
+    "498", "text" :
+      "Surf-surf (SS)",
+      "data":"S*G*EWMS--*****",
+      "parent" : "484"
+    
+
+  },
+  { "id" :
+    "499", "text" :
+      "Short range",
+      "data":"S*G*EWMSS-*****",
+      "parent" : "498"
+    
+
+  },
+  { "id" :
+    "500", "text" :
+      "Intermediate range",
+      "data":"S*G*EWMSI-*****",
+      "parent" : "498"
+    
+
+  },
+  { "id" :
+    "501", "text" :
+      "Long range",
+      "data":"S*G*EWMSL-*****",
+      "parent" : "498"
+    
+
+  },
+  { "id" :
+    "502", "text" :
+      "Antitank (AT)",
+      "data":"S*G*EWMT--*****",
+      "parent" : "484"
+    
+
+  },
+  { "id" :
+    "503", "text" :
+      "Light",
+      "data":"S*G*EWMTL-*****",
+      "parent" : "502"
+    
+
+  },
+  { "id" :
+    "504", "text" :
+      "Medium",
+      "data":"S*G*EWMTM-*****",
+      "parent" : "502"
+    
+
+  },
+  { "id" :
+    "505", "text" :
+      "Heavy",
+      "data":"S*G*EWMTH-*****",
+      "parent" : "502"
+    
+
+  },
+  { "id" :
+    "506", "text" :
+      "Single rocket launcher",
+      "data":"S*G*EWS---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "507", "text" :
+      "Light",
+      "data":"S*G*EWSL--*****",
+      "parent" : "506"
+    
+
+  },
+  { "id" :
+    "508", "text" :
+      "Medium",
+      "data":"S*G*EWSM--*****",
+      "parent" : "506"
+    
+
+  },
+  { "id" :
+    "509", "text" :
+      "Heavy",
+      "data":"S*G*EWSH--*****",
+      "parent" : "506"
+    
+
+  },
+  { "id" :
+    "510", "text" :
+      "Multiple rocket launcher",
+      "data":"S*G*EWX---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "511", "text" :
+      "Light",
+      "data":"S*G*EWXL--*****",
+      "parent" : "510"
+    
+
+  },
+  { "id" :
+    "512", "text" :
+      "Medium",
+      "data":"S*G*EWXM--*****",
+      "parent" : "510"
+    
+
+  },
+  { "id" :
+    "513", "text" :
+      "Heavy",
+      "data":"S*G*EWXH--*****",
+      "parent" : "510"
+    
+
+  },
+  { "id" :
+    "514", "text" :
+      "Antitank rocket launcher",
+      "data":"S*G*EWT---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "515", "text" :
+      "Light",
+      "data":"S*G*EWTL--*****",
+      "parent" : "514"
+    
+
+  },
+  { "id" :
+    "516", "text" :
+      "Medium",
+      "data":"S*G*EWTM--*****",
+      "parent" : "514"
+    
+
+  },
+  { "id" :
+    "517", "text" :
+      "Heavy",
+      "data":"S*G*EWTH--*****",
+      "parent" : "514"
+    
+
+  },
+  { "id" :
+    "518", "text" :
+      "Rifle/automatic weapon",
+      "data":"S*G*EWR---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "519", "text" :
+      "Rifle",
+      "data":"S*G*EWRR--*****",
+      "parent" : "518"
+    
+
+  },
+  { "id" :
+    "520", "text" :
+      "Light machine gun",
+      "data":"S*G*EWRL--*****",
+      "parent" : "518"
+    
+
+  },
+  { "id" :
+    "521", "text" :
+      "Heavy machine gun",
+      "data":"S*G*EWRH--*****",
+      "parent" : "518"
+    
+
+  },
+  { "id" :
+    "522", "text" :
+      "Grenade launcher",
+      "data":"S*G*EWZ---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "523", "text" :
+      "Light",
+      "data":"S*G*EWZL--*****",
+      "parent" : "522"
+    
+
+  },
+  { "id" :
+    "524", "text" :
+      "Medium",
+      "data":"S*G*EWZM--*****",
+      "parent" : "522"
+    
+
+  },
+  { "id" :
+    "525", "text" :
+      "Heavy",
+      "data":"S*G*EWZH--*****",
+      "parent" : "522"
+    
+
+  },
+  { "id" :
+    "526", "text" :
+      "Mortar",
+      "data":"S*G*EWO---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "527", "text" :
+      "Light",
+      "data":"S*G*EWOL--*****",
+      "parent" : "526"
+    
+
+  },
+  { "id" :
+    "528", "text" :
+      "Medium",
+      "data":"S*G*EWOM--*****",
+      "parent" : "526"
+    
+
+  },
+  { "id" :
+    "529", "text" :
+      "Heavy",
+      "data":"S*G*EWOH--*****",
+      "parent" : "526"
+    
+
+  },
+  { "id" :
+    "530", "text" :
+      "Howitzer",
+      "data":"S*G*EWH---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "531", "text" :
+      "Light",
+      "data":"S*G*EWHL--*****",
+      "parent" : "530"
+    
+
+  },
+  { "id" :
+    "532", "text" :
+      "Self-propelled",
+      "data":"S*G*EWHLS-*****",
+      "parent" : "531"
+    
+
+  },
+  { "id" :
+    "533", "text" :
+      "Medium",
+      "data":"S*G*EWHM--*****",
+      "parent" : "530"
+    
+
+  },
+  { "id" :
+    "534", "text" :
+      "Self-propelled",
+      "data":"S*G*EWHMS-*****",
+      "parent" : "533"
+    
+
+  },
+  { "id" :
+    "535", "text" :
+      "Heavy",
+      "data":"S*G*EWHH--*****",
+      "parent" : "530"
+    
+
+  },
+  { "id" :
+    "536", "text" :
+      "Self-propelled",
+      "data":"S*G*EWHHS-*****",
+      "parent" : "535"
+    
+
+  },
+  { "id" :
+    "537", "text" :
+      "Antitank gun",
+      "data":"S*G*EWG---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "538", "text" :
+      "Light",
+      "data":"S*G*EWGL--*****",
+      "parent" : "537"
+    
+
+  },
+  { "id" :
+    "539", "text" :
+      "Medium",
+      "data":"S*G*EWGM--*****",
+      "parent" : "537"
+    
+
+  },
+  { "id" :
+    "540", "text" :
+      "Heavy",
+      "data":"S*G*EWGH--*****",
+      "parent" : "537"
+    
+
+  },
+  { "id" :
+    "541", "text" :
+      "Recoilless",
+      "data":"S*G*EWGR--*****",
+      "parent" : "537"
+    
+
+  },
+  { "id" :
+    "542", "text" :
+      "Direct fire gun",
+      "data":"S*G*EWD---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "543", "text" :
+      "Light",
+      "data":"S*G*EWDL--*****",
+      "parent" : "542"
+    
+
+  },
+  { "id" :
+    "544", "text" :
+      "Self-propelled",
+      "data":"S*G*EWDLS-*****",
+      "parent" : "543"
+    
+
+  },
+  { "id" :
+    "545", "text" :
+      "Medium",
+      "data":"S*G*EWDM--*****",
+      "parent" : "542"
+    
+
+  },
+  { "id" :
+    "546", "text" :
+      "Self-propelled",
+      "data":"S*G*EWDMS-*****",
+      "parent" : "545"
+    
+
+  },
+  { "id" :
+    "547", "text" :
+      "Heavy",
+      "data":"S*G*EWDH--*****",
+      "parent" : "542"
+    
+
+  },
+  { "id" :
+    "548", "text" :
+      "Self-propelled",
+      "data":"S*G*EWDHS-*****",
+      "parent" : "547"
+    
+
+  },
+  { "id" :
+    "549", "text" :
+      "Air defense gun",
+      "data":"S*G*EWA---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "550", "text" :
+      "Light",
+      "data":"S*G*EWAL--*****",
+      "parent" : "549"
+    
+
+  },
+  { "id" :
+    "551", "text" :
+      "Medium",
+      "data":"S*G*EWAM--*****",
+      "parent" : "549"
+    
+
+  },
+  { "id" :
+    "552", "text" :
+      "Heavy",
+      "data":"S*G*EWAH--*****",
+      "parent" : "549"
+    
+
+  },
+  { "id" :
+    "553", "text" :
+      "Ground vehicle",
+      "data":"S*G*EV----*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "554", "text" :
+      "Armored",
+      "data":"S*G*EVA---*****",
+      "parent" : "553"
+    
+
+  },
+  { "id" :
+    "555", "text" :
+      "Tank",
+      "data":"S*G*EVAT--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "556", "text" :
+      "Light",
+      "data":"S*G*EVATL-*****",
+      "parent" : "555"
+    
+
+  },
+  { "id" :
+    "557", "text" :
+      "Recovery",
+      "data":"S*G*EVATLR*****",
+      "parent" : "556"
+    
+
+  },
+  { "id" :
+    "558", "text" :
+      "Medium",
+      "data":"S*G*EVATM-*****",
+      "parent" : "555"
+    
+
+  },
+  { "id" :
+    "559", "text" :
+      "Recovery",
+      "data":"S*G*EVATMR*****",
+      "parent" : "558"
+    
+
+  },
+  { "id" :
+    "560", "text" :
+      "Heavy",
+      "data":"S*G*EVATH-*****",
+      "parent" : "555"
+    
+
+  },
+  { "id" :
+    "561", "text" :
+      "Recovery",
+      "data":"S*G*EVATHR*****",
+      "parent" : "560"
+    
+
+  },
+  { "id" :
+    "562", "text" :
+      "Armored personnel carrier",
+      "data":"S*G*EVAA--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "563", "text" :
+      "Recovery",
+      "data":"S*G*EVAAR-*****",
+      "parent" : "562"
+    
+
+  },
+  { "id" :
+    "564", "text" :
+      "Armored infantry",
+      "data":"S*G*EVAI--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "565", "text" :
+      "C2V/ACV",
+      "data":"S*G*EVAC--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "566", "text" :
+      "Combat service support vehicle",
+      "data":"S*G*EVAS--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "567", "text" :
+      "Light armored vehicle",
+      "data":"S*G*EVAL--*****",
+      "parent" : "554"
+    
+
+  },
+  { "id" :
+    "568", "text" :
+      "Utility vehicle",
+      "data":"S*G*EVU---*****",
+      "parent" : "553"
+    
+
+  },
+  { "id" :
+    "569", "text" :
+      "Bus",
+      "data":"S*G*EVUB--*****",
+      "parent" : "568"
+    
+
+  },
+  { "id" :
+    "570", "text" :
+      "Semi",
+      "data":"S*G*EVUS--*****",
+      "parent" : "568"
+    
+
+  },
+  { "id" :
+    "571", "text" :
+      "Light",
+      "data":"S*G*EVUSL-*****",
+      "parent" : "570"
+
+
+  },
+  { "id" :
+    "572", "text" :
+      "Medium",
+      "data":"S*G*EVUSM-*****",
+      "parent" : "570"
+
+
+  },
+  { "id" :
+    "573", "text" :
+      "Heavy",
+      "data":"S*G*EVUSH-*****",
+      "parent" : "570"
+
+
+  },
+  { "id" :
+    "574", "text" :
+      "Limited cross-country truck",
+      "data":"S*G*EVUL--*****",
+      "parent" : "568"
+    
+
+  },
+  { "id" :
+    "575", "text" :
+      "Cross-country truck",
+      "data":"S*G*EVUX--*****",
+      "parent" : "568"
+    
+
+  },
+  { "id" :
+    "576", "text" :
+      "Water craft",
+      "data":"S*G*EVUR--*****",
+      "parent" : "568"
+    
+
+  },
+  { "id" :
+    "577", "text" :
+      "Tow truck",
+      "data":"S*G*EVUT--*****",
+      "parent" : "568"
+
+
+  },
+  { "id" :
+    "578", "text" :
+      "Light",
+      "data":"S*G*EVUTL-*****",
+      "parent" : "568"
+
+
+  },
+  { "id" :
+    "579", "text" :
+      "Heavy",
+      "data":"S*G*EVUTH-*****",
+      "parent" : "568"
+
+
+  },
+  { "id" :
+    "580", "text" :
+      "Ambulance",
+      "data":"S*G*EVUA--*****",
+      "parent" : "568"
+
+
+  },
+  { "id" :
+    "581", "text" :
+      "Armored",
+      "data":"S*G*EVUAA-*****",
+      "parent" : "568"
+
+
+  },
+  { "id" :
+    "582", "text" :
+      "Engineer vehicle",
+      "data":"S*G*EVE---*****",
+      "parent" : "553"
+    
+
+  },
+  { "id" :
+    "583", "text" :
+      "Bridge",
+      "data":"S*G*EVEB--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "584", "text" :
+      "Earthmover",
+      "data":"S*G*EVEE--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "585", "text" :
+      "Construction vehicle",
+      "data":"S*G*EVEC--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "586", "text" :
+      "Mine laying vehicle",
+      "data":"S*G*EVEM--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "587", "text" :
+      "Armored carrier with volcano",
+      "data":"S*G*EVEMV-*****",
+      "parent" : "586"
+    
+
+  },
+  { "id" :
+    "588", "text" :
+      "Truck mounted with volcano",
+      "data":"S*G*EVEML-*****",
+      "parent" : "586"
+    
+
+  },
+  { "id" :
+    "589", "text" :
+      "Mine clearing vehicle",
+      "data":"S*G*EVEA--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "590", "text" :
+      "Armored vehicle mounted",
+      "data":"S*G*EVEAA-*****",
+      "parent" : "589"
+    
+
+  },
+  { "id" :
+    "591", "text" :
+      "Trailer mounted",
+      "data":"S*G*EVEAT-*****",
+      "parent" : "589"
+    
+
+  },
+  { "id" :
+    "592", "text" :
+      "Dozer",
+      "data":"S*G*EVED--*****",
+      "parent" : "582"
+    
+
+  },
+  { "id" :
+    "593", "text" :
+      "Armored",
+      "data":"S*G*EVEDA-*****",
+      "parent" : "582"
+
+
+  },
+  { "id" :
+    "594", "text" :
+      "Armored assault",
+      "data":"S*G*EVES--*****",
+      "parent" : "582"
+
+
+  },
+  { "id" :
+    "595", "text" :
+      "Armored engineer recon vehicle (AERV)",
+      "data":"S*G*EVER--*****",
+      "parent" : "582"
+
+
+  },
+  { "id" :
+    "596", "text" :
+      "Backhoe",
+      "data":"S*G*EVEH--*****",
+      "parent" : "582"
+
+
+  },
+  { "id" :
+    "597", "text" :
+      "Ferry transporter",
+      "data":"S*G*EVEF--*****",
+      "parent" : "582"
+
+
+  },
+  { "id" :
+    "598", "text" :
+      "Train locomotive",
+      "data":"S*G*EVT---*****",
+      "parent" : "553"
+    
+
+  },
+  { "id" :
+    "599", "text" :
+      "Civilian vehicle",
+      "data":"S*G*EVC---*****",
+      "parent" : "553"
+    
+
+  },
+  { "id" :
+    "600", "text" :
+      "Automobile",
+      "data":"S*G*EVCA--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "601", "text" :
+      "Compact",
+      "data":"S*G*EVCAL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "602", "text" :
+      "Midsize",
+      "data":"S*G*EVCAM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "603", "text" :
+      "Sedan",
+      "data":"S*G*EVCAH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "604", "text" :
+      "Open-bed truck",
+      "data":"S*G*EVCO--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "605", "text" :
+      "Pickup",
+      "data":"S*G*EVCOL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "606", "text" :
+      "Small",
+      "data":"S*G*EVCOM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "607", "text" :
+      "Large",
+      "data":"S*G*EVCOH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "608", "text" :
+      "Multiple passenger vehicle",
+      "data":"S*G*EVCM--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "609", "text" :
+      "Van",
+      "data":"S*G*EVCML-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "610", "text" :
+      "Small bus",
+      "data":"S*G*EVCMM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "611", "text" :
+      "Large bus",
+      "data":"S*G*EVCMH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "612", "text" :
+      "Utility vehicle",
+      "data":"S*G*EVCU--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "613", "text" :
+      "Sport utility vehicle (SUV)",
+      "data":"S*G*EVCUL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "614", "text" :
+      "Small box truck",
+      "data":"S*G*EVCUM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "615", "text" :
+      "Large box truck",
+      "data":"S*G*EVCUH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "616", "text" :
+      "Jeep type vehicle",
+      "data":"S*G*EVCJ--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "617", "text" :
+      "Small/light",
+      "data":"S*G*EVCJL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "618", "text" :
+      "Medium",
+      "data":"S*G*EVCJM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "619", "text" :
+      "Large/heavy",
+      "data":"S*G*EVCJH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "620", "text" :
+      "Tractor trailer truck with box trailer",
+      "data":"S*G*EVCT--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "621", "text" :
+      "Small/light box trailer",
+      "data":"S*G*EVCTL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "622", "text" :
+      "Medium box trailer",
+      "data":"S*G*EVCTM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "623", "text" :
+      "Large/heavy box trailer",
+      "data":"S*G*EVCTH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "624", "text" :
+      "Tractor trailer truck with flatbed trailer",
+      "data":"S*G*EVCF--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "625", "text" :
+      "Small/light flatbed trailer",
+      "data":"S*G*EVCFL-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "626", "text" :
+      "Medium flatbed trailer",
+      "data":"S*G*EVCFM-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "627", "text" :
+      "Large/heavy flatbed trailer",
+      "data":"S*G*EVCFH-*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "628", "text" :
+      "Pack animal(s)",
+      "data":"S*G*EVM---*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "629", "text" :
+      "Missile support",
+      "data":"S*G*EVS---*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "630", "text" :
+      "Transloader",
+      "data":"S*G*EVST--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "631", "text" :
+      "Transporter",
+      "data":"S*G*EVSR--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "632", "text" :
+      "Crane/loading device",
+      "data":"S*G*EVSC--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "633", "text" :
+      "Propellant transporter",
+      "data":"S*G*EVSP--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "634", "text" :
+      "Warhead transporter",
+      "data":"S*G*EVSW--*****",
+      "parent" : "553"
+
+
+  },
+  { "id" :
+    "635", "text" :
+      "Sensor",
+      "data":"S*G*ES----*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "636", "text" :
+      "Radar",
+      "data":"S*G*ESR---*****",
+      "parent" : "635"
+    
+
+  },
+  { "id" :
+    "637", "text" :
+      "Emplaced",
+      "data":"S*G*ESE---*****",
+      "parent" : "635"
+    
+
+  },
+  { "id" :
+    "638", "text" :
+      "IED",
+      "data":"S*G*EXI---*****",
+      "parent" : "483"
+
+
+  },
+  { "id" :
+    "639", "text" :
+      "Laser",
+      "data":"S*G*EXL---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "640", "text" :
+      "CBRN equipment",
+      "data":"S*G*EXN---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "641", "text" :
+      "Flame thrower",
+      "data":"S*G*EXF---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "642", "text" :
+      "Land mines",
+      "data":"S*G*EXM---*****",
+      "parent" : "483"
+    
+
+  },
+  { "id" :
+    "643", "text" :
+      "Claymore",
+      "data":"S*G*EXMC--*****",
+      "parent" : "642"
+    
+
+  },
+  { "id" :
+    "644", "text" :
+      "Less than lethal",
+      "data":"S*G*EXML--*****",
+      "parent" : "642"
+    
+
+  },
+  { "id" :
+    "645", "text" :
+      "Installation",
+      "data":"S*G*I-----H****",
+      "parent" : "107"
+    
+
+  },
+  { "id" :
+    "646", "text" :
+      "Raw material production/storage",
+      "data":"S*G*IR----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "647", "text" :
+      "Mine",
+      "data":"S*G*IRM---H****",
+      "parent" : "646"
+    
+
+  },
+  { "id" :
+    "648", "text" :
+      "Petroleum/gas/oil",
+      "data":"S*G*IRP---H****",
+      "parent" : "646"
+    
+
+  },
+  { "id" :
+    "649", "text" :
+      "CBRN",
+      "data":"S*G*IRN---H****",
+      "parent" : "646"
+    
+
+  },
+  { "id" :
+    "650", "text" :
+      "Biological",
+      "data":"S*G*IRNB--H****",
+      "parent" : "649"
+    
+
+  },
+  { "id" :
+    "651", "text" :
+      "Chemical",
+      "data":"S*G*IRNC--H****",
+      "parent" : "649"
+    
+
+  },
+  { "id" :
+    "652", "text" :
+      "Nuclear",
+      "data":"S*G*IRNN--H****",
+      "parent" : "649"
+    
+
+  },
+  { "id" :
+    "653", "text" :
+      "Processing facility",
+      "data":"S*G*IP----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "654", "text" :
+      "Decontamination",
+      "data":"S*G*IPD---H****",
+      "parent" : "653"
+    
+
+  },
+  { "id" :
+    "655", "text" :
+      "Equipment manufacture",
+      "data":"S*G*IE----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "656", "text" :
+      "Service, research, utility facility",
+      "data":"S*G*IU----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "657", "text" :
+      "Technological research facility",
+      "data":"S*G*IUR---H****",
+      "parent" : "656"
+    
+
+  },
+  { "id" :
+    "658", "text" :
+      "Telecommunications facility",
+      "data":"S*G*IUT---H****",
+      "parent" : "656"
+    
+
+  },
+  { "id" :
+    "659", "text" :
+      "Electric power facility",
+      "data":"S*G*IUE---H****",
+      "parent" : "656"
+    
+
+  },
+  { "id" :
+    "660", "text" :
+      "Nuclear plant",
+      "data":"S*G*IUEN--H****",
+      "parent" : "659"
+    
+
+  },
+  { "id" :
+    "661", "text" :
+      "Dam",
+      "data":"S*G*IUED--H****",
+      "parent" : "659"
+    
+
+  },
+  { "id" :
+    "662", "text" :
+      "Fossil fuel",
+      "data":"S*G*IUEF--H****",
+      "parent" : "659"
+    
+
+  },
+  { "id" :
+    "663", "text" :
+      "Public water services",
+      "data":"S*G*IUP---H****",
+      "parent" : "656"
+    
+
+  },
+  { "id" :
+    "664", "text" :
+      "Nuclear energy",
+      "data":"S*G*IMF---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "665", "text" :
+      "Atomic energy reactor",
+      "data":"S*G*IMFA--H****",
+      "parent" : "664"
+    
+
+  },
+  { "id" :
+    "666", "text" :
+      "Nuclear material production",
+      "data":"S*G*IMFP--H****",
+      "parent" : "664"
+    
+
+  },
+  { "id" :
+    "667", "text" :
+      "Weapons grade",
+      "data":"S*G*IMFPW-H****",
+      "parent" : "666"
+    
+
+  },
+  { "id" :
+    "668", "text" :
+      "Nuclear material storage",
+      "data":"S*G*IMFS--H****",
+      "parent" : "664"
+    
+
+  },
+  { "id" :
+    "669", "text" :
+      "Aircraft production &amp; assembly",
+      "data":"S*G*IMA---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "670", "text" :
+      "Ammunition and explosives production",
+      "data":"S*G*IME---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "671", "text" :
+      "Armament production",
+      "data":"S*G*IMG---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "672", "text" :
+      "Military vehicle production",
+      "data":"S*G*IMV---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "673", "text" :
+      "Engineering equipment production",
+      "data":"S*G*IMN---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "674", "text" :
+      "Bridge",
+      "data":"S*G*IMNB--H****",
+      "parent" : "673"
+    
+
+  },
+  { "id" :
+    "675", "text" :
+      "Chemical &amp; biological warfare production",
+      "data":"S*G*IMC---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "676", "text" :
+      "Ship construction",
+      "data":"S*G*IMS---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "677", "text" :
+      "Missile &amp; space system production",
+      "data":"S*G*IMM---H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "678", "text" :
+      "Government leadership",
+      "data":"S*G*IG----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "679", "text" :
+      "Military base/facility",
+      "data":"S*G*IB----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "680", "text" :
+      "Airport/airbase",
+      "data":"S*G*IBA---H****",
+      "parent" : "679"
+    
+
+  },
+  { "id" :
+    "681", "text" :
+      "Seaport/naval base",
+      "data":"S*G*IBN---H****",
+      "parent" : "679"
+    
+
+  },
+  { "id" :
+    "682", "text" :
+      "Transport facility",
+      "data":"S*G*IT----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "683", "text" :
+      "Medical facility",
+      "data":"S*G*IX----H****",
+      "parent" : "645"
+    
+
+  },
+  { "id" :
+    "684", "text" :
+      "Hospital",
+      "data":"S*G*IXH---H****",
+      "parent" : "683"
+    
+
+  },
+  { "id" :
+    "685", "text" :
+      "Sea surface track",
+      "data":"S*S*------*****",
+      "parent" : "0"
+    
+
+  },
+  { "id" :
+    "686", "text" :
+      "Combatant",
+      "data":"S*S*C-----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "687", "text" :
+      "Line",
+      "data":"S*S*CL----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "688", "text" :
+      "Carrier",
+      "data":"S*S*CLCV--*****",
+      "parent" : "687"
+    
+
+  },
+  { "id" :
+    "689", "text" :
+      "Battleship",
+      "data":"S*S*CLBB--*****",
+      "parent" : "687"
+    
+
+  },
+  { "id" :
+    "690", "text" :
+      "Cruiser",
+      "data":"S*S*CLCC--*****",
+      "parent" : "687"
+    
+
+  },
+  { "id" :
+    "691", "text" :
+      "Destroyer",
+      "data":"S*S*CLDD--*****",
+      "parent" : "687"
+    
+
+  },
+  { "id" :
+    "692", "text" :
+      "Frigate/corvette",
+      "data":"S*S*CLFF--*****",
+      "parent" : "687"
+    
+
+  },
+  { "id" :
+    "693", "text" :
+      "Littoral combatant",
+      "data":"S*S*CLLL--*****",
+      "parent" : "687"
+
+
+  },
+  { "id" :
+    "694", "text" :
+      "Antisubmarine warfare mission package",
+      "data":"S*S*CLLLAS*****",
+      "parent" : "687"
+
+
+  },
+  { "id" :
+    "695", "text" :
+      "Mine warfare mission package",
+      "data":"S*S*CLLLMI*****",
+      "parent" : "687"
+
+
+  },
+  { "id" :
+    "696", "text" :
+      "Surface warfare (SUW) mission package",
+      "data":"S*S*CLLLSU*****",
+      "parent" : "687"
+
+
+  },
+  { "id" :
+    "697", "text" :
+      "Amphibious warfare ship",
+      "data":"S*S*CA----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "698", "text" :
+      "Assault vessel",
+      "data":"S*S*CALA--*****",
+      "parent" : "697"
+    
+
+  },
+  { "id" :
+    "699", "text" :
+      "Landing ship",
+      "data":"S*S*CALS--*****",
+      "parent" : "697"
+    
+
+  },
+  { "id" :
+    "700", "text" :
+      "Medium",
+      "data":"S*S*CALSM-*****",
+      "parent" : "699"
+
+
+  },
+  { "id" :
+    "701", "text" :
+      "Tank",
+      "data":"S*S*CALST-*****",
+      "parent" : "699"
+
+
+  },
+  { "id" :
+    "702", "text" :
+      "Landing craft",
+      "data":"S*S*CALC--*****",
+      "parent" : "697"
+    
+
+  },
+  { "id" :
+    "703", "text" :
+      "Mine warfare vessel",
+      "data":"S*S*CM----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "704", "text" :
+      "Minelayer",
+      "data":"S*S*CMML--*****",
+      "parent" : "703"
+    
+
+  },
+  { "id" :
+    "705", "text" :
+      "Minesweeper",
+      "data":"S*S*CMMS--*****",
+      "parent" : "703"
+    
+
+  },
+  { "id" :
+    "706", "text" :
+      "Minehunter",
+      "data":"S*S*CMMH--*****",
+      "parent" : "703"
+    
+
+  },
+  { "id" :
+    "707", "text" :
+      "MCM support",
+      "data":"S*S*CMMA--*****",
+      "parent" : "703"
+    
+
+  },
+  { "id" :
+    "708", "text" :
+      "Patrol",
+      "data":"S*S*CP----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "709", "text" :
+      "Antisubmarine warfare",
+      "data":"S*S*CPSB--*****",
+      "parent" : "708"
+    
+
+  },
+  { "id" :
+    "710", "text" :
+      "Antisurface warfare",
+      "data":"S*S*CPSU--*****",
+      "parent" : "708"
+    
+
+  },
+  { "id" :
+    "711", "text" :
+      "Antiship missile",
+      "data":"S*S*CPSUM-*****",
+      "parent" : "710"
+
+
+  },
+  { "id" :
+    "712", "text" :
+      "Torpedo",
+      "data":"S*S*CPSUT-*****",
+      "parent" : "710"
+
+
+  },
+  { "id" :
+    "713", "text" :
+      "Gun",
+      "data":"S*S*CPSUG-*****",
+      "parent" : "710"
+
+
+  },
+  { "id" :
+    "714", "text" :
+      "Hovercraft",
+      "data":"S*S*CH----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "715", "text" :
+      "Navy group",
+      "data":"S*S*G-----*****",
+      "parent" : "686"
+    
+
+  },
+  { "id" :
+    "716", "text" :
+      "Navy task force",
+      "data":"S*S*GT----*****",
+      "parent" : "715"
+    
+
+  },
+  { "id" :
+    "717", "text" :
+      "Navy task group",
+      "data":"S*S*GG----*****",
+      "parent" : "715"
+    
+
+  },
+  { "id" :
+    "718", "text" :
+      "Navy task unit",
+      "data":"S*S*GU----*****",
+      "parent" : "715"
+    
+
+  },
+  { "id" :
+    "719", "text" :
+      "Convoy",
+      "data":"S*S*GC----*****",
+      "parent" : "715"
+    
+
+  },
+  { "id" :
+    "720", "text" :
+      "Surface decoy",
+      "data":"S*S*CD----*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "721", "text" :
+      "Unmanned surface vehicle",
+      "data":"S*S*CU----*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "722", "text" :
+      "Mine countermeasures",
+      "data":"S*S*CUM---*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "723", "text" :
+      "Antisubmarine warfare",
+      "data":"S*S*CUS---*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "724", "text" :
+      "Antisurface warfare",
+      "data":"S*S*CUN---*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "725", "text" :
+      "Remote multimission vehicle",
+      "data":"S*S*CUR---*****",
+      "parent" : "686"
+
+
+  },
+  { "id" :
+    "726", "text" :
+      "Noncombatant",
+      "data":"S*S*N-----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "727", "text" :
+      "Underway replenishment",
+      "data":"S*S*NR----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "728", "text" :
+      "Fleet support (tender/tug)",
+      "data":"S*S*NF----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "729", "text" :
+      "Intelligence (oceanographic, AGI)",
+      "data":"S*S*NI----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "730", "text" :
+      "Service &amp; support harbor",
+      "data":"S*S*NS----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "731", "text" :
+      "Hospital ship",
+      "data":"S*S*NM----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "732", "text" :
+      "Hovercraft",
+      "data":"S*S*NH----*****",
+      "parent" : "726"
+    
+
+  },
+  { "id" :
+    "733", "text" :
+      "Merchant",
+      "data":"S*S*XM----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "734", "text" :
+      "Cargo",
+      "data":"S*S*XMC---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "735", "text" :
+      "Roll on/roll off",
+      "data":"S*S*XMR---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "736", "text" :
+      "Oiler/tanker",
+      "data":"S*S*XMO---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "737", "text" :
+      "Tug",
+      "data":"S*S*XMTU--*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "738", "text" :
+      "Ferry",
+      "data":"S*S*XMF---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "739", "text" :
+      "Passenger",
+      "data":"S*S*XMP---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "740", "text" :
+      "Hazardous materials (HAZMAT)",
+      "data":"S*S*XMH---*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "741", "text" :
+      "Towing vessel",
+      "data":"S*S*XMTO--*****",
+      "parent" : "733"
+    
+
+  },
+  { "id" :
+    "742", "text" :
+      "Fishing",
+      "data":"S*S*XF----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "743", "text" :
+      "Drifter",
+      "data":"S*S*XFDF--*****",
+      "parent" : "742"
+    
+
+  },
+  { "id" :
+    "744", "text" :
+      "Dredge",
+      "data":"S*S*XFDR--*****",
+      "parent" : "742"
+    
+
+  },
+  { "id" :
+    "745", "text" :
+      "Trawler",
+      "data":"S*S*XFTR--*****",
+      "parent" : "742"
+    
+
+  },
+  { "id" :
+    "746", "text" :
+      "Leisure craft",
+      "data":"S*S*XR----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "747", "text" :
+      "Law enforcement vessel",
+      "data":"S*S*XL----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "748", "text" :
+      "Hovercraft",
+      "data":"S*S*XH----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "749", "text" :
+      "Fast recreational craft",
+      "data":"S*S*XA----*****",
+      "parent" : "685"
+
+
+  },
+  { "id" :
+    "750", "text" :
+      "Rigid-hull inflatable boat",
+      "data":"S*S*XAR---*****",
+      "parent" : "685"
+
+
+  },
+  { "id" :
+    "751", "text" :
+      "Speed boat",
+      "data":"S*S*XAS---*****",
+      "parent" : "685"
+
+
+  },
+  { "id" :
+    "752", "text" :
+      "Personal watercraft",
+      "data":"S*S*XP----*****",
+      "parent" : "685"
+
+
+  },
+  { "id" :
+    "753", "text" :
+      "Own track",
+      "data":"S*S*O-----*****",
+      "parent" : "685"
+    
+
+  },
+  { "id" :
+    "754", "text" :
+      "Subsurface track",
+      "data":"S*U*------*****",
+      "parent" : "0"
+    
+
+  },
+  { "id" :
+    "755", "text" :
+      "Submarine",
+      "data":"S*U*S-----*****",
+      "parent" : "754"
+    
+
+  },
+  { "id" :
+    "756", "text" :
+      "Surfaced",
+      "data":"S*U*SF----*****",
+      "parent" : "755"
+
+
+  },
+  { "id" :
+    "757", "text" :
+      "Bottomed",
+      "data":"S*U*SB----*****",
+      "parent" : "755"
+
+
+  },
+  { "id" :
+    "758", "text" :
+      "Certsub",
+      "data":"S*U*SR----*****",
+      "parent" : "755"
+
+
+  },
+  { "id" :
+    "759", "text" :
+      "Nonsubmarine",
+      "data":"S*U*SX----*****",
+      "parent" : "755"
+
+
+  },
+  { "id" :
+    "760", "text" :
+      "Nuclear propulsion",
+      "data":"S*U*SN----*****",
+      "parent" : "755"
+    
+
+  },
+  { "id" :
+    "761", "text" :
+      "Surfaced",
+      "data":"S*U*SNF---*****",
+      "parent" : "760"
+
+
+  },
+  { "id" :
+    "762", "text" :
+      "Attack (SSN)",
+      "data":"S*U*SNA---*****",
+      "parent" : "760"
+
+
+  },
+  { "id" :
+    "763", "text" :
+      "Missile (type unknown)",
+      "data":"S*U*SNM---*****",
+      "parent" : "760"
+
+
+  },
+  { "id" :
+    "764", "text" :
+      "Guided missile (SSGN)",
+      "data":"S*U*SNG---*****",
+      "parent" : "760"
+
+
+  },
+  { "id" :
+    "765", "text" :
+      "Ballistic missile (SSBN)",
+      "data":"S*U*SNB---*****",
+      "parent" : "760"
+
+
+  },
+  { "id" :
+    "766", "text" :
+      "Conventional propulsion",
+      "data":"S*U*SC----*****",
+      "parent" : "755"
+    
+
+  },
+  { "id" :
+    "767", "text" :
+      "Surfaced",
+      "data":"S*U*SCF---*****",
+      "parent" : "766"
+
+
+  },
+  { "id" :
+    "768", "text" :
+      "Attack (SS)",
+      "data":"S*U*SCA---*****",
+      "parent" : "766"
+
+
+  },
+  { "id" :
+    "769", "text" :
+      "Missile (type unknown)",
+      "data":"S*U*SCM---*****",
+      "parent" : "766"
+
+
+  },
+  { "id" :
+    "770", "text" :
+      "Guided missile (SSG)",
+      "data":"S*U*SCG---*****",
+      "parent" : "766"
+
+
+  },
+  { "id" :
+    "771", "text" :
+      "Ballistic missile (SSB)",
+      "data":"S*U*SCB---*****",
+      "parent" : "766"
+
+
+  },
+  { "id" :
+    "772", "text" :
+      "Other submersible",
+      "data":"S*U*SO----*****",
+      "parent" : "755"
+    
+
+  },
+  { "id" :
+    "773", "text" :
+      "Surfaced",
+      "data":"S*U*SOF---*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "774", "text" :
+      "Unmanned underwater vehicle (UUV)",
+      "data":"S*U*SU----*****",
+      "parent" : "772"
+    
+
+  },
+  { "id" :
+    "775", "text" :
+      "Mine warfare",
+      "data":"S*U*SUM---*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "776", "text" :
+      "Antisubmarine warfare",
+      "data":"S*U*SUS---*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "777", "text" :
+      "Antisurface warfare",
+      "data":"S*U*SUN---*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "778", "text" :
+      "POSSUB-1",
+      "data":"S*U*S1----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "779", "text" :
+      "POSSUB-2",
+      "data":"S*U*S2----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "780", "text" :
+      "POSSUB-3",
+      "data":"S*U*S3----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "781", "text" :
+      "POSSUB-4",
+      "data":"S*U*S4----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "782", "text" :
+      "PROBSUB",
+      "data":"S*U*SL----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "783", "text" :
+      "Snorkeling",
+      "data":"S*U*SK----*****",
+      "parent" : "772"
+
+
+  },
+  { "id" :
+    "784", "text" :
+      "Underwater weapon",
+      "data":"S*U*W-----*****",
+      "parent" : "754"
+    
+
+  },
+  { "id" :
+    "785", "text" :
+      "Torpedo",
+      "data":"S*U*WT----*****",
+      "parent" : "784"
+    
+
+  },
+  { "id" :
+    "786", "text" :
+      "Sea mine",
+      "data":"S*U*WM----*****",
+      "parent" : "784"
+    
+
+  },
+  { "id" :
+    "787", "text" :
+      "Neutralized",
+      "data":"S*U*WMD---*****",
+      "parent" : "786"
+    
+
+  },
+  { "id" :
+    "788", "text" :
+      "Sea mine (ground)",
+      "data":"S*U*WMG---*****",
+      "parent" : "786"
+    
+
+  },
+  { "id" :
+    "789", "text" :
+      "Neutralized",
+      "data":"S*U*WMGD--*****",
+      "parent" : "788"
+    
+
+  },
+  { "id" :
+    "790", "text" :
+      "Ground (bottom) exercise mine",
+      "data":"S*U*WMGX--*****",
+      "parent" : "788"
+
+
+  },
+  { "id" :
+    "791", "text" :
+      "Ground (bottom) MILEC",
+      "data":"S*U*WMGE--*****",
+      "parent" : "788"
+
+
+  },
+  { "id" :
+    "792", "text" :
+      "Ground (bottom) MILCO",
+      "data":"S*U*WMGC--*****",
+      "parent" : "788"
+
+
+  },
+  { "id" :
+    "793", "text" :
+      "Ground (bottom) negative reacquisition",
+      "data":"S*U*WMGR--*****",
+      "parent" : "788"
+
+
+  },
+  { "id" :
+    "794", "text" :
+      "Ground (bottom) non-mine mine-like contact",
+      "data":"S*U*WMGO--*****",
+      "parent" : "788"
+
+
+  },
+  { "id" :
+    "795", "text" :
+      "Sea mine (moored)",
+      "data":"S*U*WMM---*****",
+      "parent" : "786"
+    
+
+  },
+  { "id" :
+    "796", "text" :
+      "Neutralized",
+      "data":"S*U*WMMD--*****",
+      "parent" : "788"
+    
+
+  },
+  { "id" :
+    "797", "text" :
+      "Moored exercise mine",
+      "data":"S*U*WMMX--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "798", "text" :
+      "Moored MILEC",
+      "data":"S*U*WMME--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "799", "text" :
+      "Moored MILCO",
+      "data":"S*U*WMMC--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "800", "text" :
+      "Moored negative reacquisition",
+      "data":"S*U*WMMR--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "801", "text" :
+      "Moored non-mine mine-like object",
+      "data":"S*U*WMMO--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "802", "text" :
+      "Sea mine (floating)",
+      "data":"S*U*WMF---*****",
+      "parent" : "786"
+    
+
+  },
+  { "id" :
+    "803", "text" :
+      "Neutralized",
+      "data":"S*U*WMFD--*****",
+      "parent" : "802"
+    
+
+  },
+  { "id" :
+    "804", "text" :
+      "Floating exercise mine",
+      "data":"S*U*WMFX--*****",
+      "parent" : "802"
+
+
+  },
+  { "id" :
+    "805", "text" :
+      "Floating MILEC",
+      "data":"S*U*WMFE--*****",
+      "parent" : "802"
+
+
+  },
+  { "id" :
+    "806", "text" :
+      "Floating MILCO",
+      "data":"S*U*WMFC--*****",
+      "parent" : "802"
+
+
+  },
+  { "id" :
+    "807", "text" :
+      "Floating negative reacquisition",
+      "data":"S*U*WMFR--*****",
+      "parent" : "802"
+
+
+  },
+  { "id" :
+    "808", "text" :
+      "Floating non-mine mine-like contact",
+      "data":"S*U*WMFO--*****",
+      "parent" : "802"
+
+
+  },
+  { "id" :
+    "809", "text" :
+      "Sea mine (other position)",
+      "data":"S*U*WMO---*****",
+      "parent" : "786"
+    
+
+  },
+  { "id" :
+    "810", "text" :
+      "Neutralized",
+      "data":"S*U*WMOD--*****",
+      "parent" : "809"
+    
+
+  },
+  { "id" :
+    "811", "text" :
+      "General exercise mine",
+      "data":"S*U*WMX---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "812", "text" :
+      "General MILEC",
+      "data":"S*U*WME---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "813", "text" :
+      "General mine anchor",
+      "data":"S*U*WMA---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "814", "text" :
+      "General MILCO",
+      "data":"S*U*WMC---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "815", "text" :
+      "General negative reacquisition",
+      "data":"S*U*WMR---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "816", "text" :
+      "General obstructor",
+      "data":"S*U*WMB---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "817", "text" :
+      "Neutralized",
+      "data":"S*U*WMBD--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "818", "text" :
+      "General non-mine mine-like object",
+      "data":"S*U*WMN---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "819", "text" :
+      "Rising mine",
+      "data":"S*U*WMS---*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "820", "text" :
+      "Rising exercise mine",
+      "data":"S*U*WMSX--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "821", "text" :
+      "Neutralized",
+      "data":"S*U*WMSD--*****",
+      "parent" : "786"
+
+
+  },
+  { "id" :
+    "822", "text" :
+      "Underwater decoy",
+      "data":"S*U*WD----*****",
+      "parent" : "754"
+    
+
+  },
+  { "id" :
+    "823", "text" :
+      "Sea mine decoy",
+      "data":"S*U*WDM---*****",
+      "parent" : "822"
+    
+
+  },
+  { "id" :
+    "824", "text" :
+      "Ground (bottom) decoy",
+      "data":"S*U*WDMG--*****",
+      "parent" : "822"
+
+
+  },
+  { "id" :
+    "825", "text" :
+      "Moored decoy",
+      "data":"S*U*WDMM--*****",
+      "parent" : "822"
+
+
+  },
+  { "id" :
+    "826", "text" :
+      "Diver",
+      "data":"S*U*ND----*****",
+      "parent" : "754"
+    
+
+  },
+  { "id" :
+    "827", "text" :
+      "Environmental report location",
+      "data":"S*U*E-----*****",
+      "parent" : "754"
+
+
+  },
+  { "id" :
+    "828", "text" :
+      "Dive report location",
+      "data":"S*U*V-----*****",
+      "parent" : "754"
+
+
+  },
+  { "id" :
+    "829", "text" :
+      "Unexploded ordnance area",
+      "data":"S*U*X-----*****",
+      "parent" : "754"
+
+
+  },
+  { "id" :
+    "830", "text" :
+      "Special operations forces (SOF) unit",
+      "data":"S*F*------*****",
+      "parent" : "0"
+    
+
+  },
+  { "id" :
+    "831", "text" :
+      "Aviation",
+      "data":"S*F*A-----*****",
+      "parent" : "830"
+    
+
+  },
+  { "id" :
+    "832", "text" :
+      "Fixed wing",
+      "data":"S*F*AF----*****",
+      "parent" : "831"
+    
+
+  },
+  { "id" :
+    "833", "text" :
+      "Attack",
+      "data":"S*F*AFA---*****",
+      "parent" : "832"
+    
+
+  },
+  { "id" :
+    "834", "text" :
+      "Refuel",
+      "data":"S*F*AFK---*****",
+      "parent" : "832"
+    
+
+  },
+  { "id" :
+    "835", "text" :
+      "Utility",
+      "data":"S*F*AFU---*****",
+      "parent" : "832"
+    
+
+  },
+  { "id" :
+    "836", "text" :
+      "Light",
+      "data":"S*F*AFUL--*****",
+      "parent" : "835"
+    
+
+  },
+  { "id" :
+    "837", "text" :
+      "Medium",
+      "data":"S*F*AFUM--*****",
+      "parent" : "835"
+    
+
+  },
+  { "id" :
+    "838", "text" :
+      "Heavy",
+      "data":"S*F*AFUH--*****",
+      "parent" : "835"
+    
+
+  },
+  { "id" :
+    "839", "text" :
+      "V/STOL",
+      "data":"S*F*AV----*****",
+      "parent" : "831"
+    
+
+  },
+  { "id" :
+    "840", "text" :
+      "Rotary wing",
+      "data":"S*F*AH----*****",
+      "parent" : "831"
+    
+
+  },
+  { "id" :
+    "841", "text" :
+      "Combat search and rescue",
+      "data":"S*F*AHH---*****",
+      "parent" : "840"
+    
+
+  },
+  { "id" :
+    "842", "text" :
+      "Attack",
+      "data":"S*F*AHA---*****",
+      "parent" : "840"
+    
+
+  },
+  { "id" :
+    "843", "text" :
+      "Utility",
+      "data":"S*F*AHU---*****",
+      "parent" : "840"
+    
+
+  },
+  { "id" :
+    "844", "text" :
+      "Light",
+      "data":"S*F*AHUL--*****",
+      "parent" : "843"
+    
+
+  },
+  { "id" :
+    "845", "text" :
+      "Medium",
+      "data":"S*F*AHUM--*****",
+      "parent" : "843"
+    
+
+  },
+  { "id" :
+    "846", "text" :
+      "Heavy",
+      "data":"S*F*AHUH--*****",
+      "parent" : "843"
+    
+
+  },
+  { "id" :
+    "847", "text" :
+      "Naval",
+      "data":"S*F*N-----*****",
+      "parent" : "830"
+    
+
+  },
+  { "id" :
+    "848", "text" :
+      "Seal",
+      "data":"S*F*NS----*****",
+      "parent" : "847"
+    
+
+  },
+  { "id" :
+    "849", "text" :
+      "Underwater demolition team",
+      "data":"S*F*NU----*****",
+      "parent" : "847"
+    
+
+  },
+  { "id" :
+    "850", "text" :
+      "Special boat",
+      "data":"S*F*NB----*****",
+      "parent" : "847"
+    
+
+  },
+  { "id" :
+    "851", "text" :
+      "Special SSNR",
+      "data":"S*F*NN----*****",
+      "parent" : "847"
+    
+
+  },
+  { "id" :
+    "852", "text" :
+      "Ground",
+      "data":"S*F*G-----*****",
+      "parent" : "830"
+    
+
+  },
+  { "id" :
+    "853", "text" :
+      "Special forces",
+      "data":"S*F*GS----*****",
+      "parent" : "852"
+    
+
+  },
+  { "id" :
+    "854", "text" :
+      "Ranger",
+      "data":"S*F*GR----*****",
+      "parent" : "852"
+    
+
+  },
+  { "id" :
+    "855", "text" :
+      "Psychological operations (PSYOP)",
+      "data":"S*F*GP----*****",
+      "parent" : "852"
+    
+
+  },
+  { "id" :
+    "856", "text" :
+      "Fixed wing aviation",
+      "data":"S*F*GPA---*****",
+      "parent" : "855"
+    
+
+  },
+  { "id" :
+    "857", "text" :
+      "Civil affairs",
+      "data":"S*F*GC----*****",
+      "parent" : "852"
+    
+
+  },
+  { "id" :
+    "858", "text" :
+      "Support",
+      "data":"S*F*B-----*****",
+      "parent" : "830"
+    
+
+  }
+]
