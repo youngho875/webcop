@@ -8,7 +8,7 @@ const mqtt = require('mqtt');
 const { WebSocketServer, WebSocket } = require('ws');
 
 const app = express();
-const port = Number(process.env.PORT) || 8090;
+const port = Number(process.env.PORT) || 9091;
 const favoritesFile = path.join(__dirname, 'jsonData', 'favorites.json');
 const shapeDataPath = path.join(__dirname, 'shape-data');
 const server = http.createServer(app);
