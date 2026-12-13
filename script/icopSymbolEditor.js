@@ -120,6 +120,29 @@
 
 return svg;
   }
+  function showLocalPreview(target,metadata,entity,state,sidc) {
+    const geo=global.unifiedControlPanel.previewTactical(metadata,entity,state,sidc);
+    if(!geo)throw new Error('이 부호의 로컬 미리보기를 생성할 수 없습니다.');
+    target.replaceChildren(buildTacticalPreview(geo));
+  }
+  async function preparePlacement(metadata, sidc) {
+    const [definitions]=await load();
+    const schema=definitions.entries[metadata.id] || definitions.entries['ICOP.'+metadata.icopHierarchy];
+    if (!schema) throw new Error('ICOPS 편집 정의 없음');
+    const saved=metadata.icopEditor || readDraft(metadata.id);
+    const state=buildState(schema,saved||{},sidc);
+    state.sidc=sidc;
+    if (!saved && schema.fields.some(f=>f.key==='B') && /^[A-N]$/.test(sidc[11]||'')) state.values.B=sidc[11];
+    const symbolOptions=renderOptions(schema,state,metadata.symbolOptions);
+    const renderSidc=renderCode(schema,state);
+    state.renderSidc=renderSidc;
+    state.symbolOptions=symbolOptions;
+    return {state,sidc:renderSidc,symbolOptions};
+  }
+  async function showSelectionPreview(target, metadata, sidc, signal) {
+    const prepared=await preparePlacement(metadata,sidc);
+    if (!signal.aborted) showLocalPreview(target,metadata,null,prepared.state,prepared.sidc);
+  }
   function updatePreview() {
     if(!active)return;preview.replaceChildren();
     if(!active.point){
@@ -128,10 +151,9 @@ return svg;
       if(active.metadata.selectable===false)return;
       try {
         const state=readForm();
-        const geo=global.unifiedControlPanel.previewTactical(active.metadata,active.entity,state,renderCode(active.schema,state));
-        if(!geo)throw new Error('이 부호의 미리보기를 생성할 수 없습니다.');
-        const svg=buildTacticalPreview(geo);
-        preview.append(svg);
+        const output=document.createElement('div');
+        preview.append(output);
+        showLocalPreview(output,active.metadata,active.entity,state,renderCode(active.schema,state));
         const note=document.createElement('small');note.textContent=active.entity?'배치된 도형 기준':'배치 전 미리보기';preview.append(note);
       }catch(error){const note=document.createElement('small');note.textContent=error.message;preview.append(note);}
       return;
@@ -208,5 +230,5 @@ return svg;
       close();
     }catch(error){message.textContent=error.message;}
   }
-  global.IcopSymbolEditor={buildTacticalPreview,open,openEntity:entity=>open(entity.customData?.symbolMetadata||{},entity),readDraft,buildState,renderCode,renderOptions};
+  global.IcopSymbolEditor={buildTacticalPreview,preparePlacement,showSelectionPreview,open,openEntity:entity=>open(entity.customData?.symbolMetadata||{},entity),readDraft,buildState,renderCode,renderOptions};
 })(window);

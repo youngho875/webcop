@@ -53,7 +53,7 @@ window.unifiedControlPanel = (function () {
         <!-- TAB 1: 군대 부호 -->
         <div id="tabContentSymbol" style="display: block;">
           <div style="margin-bottom: 6px; color: #555; font-size: 12px; text-align: center;">
-            부호 선택 → 배치 전 속성 편집 → 적용 후 지도를 클릭하세요.
+            부호를 선택하고 지도를 클릭하세요. 속성 편집은 선택 사항입니다.
           </div>
           <div id="symbolList" style="display: flex; justify-content: center; align-items: center; margin-bottom: 10px; height: 90px; cursor: grab; background: #f9f9f9; border: 1px solid #eee; border-radius: 4px;">
           </div>
@@ -298,7 +298,25 @@ window.unifiedControlPanel = (function () {
       return sidc.substring(0, 1) + affiliation + sidc.substring(2);
     }
 
+    let selectionPreviewRequest;
+    let placementTicket=0;
+    async function armSelectedSymbol(metadata, sidc) {
+      const ticket=++placementTicket;
+      if (!sidc || metadata.selectable === false) return;
+      let prepared=null;
+      try { prepared=await window.IcopSymbolEditor.preparePlacement(metadata,sidc); }
+      catch (error) { console.warn("군대부호 기본 속성을 불러오지 못했습니다.",error); }
+      if (ticket!==placementTicket) return;
+      if (prepared) {
+        currentSymbolMetadata={...metadata,icopEditor:prepared.state,symbolOptions:prepared.symbolOptions};
+        currentSidc=prepared.sidc;
+      }
+      renderSymbol(currentSidc,currentSymbolMetadata);
+      if (["LINE","POLYGON","MULTIPOINT"].includes(currentSymbolMetadata.geometry)) startMultipointDrawing();
+      else if (["milsymbol","icop-svg"].includes(currentSymbolMetadata.renderer)) startPointPlacement();
+    }
     function renderSymbol(sidc, metadata = currentSymbolMetadata) {
+      selectionPreviewRequest?.abort();
       symbolList.innerHTML = "";
       symbolList.style.height = "90px";
       currentSymbolMetadata = metadata || {};
@@ -318,18 +336,18 @@ window.unifiedControlPanel = (function () {
         title.textContent = displayName;
         guide.appendChild(title);
         const hint = document.createElement("div");
-        hint.textContent = "속성을 편집한 후 지도 배치를 시작하세요.";
+        hint.textContent = "지도에서 기준점을 클릭해 그리세요. 속성 편집은 선택 사항입니다.";
         guide.appendChild(hint);
         symbolList.appendChild(guide);
         if (["LINE", "POLYGON", "MULTIPOINT"].includes(geometry)) {
-          try {
-            const state = currentSymbolMetadata.icopEditor || {name:displayName,values:{}};
-            const geo = window.unifiedControlPanel.previewTactical(currentSymbolMetadata,null,state,sidc);
-            if (!geo) throw new Error("미리보기를 생성할 수 없습니다.");
-            guide.replaceChildren(window.IcopSymbolEditor.buildTacticalPreview(geo));
-            guide.style.cssText = "width:100%;";
-            symbolList.style.height = "130px";
-          } catch(error) { hint.textContent = error.message; }
+          symbolList.style.height = "130px";
+          const request=selectionPreviewRequest=new AbortController();
+          window.IcopSymbolEditor.showSelectionPreview(guide,currentSymbolMetadata,sidc,request.signal).catch(error=>{
+            if (!request.signal.aborted) {
+              hint.textContent=error.message;
+              guide.replaceChildren(title,hint);
+            }
+          });
 
         }
         return;
@@ -374,11 +392,13 @@ window.unifiedControlPanel = (function () {
       const indc = e.target.value;
       if (currentSidc && currentSidc.length >= 15) {
         currentSidc = applyAffiliation(currentSidc, indc);
-        renderSymbol(currentSidc);
+        cancelMultipointDrawing(true);
+        void armSelectedSymbol(currentSymbolMetadata,currentSidc);
       }
     });
 
     document.getElementById("editSelectedIcopSymbol").onclick = () => {
+      ++placementTicket;
       cancelMultipointDrawing(true);
       // 상단에서 현재 선택한 피아식별이 이전 임시저장값보다 우선하도록 편집창에 전달한다.
       window.IcopSymbolEditor.open({...currentSymbolMetadata, activeSidc: currentSidc}, null, ({state,sidc,symbolOptions}) => {
@@ -393,7 +413,7 @@ window.unifiedControlPanel = (function () {
         else setMultipointStatus(`${currentSymbolMetadata.text} · 편집값 저장 완료`);
       });
     };
-    initLayerTree(renderSymbol, applyAffiliation);
+    initLayerTree(renderSymbol, applyAffiliation, 0, armSelectedSymbol);
 
     setupSymbolDropLogic();
   }
@@ -620,32 +640,37 @@ window.unifiedControlPanel = (function () {
     }] };
   }
 
+
   function renderMilitaryTacticalGraphic(currentViewer, sidc, coordinates, name, modifierOverrides, previewOnly = false) {
     const renderer = window.C5Ren;
-    if (!renderer?.C2DLookup || !renderer?.WebRenderer || !Array.isArray(coordinates)) return null;
+    if (!Array.isArray(coordinates) || !coordinates.length) return null;
 
     let root = null;
     const childIds = [];
     try {
       const sourceDefinition = window.IcopDefinitionRenderer?.definition(sidc);
+      if (!sourceDefinition && (!renderer?.C2DLookup || !renderer?.WebRenderer))
+        throw new Error("기존 렌더러가 준비되지 않았습니다.");
       const convertedSidc = sourceDefinition ? sidc : renderer.C2DLookup.getInstance().getDCode(sidc);
       if (!convertedSidc) throw new Error(`2525D 변환 코드가 없습니다: ${sidc}`);
 
       const controlPoints = coordinates.map(point => `${point.lon},${point.lat}`).join(" ");
-      const view = getRendererView(currentViewer, coordinates, modifierOverrides?.fromIcopOverlay === true);
+      // Both the catalog preview and the placed symbol use a projection
+      // fitted to their control points, independent of the current camera.
+      const view = getRendererView(currentViewer, coordinates, true);
       const values = getTacticalModifierValues(modifierOverrides);
-      const modifiers = new Map([
+      const modifiers = sourceDefinition ? new Map() : new Map([
         [renderer.Modifiers.AM_DISTANCE, `${values.distance1},${values.distance2}`],
         [renderer.Modifiers.AN_AZIMUTH, `${Number.isFinite(values.azimuth1) ? values.azimuth1 : 315},${Number.isFinite(values.azimuth2) ? values.azimuth2 : 45}`],
         [renderer.Modifiers.T_UNIQUE_DESIGNATION_1, name]
       ]);
-      if (modifierOverrides?.fromIcopOverlay) {
+      if (!sourceDefinition && modifierOverrides?.fromIcopOverlay) {
         modifiers.delete(renderer.Modifiers.AM_DISTANCE);
         modifiers.delete(renderer.Modifiers.AN_AZIMUTH);
       }
       for (const [key,value] of Object.entries(modifierOverrides?.icopValues || {})) {
         if (!/^(B|C|D|F|G|H[12]?|J|K|L|M|N|P|Q|R2?|S|T[12]?|V|W1?|X|Y|Z|AA|AB|AC|AD|AE|AF|AG)$/.test(key)) continue;
-        const modifierName = Object.keys(renderer.Modifiers).find(name => name.startsWith(key+"_"));
+        const modifierName = Object.keys(renderer?.Modifiers || {}).find(name => name.startsWith(key+"_"));
         if (modifierName && value !== "" && value != null) modifiers.set(renderer.Modifiers[modifierName], String(value));
       }
       const output = sourceDefinition
@@ -691,8 +716,13 @@ window.unifiedControlPanel = (function () {
   }
 
   function tacticalPreviewCoordinates(sidc, geometry, values = {}) {
+    if (/^G.M.BCB---/.test(sidc)) {
+      // Four reference vertices from ICOPS G-M-BCB-------X.wssi.
+      return [[-50,25],[50,25],[-50,-25],[50,-25]]
+        .map(([x,y]) => ({lon:127+x/10000,lat:37-y/10000}));
+    }
     if (window.IcopDefinitionRenderer?.definition(sidc)) return window.IcopDefinitionRenderer.sample(sidc,values);
-    const requirements = getMultipointRequirements(sidc, geometry === "POLYGON" ? "area" : "line");
+    const requirements = getMultipointRequirements(sidc, geometry === "POLYGON" ? "area" : "line",values);
     const count = Math.max(requirements.min, Math.min(geometry === "LINE" ? 3 : 4, requirements.max));
     const base = geometry === "LINE"
       ? [{lon:127,lat:37},{lon:127.08,lat:37.04},{lon:127.16,lat:37}]
@@ -702,6 +732,7 @@ window.unifiedControlPanel = (function () {
   }
 
   function getMultipointRequirements(sidc, fallbackType, values = {}) {
+    if (/^G.M.BCB---/.test(sidc)) return {min:4,max:4};
     const defined = window.IcopDefinitionRenderer?.requirements(sidc,values);
     if (defined) return defined;
     const fallback = { min: fallbackType === "area" ? 3 : 2, max: Infinity };
@@ -789,7 +820,12 @@ window.unifiedControlPanel = (function () {
     if (!force && Date.now() - lastTacticalPreviewAt < 100) return;
     lastTacticalPreviewAt = Date.now();
     const positions = getMultipointPreviewPositions().slice(0, multipointRequirements.max);
-    if (positions.length < multipointRequirements.min) return;
+    if (positions.length < multipointRequirements.min) {
+      clearLiveTacticalPreview(currentViewer);
+      multipointEntity.show = true;
+      currentViewer.scene.requestRender();
+      return;
+    }
     const coordinates = positions.map(position => {
       const point = Cesium.Cartographic.fromCartesian(position);
       return {lon:Cesium.Math.toDegrees(point.longitude),lat:Cesium.Math.toDegrees(point.latitude)};
@@ -887,7 +923,9 @@ window.unifiedControlPanel = (function () {
       };
     });
     let entity = selectedTacticalName
-      ? renderMilitaryTacticalGraphic(currentViewer, currentSidc, coordinates, name, {icopValues:currentSymbolMetadata.icopEditor?.values || {}})
+      ? renderMilitaryTacticalGraphic(currentViewer, currentSidc, coordinates,
+          currentSymbolMetadata.icopEditor?.name || selectedTacticalName,
+          {icopValues:currentSymbolMetadata.icopEditor?.values || {}})
       : null;
     if (selectedTacticalName && !entity) {
       setMultipointStatus("부호 형상을 만들 수 없습니다. 지점 배치와 폭 지정점을 확인하거나 우클릭으로 취소하세요.");
@@ -895,6 +933,7 @@ window.unifiedControlPanel = (function () {
     }
     clearLiveTacticalPreview(currentViewer);
     if (entity) {
+      entity.name = name;
       currentViewer.entities.remove(multipointEntity);
     } else {
       entity = multipointEntity;
@@ -954,7 +993,7 @@ window.unifiedControlPanel = (function () {
   }
 
   // jsTree와 데이터가 준비된 뒤 트리를 초기화한다. 실패해도 트리 DOM은 훼손하지 않는다.
-  function initLayerTree(renderSymbol, applyAffiliation, retryCount = 0) {
+  function initLayerTree(renderSymbol, applyAffiliation, retryCount = 0, armSelectedSymbol) {
     const treeElement = document.getElementById("layerTree");
     const statusElement = document.getElementById("layerTreeStatus");
     const searchInput = document.getElementById("symbolTreeSearch");
@@ -963,7 +1002,7 @@ window.unifiedControlPanel = (function () {
 
     if (typeof $ === "undefined" || !$.fn || !$.fn.jstree) {
       if (retryCount < 10) {
-        setTimeout(() => initLayerTree(renderSymbol, applyAffiliation, retryCount + 1), 300);
+        setTimeout(() => initLayerTree(renderSymbol, applyAffiliation, retryCount + 1, armSelectedSymbol), 300);
       } else if (statusElement) {
         statusElement.style.display = "block";
         statusElement.style.color = "#c0392b";
@@ -984,7 +1023,7 @@ window.unifiedControlPanel = (function () {
 
     // <base> 태그가 있거나 현재 페이지 경로가 바뀌어도 같은 JSON을 찾도록 절대 URL로 변환한다.
     const rootId = "ICOP";
-    const treeDataUrl = new URL("icops/alldata-icop-ko.json", document.baseURI).href;
+    const treeDataUrl = new URL("icops/alldata-icop-ko.json?v=icops-multipoint-1", document.baseURI).href;
 
     $tree
       .off("select_node.jstree.unifiedPanel ready.jstree.unifiedPanel load_node.jstree.unifiedPanel")
@@ -1008,6 +1047,7 @@ window.unifiedControlPanel = (function () {
         const draft = window.IcopSymbolEditor?.readDraft(original.id);
         if (draft) { original.icopEditor=draft; original.symbolOptions=draft.symbolOptions || {}; }
         if (!selectedNodeData || original.selectable === false) {
+          void armSelectedSymbol(original,"");
           cancelMultipointDrawing(true);
           currentSidc = "";
           currentSymbolMetadata = original;
@@ -1023,6 +1063,7 @@ window.unifiedControlPanel = (function () {
         if (indc !== "-") currentSidc = applyAffiliation(currentSidc, indc);
         else if (draft && !currentSidc.startsWith("W")) document.getElementById("sympo2").value = "-PUFNHASGWDLMJK".includes(currentSidc[1]) ? currentSidc[1] : "-";
         renderSymbol(currentSidc, original);
+        void armSelectedSymbol(original,currentSidc);
       })
       .jstree({
         "plugins": ["wholerow", "search"],
@@ -1056,7 +1097,7 @@ window.unifiedControlPanel = (function () {
                 statusElement.textContent = "군대부호 목록을 불러오지 못했습니다. 잠시 후 다시 시도합니다.";
               }
               if (retryCount < 3) {
-                setTimeout(() => initLayerTree(renderSymbol, applyAffiliation, retryCount + 1), 1000);
+                setTimeout(() => initLayerTree(renderSymbol, applyAffiliation, retryCount + 1, armSelectedSymbol), 1000);
               }
             }
           }
@@ -1311,6 +1352,7 @@ window.unifiedControlPanel = (function () {
     if (entity.polyline?.positions) snapshot.polyline = entity.polyline.positions.getValue(time)?.slice();
     if (entity.corridor?.positions) snapshot.corridor = entity.corridor.positions.getValue(time)?.slice();
     if (entity.polygon?.hierarchy) snapshot.polygon = entity.polygon.hierarchy.getValue(time);
+    if (entity.rectangle?.coordinates) snapshot.rectangle = entity.rectangle.coordinates.getValue(time);
     snapshot.customGeometry = {};
     ["center", "start", "end", "startPoint", "endPoint"].forEach(key => {
       const value = entity.customData?.[key];
@@ -1336,6 +1378,14 @@ window.unifiedControlPanel = (function () {
     }
     if (snapshot.polygon) {
       entity.polygon.hierarchy = translatePolygonHierarchy(snapshot.polygon, deltaLongitude, deltaLatitude);
+    }
+    if (snapshot.rectangle) {
+      const r = snapshot.rectangle;
+      entity.rectangle.coordinates = new Cesium.Rectangle(
+        Cesium.Math.negativePiToPi(r.west + deltaLongitude),
+        Cesium.Math.clamp(r.south + deltaLatitude,-Cesium.Math.PI_OVER_TWO,Cesium.Math.PI_OVER_TWO),
+        Cesium.Math.negativePiToPi(r.east + deltaLongitude),
+        Cesium.Math.clamp(r.north + deltaLatitude,-Cesium.Math.PI_OVER_TWO,Cesium.Math.PI_OVER_TWO));
     }
     const geometry = snapshot.customGeometry || {};
     ["center", "start", "end", "startPoint", "endPoint"].forEach(key => {

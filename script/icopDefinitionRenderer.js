@@ -3,6 +3,10 @@
 const entries=Object.values(global.ICOP_DEFINITION_DATA.entries);
 const signature=code=>code?.startsWith('W')?code:String(code||'')[0]+String(code||'')[2]+String(code||'').slice(4,10);
 const index=new Map(entries.map(e=>[signature(e.code),e]));
+for (const entry of Object.values(global.ICOP_BASIC_WSSI || {})) {
+ const key=signature(entry.code);
+ if (!index.has(key)) index.set(key,entry);
+}
 // WSPI motif length, then paths [filled, vertices] from the ICOPS pattern files.
 const weatherPatterns = {
   "WA-DPXITCZ-L---": [[27,[[false,[[6,-5],[6,5]]],[false,[[9,-5],[9,5]]],[false,[[18,-5],[18,5]]],[false,[[21,-5],[21,5]]],[false,[[24,-5],[24,5]]],[false,[[0,-5],[3,-5],[6,-5],[9,-5],[12,-5],[15,-5],[18,-5],[21,-5],[24,-5],[27,-5]]],[false,[[0,5],[3,5],[6,5],[9,5],[12,5],[15,5],[18,5],[21,5],[24,5],[27,5]]]]]],
@@ -37,6 +41,17 @@ for (const [code, name, support] of [
  index.set(signature(code), {code, name, type:10, min:2, max:2, support,
    points:[[90,0],[-90,0]], style:{}, labels:[{name:'LBT',text:'%T'}], fields:[], patterns:[]});
 }
+// G-G-GAS-------X.wssi defines a three-point example with two
+// independently styled ends and an optional base symbol at point 1.
+// Keep this definition available when the Windows SDK rejects its PTC rule.
+const searchAreaCode='G*G*GAS---****X';
+index.set(signature(searchAreaCode),{
+ code:searchAreaCode,name:'수색정찰지역',type:34,min:3,max:4,
+ asset:'G-G-GAS-------X.wssi',points:[[-75,0],[50,50],[50,-50]],
+ style:{lc:'-2',lw:'0.1',fc:'0'},
+ defaults:{A:'SFGPUCR----F--*/B=F/',ATL:'18,4,2',ATR:'18,4,2',PTC:'3'},
+ labels:[{name:'LBC',text:'%A'}],fields:[],patterns:[]
+});
 const definition=code=>index.get(signature(code));
 const yes=v=>v===true||v==='true'||v==='1';
 const num=(v,d)=>Number.isFinite(Number(v))&&v!==''?Number(v):d;
