@@ -366,6 +366,7 @@ app.post('/api/favorites', async (req, res) => {
 // CesiumJS는 'node_modules' 안에 설치되며, 이를 정적 경로로 설정
 app.use('/node_modules/cesium/Build/Cesium', express.static(path.join(__dirname, 'node_modules/cesium/Build/Cesium')));
 app.use('/script', express.static(path.join(__dirname, 'script')));
+require('./localTiles.cjs')(app);
 app.use('/ThirdParty', express.static(path.join(__dirname, 'ThirdParty')));
 app.use('/js', express.static(path.join(__dirname, 'js')));
 app.use('/css', express.static(path.join(__dirname, 'css')));
