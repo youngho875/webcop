@@ -268,14 +268,13 @@
         }
         if (source._areaStyleEditor) {
             const editorStyle = translatedEditorStyle(source._areaStyleEditor.style, copy.name, sourceAnchor, targetAnchor);
-            copy._areaStyleEditor = {
-                title: `${copy.name} 설정/편집`,
-                style: editorStyle,
-                applyCallback: nextStyle => {
-                    applyEditableStyle(copy, nextStyle);
-                    copy._areaStyleEditor.style = { ...nextStyle };
-                }
-            };
+            const applyToEntity = source._areaStyleEditor.applyToEntity;
+            if (applyToEntity) {
+                global.ShapeDrawingCore.attachEditor(viewer, copy, source._areaStyleEditor.title, editorStyle, null, applyToEntity);
+            } else {
+                copy._areaStyleEditor = { title: source._areaStyleEditor.title, style: editorStyle,
+                    applyCallback: nextStyle => applyEditableStyle(copy, nextStyle) };
+            }
         }
         document.dispatchEvent(new CustomEvent(isMilitary(copy) ? 'military-symbol-added' : 'drawing-entity-added', { detail: { entity: copy } }));
         return copy;
@@ -353,6 +352,8 @@
     }
 
     function deleteSelection() {
+        const selection = global.DrawingGroupManager?.getSelection?.() || [];
+        if (selection.length && !global.DrawingGroupManager?.getSelectedGroup?.()) return deleteObjects(selection);
         const selected = selectedManagedObject();
         if (!selected) return false;
         viewer.selectedEntity = undefined;
@@ -367,6 +368,12 @@
         }
         viewer.scene.requestRender();
         return true;
+    }
+
+    function deleteObjects(entities) {
+        let removed = false;
+        for (const entity of new Set(entities)) removed = deleteObject(entity) || removed;
+        return removed;
     }
 
     const positionHandler = new Cesium.ScreenSpaceEventHandler(viewer.canvas);
@@ -398,6 +405,7 @@
         pasteSelection,
         deleteSelection,
         deleteObject,
+        deleteObjects,
         setPastePositionFromScreen,
         hasCopy: () => copiedEntities.length > 0
     };

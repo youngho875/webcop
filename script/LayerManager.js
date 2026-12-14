@@ -1254,6 +1254,14 @@ window.LayerManager = (function () {
 
   /** LayerManager 기본 항목과 mapDraw 기능을 연결한다. */
   function handleBuiltInLayerChange(node, isChecked) {
+    if (node.localTileNode) {
+      const apply = item => {
+        if (item.setTileVisible) item.setTileVisible(isChecked);
+        (item.children || []).forEach(apply);
+      };
+      apply(node);
+      return;
+    }
     const isCibNode =
       node.id === 'satelite' ||
       node.id === 'satelite_sub1' ||
@@ -3036,8 +3044,34 @@ window.LayerManager = (function () {
     }
   }
 
+  function registerLocalTile(id, name, vector, setTileVisible) {
+    let root = layersData.find(node => node.id === 'local_tiles_root');
+    if (!root) {
+      root = {id:'local_tiles_root', name:'로컬 타일', localTileNode:true, children:[]};
+      layersData.push(root);
+    }
+    const kind = vector ? 'vector' : 'raster';
+    let branch = root.children.find(node => node.id === 'local_tiles_' + kind);
+    if (!branch) {
+      branch = {id:'local_tiles_' + kind, name:vector ? '벡터 타일' : '래스터 타일', localTileNode:true, children:[]};
+      root.children.push(branch);
+    }
+    const node = {id,name,checked:true,localTileNode:true,setTileVisible};
+    branch.children.push(node);
+    updateParentCheckboxes();
+    refreshTree();
+    return () => {
+      branch.children = branch.children.filter(item => item !== node);
+      if (!branch.children.length) root.children = root.children.filter(item => item !== branch);
+      if (!root.children.length) layersData = layersData.filter(item => item !== root);
+      updateParentCheckboxes();
+      refreshTree();
+    };
+  }
+
   return {
     init: init,
+    registerLocalTile,
     open: open,
     close: close,
     toggle: toggle,

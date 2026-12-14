@@ -202,12 +202,16 @@
         input.dataset.settingName = name;
         label.htmlFor = `setting-${name}`;
         input.id = `setting-${name}`;
-        input.addEventListener("input", function () {
+        function updateOutput() {
             output.textContent = name === "alpha" ? `${input.value}%` : input.value;
+        }
+        updateOutput();
+        input.addEventListener("input", function () {
+            updateOutput();
             applyScreenSettings();
         });
         row.append(label, input, output);
-        return { row, input };
+        return { row, input, reset() { input.value = value; updateOutput(); } };
     }
 
     function createDialog() {
@@ -281,7 +285,17 @@
         const saturation = createRange("채도", "saturation", 0, 2, 0.05, 1);
         const hue = createRange("색상", "hue", -180, 180, 1, 0);
         const alpha = createRange("투명도", "alpha", 0, 100, 1, 100);
-        section.append(brightness.row, saturation.row, hue.row, alpha.row);
+        const resetActions = createElement("div", "webcop-setting-actions");
+        const resetButton = createElement("button", "webcop-setting-button secondary", "초기화");
+        resetButton.type = "button";
+        resetButton.setAttribute("aria-label", "화면 설정 초기화");
+        resetButton.addEventListener("click", function () {
+            [brightness, saturation, hue, alpha].forEach(range => range.reset());
+            applyScreenSettings();
+            status.textContent = "화면 설정을 기본값으로 초기화했습니다.";
+        });
+        resetActions.appendChild(resetButton);
+        section.append(brightness.row, saturation.row, hue.row, alpha.row, resetActions);
         body.append(baseMapRow, gpsRow, menuOrientationRow, status, section);
         dialog.append(header, body);
         document.body.appendChild(dialog);

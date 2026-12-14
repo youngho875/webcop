@@ -2369,7 +2369,7 @@
     });
 
     const communicationMenu = createDropdownIconButton('통신설정', 'communication');
-    [['소켓통신설정', 'SocketSettingDialog'], ['MQTT통신설정', 'MqttSettingDialog']].forEach(([label, dialogApi]) => {
+    [['소켓통신설정', 'SocketSettingDialog'], ['MQTT통신설정', 'MqttSettingDialog'], ['지도 데이터 웹소켓', 'MapDataSocketDialog']].forEach(([label, dialogApi]) => {
         const link = document.createElement('a');
         link.href = '#';
         link.textContent = label;

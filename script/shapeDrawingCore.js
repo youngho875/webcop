@@ -303,11 +303,12 @@
         return new Cesium.PolylineDashMaterialProperty({ color, dashPattern: patterns[style.dashType] || 0xF0F0 });
     }
 
-    function attachEditor(viewer, entity, title, style, applyCallback) {
+    function attachEditor(viewer, entity, title, style, applyCallback, applyToEntity) {
         const rotationEnabled = !!(entity.polygon || entity.ellipse);
         const editorStyle = { ...style, rotationEnabled, rotation: Number(style.rotation) || 0 };
-        entity._areaStyleEditor = { title, style: editorStyle, applyCallback: nextStyle => {
-            applyCallback(nextStyle);
+        entity._areaStyleEditor = { title, style: editorStyle, applyToEntity, applyCallback: nextStyle => {
+            const applied = applyToEntity ? applyToEntity(entity, nextStyle) : applyCallback(nextStyle);
+            if (applied === false) return false;
             if (rotationEnabled && global.DrawingRotationManager) {
                 // applyCallback이 만든 회전 전 형상을 0° 기준으로 삼아 입력값을 절대각으로 적용한다.
                 global.DrawingRotationManager.captureBase(entity, 0);
@@ -434,14 +435,15 @@
             };
             if (outlineEntity) outlineEntity._drawingOwner = entity;
             const title = defaultName + ' 설정/편집';
-            attachEditor(viewer, entity, title, editorStyle, nextStyle => {
+            attachEditor(viewer, entity, title, editorStyle, null, (entity, nextStyle) => {
+                const outlineEntity = entity.customData?.subEntities?.find(child => child.polyline);
                 if (isTriangle) {
                     const selectedType = ['equilateralTriangle','isoscelesTriangle','rightTriangle'].includes(nextStyle.triangleShapeType) ? nextStyle.triangleShapeType : 'equilateralTriangle';
                     const longitude = Number(nextStyle.triangleLongitude);
                     const latitude = Number(nextStyle.triangleLatitude);
                     if (!Number.isFinite(longitude) || Math.abs(longitude) > 180 || !Number.isFinite(latitude) || Math.abs(latitude) > 90) {
                         global.alert('중심 경도와 위도를 올바르게 입력하세요.');
-                        return;
+                        return false;
                     }
                     const nextCenter = Cesium.Cartesian3.fromDegrees(longitude, latitude);
                     const nextEdge = Cesium.Cartesian3.fromDegrees(longitude + triangleEdgeLongitudeOffset, latitude + triangleEdgeLatitudeOffset);
@@ -460,7 +462,7 @@
                     const radius = Number(nextStyle.arcRadius);
                     if (!Number.isFinite(longitude) || Math.abs(longitude) > 180 || !Number.isFinite(latitude) || Math.abs(latitude) > 90 || !Number.isFinite(direction) || !Number.isFinite(centralAngle) || centralAngle <= 0 || centralAngle > 360 || !Number.isFinite(radius) || radius < 1) {
                         global.alert('중심좌표, 방향, 중심 내각과 반지름을 올바르게 입력하세요.');
-                        return;
+                        return false;
                     }
                     const nextGeometry = arcGeometryPoints(longitude, latitude, direction, centralAngle, radius);
                     entity.polyline.positions = Cesium.Cartesian3.fromDegreesArray(nextGeometry.points);
@@ -474,7 +476,7 @@
                     const radius = Number(nextStyle.rectangleRadius) || 0;
                     if (!Number.isFinite(longitude) || !Number.isFinite(latitude) || Math.abs(longitude) > 180 || Math.abs(latitude) > 90 || !Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0 || radius < 0) {
                         global.alert('중심좌표, 너비와 높이를 올바르게 입력하세요.');
-                        return;
+                        return false;
                     }
                     const limitedRadius = selectedType === 'roundedRectangle' ? Math.min(radius || Math.min(width, height) * .18, width / 2, height / 2) : 0;
                     const nextGeometry = sizedQuadrilateralPoints(selectedType, longitude, latitude, width, height, limitedRadius);
@@ -489,10 +491,9 @@
                     const editedPoints = parseTwoPointCoordinates(nextStyle.coordinateText);
                     if (!editedPoints || Cesium.Cartesian3.distance(editedPoints[0], editedPoints[1]) <= 1) {
                         global.alert('좌표를 "경도 위도, 경도 위도" 형식으로 입력하고 서로 다른 두 점을 지정하세요.');
-                        return;
+                        return false;
                     }
-                    center = editedPoints[0];
-                    edge = editedPoints[1];
+                    const [center, edge] = editedPoints;
                     const nextGeometry = twoPointPolygonPoints(options.type, center, edge);
                     const nextPositions = Cesium.Cartesian3.fromDegreesArray(nextGeometry.points);
                     entity.polygon.hierarchy = nextPositions;

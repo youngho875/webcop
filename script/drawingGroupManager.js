@@ -7,7 +7,7 @@
     let dragging = false;
     let selectedEntities = [];
     let selectedGroup = null;
-    let deleteTarget = null;
+    let deleteTargets = [];
     let groupSequence = 0;
 
     if (getComputedStyle(viewer.container).position === 'static') viewer.container.style.position = 'relative';
@@ -227,11 +227,12 @@
 
     function finishSelection(end) {
         const rect = selectionRect(end);
+        const matches = drawingRoots().filter(entity => intersects(rect, entityScreenBounds(entity)));
+        viewer.selectedEntity = matches.length === 1 ? matches[0] : undefined;
         selectedGroup = null;
-        selectedEntities = drawingRoots().filter(entity => intersects(rect, entityScreenBounds(entity)));
+        selectedEntities = matches;
         marquee.style.display = 'none';
         updateSelectionBoxes();
-        if (selectedEntities.length === 1) viewer.selectedEntity = selectedEntities[0];
         document.dispatchEvent(new CustomEvent('drawing-multi-selection-changed', { detail: { entities: selectedEntities.slice() } }));
     }
 
@@ -902,10 +903,10 @@
         }
         const editor = entity._areaStyleEditor;
         if (!editor || !global.AreaStylePanel?.edit) return;
-        global.AreaStylePanel.edit(editor.title, editor.style, () => {
+        global.AreaStylePanel.edit(editor.title, { ...editor.style, shapeName: entity.name || entity.customData?.displayName || editor.style.shapeName }, () => {
             const nextStyle = global.AreaStylePanel.getStyle();
+            if (editor.applyCallback(nextStyle) === false) return;
             editor.style = { ...nextStyle };
-            editor.applyCallback(nextStyle);
             viewer.scene.requestRender();
         });
     }
@@ -920,11 +921,11 @@
         contextMenu.style.display = 'none';
     });
     contextMenu.querySelector('[data-action=delete]').addEventListener('click', () => {
-        const target = deleteTarget;
-        deleteTarget = null;
+        const targets = deleteTargets;
+        deleteTargets = [];
         contextMenu.style.display = 'none';
         layerSubmenu.style.display = 'none';
-        if (target && global.DrawingClipboard?.deleteObject(target)) {
+        if (global.DrawingClipboard?.deleteObjects(targets)) {
             selectedGroup = null;
             selectedEntities = [];
             updateSelectionBoxes();
@@ -1059,7 +1060,10 @@
     handler.setInputAction(event => {
         global.DrawingClipboard?.setPastePositionFromScreen?.(event.position);
         const { root, candidate } = resolvePickedDrawing(event.position);
-        deleteTarget = candidate && (candidate.customData?.drawingType || isMilitaryEntity(candidate)) && !candidate.customData?.isDrawingGroup && !candidate.customData?.isMilitaryGroup ? candidate : null;
+        const singleTarget = candidate && (candidate.customData?.drawingType || isMilitaryEntity(candidate)) && !candidate.customData?.isDrawingGroup && !candidate.customData?.isMilitaryGroup ? candidate : null;
+        deleteTargets = shouldPreserveMultiSelection() || (!root && selectedEntities.length)
+            ? selectedEntities.filter(entity => viewer.entities.contains(entity))
+            : (singleTarget ? [singleTarget] : []);
         if (root?.customData?.drawingType || isMilitaryEntity(root)) {
             if (!shouldPreserveMultiSelection()) {
                 viewer.selectedEntity = root;
@@ -1080,7 +1084,7 @@
         const pasteButton = contextMenu.querySelector('[data-action=paste]');
         const deleteButton = contextMenu.querySelector('[data-action=delete]');
         const saveButton = contextMenu.querySelector('[data-action=save]');
-        deleteButton.disabled = !deleteTarget || !global.DrawingClipboard?.deleteObject;
+        deleteButton.disabled = !deleteTargets.length || !global.DrawingClipboard?.deleteObjects;
         editButton.disabled = !editableMilitaryEntity() && !editableOpacityEntity();
         copyButton.disabled = !selectedEntities.length;
         pasteButton.disabled = !global.DrawingClipboard?.hasCopy?.();
@@ -1131,6 +1135,7 @@
 
     global.DrawingGroupManager = {
         getSelection: () => selectedEntities.slice(),
+        getSelectedGroup: () => selectedGroup,
         createGroup,
         ungroup,
         groupEntities: (entities, name) => createGroup(entities, name),
