@@ -23,14 +23,19 @@
     const child = (el, name) => children(el, name)[0];
     const text = (el, name) => child(el, name)?.textContent.trim();
 
-    function parseSld(xml) {
+    function parseSld(xml, layerNames = []) {
         const doc = new DOMParser().parseFromString(xml, 'application/xml');
         if (doc.doctype || doc.querySelector('parsererror') || doc.documentElement.localName !== 'StyledLayerDescriptor')
             throw new Error('SLD XML 형식을 확인하세요.');
         const parameter = (el, name) => Array.from(el?.children || []).find(e =>
             ['CssParameter', 'SvgParameter'].includes(e.localName) && e.getAttribute('name') === name)?.textContent.trim();
         const limit = (value, fallback, max = 1) => value == null || !Number.isFinite(Number(value)) ? fallback : Math.max(0, Math.min(max, Number(value)));
-        const rules = Array.from(doc.getElementsByTagNameNS('*', 'Rule')).map(rule => {
+        const expectedNames = layerNames.filter(Boolean).map(name=>name.toLowerCase());
+        const namedLayers = Array.from(doc.getElementsByTagNameNS('*','NamedLayer'));
+        const selected = namedLayers.find(layer => expectedNames.includes(text(layer,'Name')?.toLowerCase()));
+        if (expectedNames.length && namedLayers.length > 1 && !selected)
+            throw new Error('SLD에서 해당 레이어의 이름을 찾지 못했습니다.');
+        const rules = Array.from((selected || doc).getElementsByTagNameNS('*', 'Rule')).map(rule => {
             const filter = child(rule, 'Filter')?.firstElementChild;
             if (filter && filter.localName !== 'PropertyIsEqualTo')
                 throw new Error('현재 SLD 필터는 PropertyIsEqualTo만 지원합니다.');
@@ -42,9 +47,11 @@
                 const type = { PointSymbolizer:1, LineSymbolizer:2, PolygonSymbolizer:3 }[el.localName];
                 if (!type) return [];
                 const graphic = child(el, 'Graphic'), mark = child(graphic, 'Mark');
-                // The current point renderer uses a circle mark.
-                if (type === 1 && (child(graphic,'ExternalGraphic') ||
-                    ![undefined, 'circle'].includes(text(mark,'WellKnownName'))))
+                const external = type === 1 && child(graphic,'ExternalGraphic');
+                const resource = external ? child(external,'OnlineResource') : null;
+                const iconHref = resource?.getAttributeNS('http://www.w3.org/1999/xlink','href') ||
+                    resource?.getAttribute('href') || '';
+                if (type === 1 && !external && ![undefined, 'circle'].includes(text(mark,'WellKnownName')))
                     throw new Error('현재 SLD 점 스타일은 원형 마크만 지원합니다.');
                 const fill = child(mark || el, 'Fill'), stroke = child(mark || el, 'Stroke');
                 return [{
@@ -54,6 +61,9 @@
                     strokeAlpha: limit(parameter(stroke,'stroke-opacity'),1),
                     width: limit(parameter(stroke,'stroke-width'),1,64),
                     radius: limit(text(graphic,'Size'),6,64)/2,
+                    iconHref: /^image\/png$/i.test(text(external,'Format') || 'image/png') ? iconHref : '',
+                    iconSize: text(graphic,'Size') == null ? null : limit(text(graphic,'Size'),16,128),
+                    iconAlpha: limit(text(graphic,'Opacity'),1),
                     dash: (parameter(stroke,'stroke-dasharray') || '').split(/[ ,]+/).map(Number)
                         .filter(n => Number.isFinite(n) && n > 0)
                 }];
@@ -63,6 +73,42 @@
         });
         if (!rules.some(r => r.paints.length)) throw new Error('SLD에서 지원하는 점·선·면 스타일을 찾지 못했습니다.');
         return rules;
+    }
+
+    async function loadIcons(rules, address) {
+        const base = new URL(address,location.href), cache = new Map();
+        const urlFor = href => {
+            const normalized = href.replace(/\\/g,'/');
+            const windows = /^[A-Z]:\/map\/(styles|tiledata)\/(.+)$/i.exec(normalized);
+            const url = windows
+                ? new URL((windows[1].toLowerCase() === 'styles' ? '/tile-styles/' : '/tiledata/') +
+                    windows[2].split('/').map(encodeURIComponent).join('/'),base.origin)
+                : new URL(normalized,base);
+            if (url.origin !== base.origin || !/\.png$/i.test(url.pathname)) throw Error('Unsupported PNG URL');
+            return url.href;
+        };
+        const read = async url => {
+            const response = await fetch(url,{signal:AbortSignal.timeout(7000)});
+            if (!response.ok) throw Error('PNG HTTP ' + response.status);
+            const bytes = await response.arrayBuffer();
+            const header = new DataView(bytes);
+            if (bytes.byteLength < 24 || bytes.byteLength > 2_000_000 || header.getUint32(0) !== 0x89504e47 ||
+                header.getUint32(16) > 512 || header.getUint32(20) > 512) throw Error('Unsupported PNG');
+            return createImageBitmap(new Blob([bytes],{type:'image/png'}));
+        };
+        const paints = rules.flatMap(rule => rule.paints).filter(paint => paint.iconHref);
+        await Promise.all(paints.map(async paint => {
+            try {
+                const url = urlFor(paint.iconHref);
+                if (!cache.has(url)) {
+                    if (cache.size >= 128) throw Error('Too many SLD symbols');
+                    cache.set(url,read(url));
+                }
+                paint.icon = await cache.get(url);
+            } catch {
+                paint.fill ||= '#e9f7ff';
+            }
+        }));
     }
 
     function attributes(layer, feature) {
@@ -82,6 +128,7 @@
         const signed = n => (n >>> 1) ^ -(n & 1);
         let i = 0, x = 0, y = 0;
         const shape = new Path2D();
+        const points = [];
         while (i < values.length) {
             const word = values[i++], cmd = word & 7, count = word >>> 3;
             if (!count) return;
@@ -91,13 +138,27 @@
                 x += signed(values[i++]); y += signed(values[i++]);
                 const px = x * scale, py = y * scale;
                 if (feature.type === 1) {
-                    shape.moveTo(px + paint.radius, py);
-                    shape.arc(px, py, paint.radius, 0, Math.PI * 2);
+                    if (paint.icon) points.push([px,py]);
+                    else {
+                        shape.moveTo(px + paint.radius, py);
+                        shape.arc(px, py, paint.radius, 0, Math.PI * 2);
+                    }
                 } else if (cmd === 1) shape.moveTo(px, py);
                 else shape.lineTo(px, py);
             }
         }
         ctx.save();
+        if (paint.icon) {
+            const h = paint.iconSize ?? paint.icon.height;
+            const w = h * paint.icon.width / paint.icon.height;
+            ctx.globalAlpha = paint.iconAlpha;
+            if (h > 0 && paint.iconAlpha > 0) for (const [px,py] of points) {
+                shape.rect(px-w/2,py-h/2,w,h);
+                ctx.drawImage(paint.icon,px-w/2,py-h/2,w,h);
+            }
+            ctx.restore();
+            return shape;
+        }
         if (feature.type !== 2 && paint.fill && paint.fillAlpha > 0) {
             ctx.fillStyle = paint.fill;
             ctx.globalAlpha = paint.fillAlpha;
@@ -191,7 +252,7 @@
                 for (const item of tile.objects.slice().reverse()) {
                     if (seen.has(item.properties)) continue;
                     tile.ctx.lineWidth = Math.max(item.paint.width,8);
-                    const area = item.type !== 2 && item.paint.fill && item.paint.fillAlpha > 0;
+                    const area = item.paint.icon || (item.type !== 2 && item.paint.fill && item.paint.fillAlpha > 0);
                     const stroke = item.paint.stroke && item.paint.width > 0 && item.paint.strokeAlpha > 0;
                     if (!(area && tile.ctx.isPointInPath(item.shape,px,py,'evenodd')) &&
                         !(stroke && tile.ctx.isPointInStroke(item.shape,px,py))) continue;
@@ -208,5 +269,5 @@
         };
     }
 
-    window.LocalVectorTiles = { createProvider, parseSld };
+    window.LocalVectorTiles = { createProvider, parseSld, loadIcons };
 })();

@@ -67,7 +67,8 @@
                 }).join('/');
             const result = await fetch(address,{signal:AbortSignal.timeout(10000)});
             if (!result.ok) throw new Error('SLD를 읽을 수 없습니다: HTTP ' + result.status);
-            rules = window.LocalVectorTiles.parseSld(await result.text());
+            rules = window.LocalVectorTiles.parseSld(await result.text(),[config.styleLayer,config.sourceLayer,config.alternateSourceLayer]);
+            await window.LocalVectorTiles.loadIcons(rules,result.url || address);
         }
         if (type === 'WFS') {
             const version = config.version === '1.1.1' ? '1.1.0' : config.version || '2.0.0';
