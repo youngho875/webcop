@@ -50,6 +50,7 @@
     let onlineRequestId = 0;
     let terrainRequestId = 0;
     let onlineTerrainProvider = null;
+    let localTerrainSelected = false;
     let offlineColorLayer = null;
     let offlineColorRectangle = null;
 
@@ -70,7 +71,7 @@
     }
 
     async function tryOnlineTerrain() {
-        if (!navigator.onLine || onlineTerrainProvider) return false;
+        if (localTerrainSelected || !navigator.onLine || onlineTerrainProvider) return false;
         const requestId = ++terrainRequestId;
         try {
             const provider = typeof Cesium.createWorldTerrainAsync === 'function'
@@ -99,16 +100,60 @@
         }
     }
 
+    async function setLocalTerrain(enabled, url = '/local-terrain/') {
+        localTerrainSelected = Boolean(enabled);
+        if (!enabled) {
+            useEllipsoidTerrain();
+            void tryOnlineTerrain();
+            return true;
+        }
+        const requestId = ++terrainRequestId;
+        try {
+            const manifest = await fetch(new URL('layer.json',new URL(url,location.href)));
+            if (!manifest.ok) throw new Error('로컬 터레인 HTTP ' + manifest.status);
+            const roots = new Set((await manifest.json()).webcopSyntheticRoots || []);
+            const local = await Cesium.CesiumTerrainProvider.fromUrl(url);
+            const ellipsoid = new Cesium.EllipsoidTerrainProvider({ellipsoid:local.tilingScheme.ellipsoid});
+            const provider = !roots.size ? local : new Proxy(local,{
+                get(target,key) {
+                    if (key === 'requestTileGeometry') return (x,y,z,request) =>
+                        z === 0 && y === 0 && roots.has(x)
+                            ? ellipsoid.requestTileGeometry(x,y,z,request)
+                            : target.requestTileGeometry(x,y,z,request);
+                    const value = Reflect.get(target,key,target);
+                    return typeof value === 'function' ? value.bind(target) : value;
+                }
+            });
+            if (requestId !== terrainRequestId || !localTerrainSelected) return false;
+            viewer.terrainProvider = provider;
+            viewer.scene.globe.depthTestAgainstTerrain = true;
+            viewer.scene.requestRender();
+            return true;
+        } catch (error) {
+            if (requestId === terrainRequestId) {
+                localTerrainSelected = false;
+                if (!onlineTerrainProvider) void tryOnlineTerrain();
+            }
+            console.warn('[Terrain] 로컬 지형을 불러오지 못했습니다.', error);
+            return false;
+        }
+    }
+
     async function tryOnlineImagery() {
         if (!navigator.onLine || automaticOnlineLayer) return false;
         const requestId = ++onlineRequestId;
         try {
             const provider = await Cesium.IonImageryProvider.fromAssetId(2);
             if (requestId !== onlineRequestId || !navigator.onLine) return false;
+            let errorCount = 0;
             automaticOnlineLayer = viewer.imageryLayers.addImageryProvider(provider);
             if (offlineColorLayer && viewer.imageryLayers.contains(offlineColorLayer)) {
-                offlineColorLayer.show = false;
+                viewer.imageryLayers.raiseToTop(offlineColorLayer);
             }
+            provider.errorEvent?.addEventListener(function () {
+                errorCount += 1;
+                if (errorCount >= 3) removeAutomaticOnlineLayer();
+            });
             viewer.scene.requestRender();
             return true;
         } catch (error) {
@@ -134,10 +179,8 @@
                 tileHeight: 256,
                 credit: item.name
             });
-            // Keep cached color imagery below online providers even if it loads later.
-            const baseIndex = viewer.imageryLayers.indexOf(localBaseLayer);
-            offlineColorLayer = viewer.imageryLayers.addImageryProvider(provider, baseIndex + 1);
-            offlineColorLayer.show = !automaticOnlineLayer;
+            offlineColorLayer = viewer.imageryLayers.addImageryProvider(provider);
+            viewer.imageryLayers.raiseToTop(offlineColorLayer);
             provider.errorEvent?.addEventListener(function (error) {
                 console.warn('[Base Map] 오프라인 컬러영상 타일을 읽지 못했습니다.', error);
             });
@@ -167,12 +210,12 @@
         flyToColorImagery: flyToOfflineColor,
         getColorLayer: function () { return offlineColorLayer; },
         tryOnlineTerrain: tryOnlineTerrain,
+        setLocalTerrain,
         useEllipsoidTerrain: useEllipsoidTerrain
     });
     window.addEventListener('offline', function () {
         removeAutomaticOnlineLayer();
-        if (offlineColorLayer) offlineColorLayer.show = true;
-        useEllipsoidTerrain();
+        if (!localTerrainSelected) useEllipsoidTerrain();
     });
     window.addEventListener('online', function () {
         tryOnlineImagery();

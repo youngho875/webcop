@@ -16,10 +16,10 @@
         return url.href;
     }
 
-    function wms(url, layer, sld) {
+    function wms(url, layer, sld, version = '1.1.1', format = 'image/png') {
         return new C.WebMapServiceImageryProvider({
             url: serviceUrl(url, {}), layers: layer,
-            parameters: { version: '1.1.1', format: 'image/png', transparent: true, ...(sld && { sld }) },
+            parameters: { version, format, transparent: true, ...(sld && { sld }) },
             getFeatureInfoParameters: { version: '1.1.1', feature_count: 10, ...(sld && { sld }) },
             getFeatureInfoFormats: [new C.GetFeatureInfoFormat('text', 'text/plain', response => {
                 if (/<(?:\w+:)?(?:ServiceException|ExceptionReport)\b/i.test(response)) throw new Error('WMS 속성 조회가 거부되었습니다.');
@@ -28,11 +28,11 @@
         });
     }
 
-    async function addLayer(config) {
+    async function addLayer(config, catalog = false) {
         const { type, url, layer, sld, matrix } = config;
         const local = ['LOCAL_RASTER', 'LOCAL_MVT'].includes(type);
         if (!url || (!local && type !== 'XYZ' && !layer)) throw new Error('서비스 주소와 레이어 이름을 확인하세요.');
-        let tileUrl = url;
+        let tileUrl = url, tileMetadata;
         if (local) {
             const parts = url.trim().replace(/\\/g, '/').split('/');
             const extension = type === 'LOCAL_MVT' ? /\.(pbf|mvt)$/i : /\.(png|jpe?g|webp)$/i;
@@ -43,14 +43,23 @@
             }
             tileUrl = '/tiledata/' + parts.map(p => encodeURIComponent(p)
                 .replace(/%7B(z|x|y|reverseY)%7D/g, '{$1}')).join('/');
+            if (catalog && (!config.maxZoom || config.cib)) {
+                try {
+                    const coverage = config.cib ? '&coverage=1&extension=' + parts.at(-1).split('.').at(-1) : '';
+                    const response = await fetch('/api/tile-levels?directory=' +
+                        encodeURIComponent(parts.slice(0,-3).join('/')) + coverage, {signal:AbortSignal.timeout(10000)});
+                    if (response.ok) tileMetadata = await response.json();
+                } catch { /* Use the default if a separate zoom list is unavailable. */ }
+            }
         } else serviceUrl(url, {});
-        const maximumLevel = config.maxZoom === '' || config.maxZoom == null ? 22 : Number(config.maxZoom);
+        const maximumLevel = config.maxZoom === '' || config.maxZoom == null ? (tileMetadata?.maxZoom ?? 22) : Number(config.maxZoom);
         if (!Number.isInteger(maximumLevel) || maximumLevel < 0 || maximumLevel > 30)
             throw new Error('최대 확대 단계는 0~30 사이 정수여야 합니다.');
         const entry = { ...config };
         let rules;
         if (type === 'LOCAL_MVT' && sld) {
-            const address = /^https?:\/\//i.test(sld) ? serviceUrl(sld,{}) :
+            const address = catalog && /^\/(tile-styles|tiledata)\//.test(sld) ? sld :
+                /^https?:\/\//i.test(sld) ? serviceUrl(sld,{}) :
                 '/tiledata/' + sld.replace(/\\/g,'/').split('/').map(part => {
                     if (!part || part === '.' || part === '..' || /[:?#]/.test(part))
                         throw new Error('SLD는 타일 폴더 기준 상대 경로를 입력하세요.');
@@ -61,31 +70,64 @@
             rules = window.LocalVectorTiles.parseSld(await result.text());
         }
         if (type === 'WFS') {
+            const version = config.version === '1.1.1' ? '1.1.0' : config.version || '2.0.0';
             const source = await C.GeoJsonDataSource.load(serviceUrl(url, {
-                service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: layer,
+                service: 'WFS', version, request: 'GetFeature',
+                [version.startsWith('2') ? 'typeNames' : 'typeName']: layer,
                 srsName: 'EPSG:4326', outputFormat: 'geojson', count: 5000
             }), { clampToGround: true });
             source.name = layer;
             entry.source = await viewer.dataSources.add(source);
             entry.entities = new Set(source.entities.values);
         } else {
-            const provider = type === 'WMS' ? wms(url, layer, sld)
+            let cibOptions = {};
+            if (config.cib) {
+                // MapMake exports XYZ in Web Mercator. MapSources.SRS can
+                // describe the input imagery and is not the output grid.
+                const tilingScheme = new C.WebMercatorTilingScheme();
+                const minimumLevel = tileMetadata?.minZoom;
+                const coverage = tileMetadata?.coverage;
+                if (!coverage || !Number.isInteger(minimumLevel) || minimumLevel > maximumLevel)
+                    throw new Error('CIB 타일의 확대 범위와 실제 타일 위치를 확인하지 못했습니다.');
+                const flip = /\{reverseY\}/.test(tileUrl);
+                const count = tilingScheme.getNumberOfYTilesAtLevel(minimumLevel);
+                const northY = flip ? count - 1 - coverage.maxY : coverage.minY;
+                const southY = flip ? count - 1 - coverage.minY : coverage.maxY;
+                const nw = tilingScheme.tileXYToRectangle(coverage.minX,northY,minimumLevel);
+                const se = tilingScheme.tileXYToRectangle(coverage.maxX,southY,minimumLevel);
+                // Keep the coverage corners strictly inside the included
+                // tiles. On an exact grid line Cesium can pick the adjacent
+                // tile, whose intersection has zero area.
+                const pad = 1e-9;
+                cibOptions = {tilingScheme,minimumLevel,rectangle:new C.Rectangle(
+                    nw.west + pad,se.south + pad,se.east - pad,nw.north - pad)};
+            }
+            const provider = type === 'WMS' ? wms(url, layer, sld, config.version || undefined, config.format || undefined)
                 : type === 'WMTS' ? new C.WebMapTileServiceImageryProvider({
-                    url: serviceUrl(url, {}), layer, style: 'default', format: 'image/png',
+                    url: serviceUrl(url, {}), layer, style: config.serviceStyle || 'default', format: config.format || 'image/png',
                     tileMatrixSetID: matrix || 'GoogleMapsCompatible', tilingScheme: new C.WebMercatorTilingScheme()
                 }) : type === 'LOCAL_MVT' ? window.LocalVectorTiles.createProvider(C, tileUrl, maximumLevel, {
-                    sourceLayer: config.sourceLayer, stroke: '#e9f7ff', fill: 'rgba(36,168,230,0.4)', rules
+                    sourceLayer: config.sourceLayer, alternateSourceLayer: config.alternateSourceLayer,
+                    stroke: '#e9f7ff', fill: 'rgba(36,168,230,0.4)', rules
                 }) : new C.UrlTemplateImageryProvider({
-                    url: tileUrl.trim(), enablePickFeatures: false, maximumLevel
+                    url: tileUrl.trim(), enablePickFeatures: false, maximumLevel, ...cibOptions
                 });
             entry.imagery = viewer.imageryLayers.addImageryProvider(provider);
             if (type === 'WMS' || type === 'LOCAL_MVT') entry.query = provider;
-            if (local) entry.removeTreeNode = window.LayerManager?.registerLocalTile?.(
+            if (local && !catalog) entry.removeTreeNode = window.LayerManager?.registerLocalTile?.(
                 'local_tile_' + (++localTileSequence), layer || url.split('/{z}')[0] || url, type === 'LOCAL_MVT',
                 show => { entry.imagery.show = show; viewer.scene.requestRender(); }
             );
         }
         layers.push(entry);
+        if (catalog) {
+            viewer.scene.requestRender();
+            return show => {
+                if (entry.source) entry.source.show = show;
+                if (entry.imagery) entry.imagery.show = show;
+                viewer.scene.requestRender();
+            };
+        }
         const row = document.createElement('p');
         const remove = document.createElement('button');
         remove.type = 'button';
@@ -174,17 +216,28 @@
 
     const handler = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction(async event => {
-        if (!inspect?.checked || !panel.open) return;
+        const legacyInspect = Boolean(inspect?.checked && panel?.open);
+        const vectorEntries = new Map(layers.filter(entry => entry.type === 'LOCAL_MVT' && entry.imagery?.show)
+            .map(entry => [entry.imagery,entry]));
+        if (!legacyInspect && !vectorEntries.size) return;
         const version = ++revision;
         const ray = viewer.camera.getPickRay(event.position);
         if (!ray) return;
         const world = viewer.scene.globe.pick(ray, viewer.scene);
         const point = world && C.Cartographic.fromCartesian(world);
-        const picked = new Set(viewer.scene.drillPick(event.position, 20).map(item => item.id));
+        const picked = legacyInspect ? new Set(viewer.scene.drillPick(event.position, 20).map(item => item.id)) : null;
         const wmsFeatures = point && layers.some(entry => entry.query)
             ? Promise.resolve().then(() => viewer.imageryLayers.pickImageryLayerFeatures(ray, viewer.scene))
                 .then(features => features || [], () => [])
             : Promise.resolve([]);
+        if (vectorEntries.size) {
+            const features = (await wmsFeatures).filter(feature => vectorEntries.has(feature.imageryLayer))
+                .map(feature => ({name:feature.name,attributeText:feature.attributeText,
+                    displayName:vectorEntries.get(feature.imageryLayer).displayName}));
+            if (version !== revision) return;
+            window.MapPropertiesDock?.show(features);
+        }
+        if (!legacyInspect) return;
         output.textContent = '속성 조회 중…';
         const results = await Promise.all(layers.map(async entry => {
             try {
@@ -198,5 +251,5 @@
         }));
         if (version === revision) output.textContent = results.filter(Boolean).join('\n\n') || '조회된 속성이 없습니다.';
     }, C.ScreenSpaceEventType.LEFT_CLICK);
-    window.OgcLayers = { show };
+    window.OgcLayers = { show, addCatalogLayer: config => addLayer(config,true) };
 })();

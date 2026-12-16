@@ -131,8 +131,10 @@
         ctx.lineWidth = 1.5;
         ctx.lineJoin = 'round';
         const objects = [];
+        const requestedNames = [style.sourceLayer,style.alternateSourceLayer].filter(Boolean);
+        const selectedName = requestedNames.find(name => tile.layers.some(layer => layer.name.toLowerCase() === name.toLowerCase()));
         for (const layer of tile.layers) {
-            if (style.sourceLayer && layer.name !== style.sourceLayer) continue;
+            if (requestedNames.length && (!selectedName || layer.name.toLowerCase() !== selectedName.toLowerCase())) continue;
             if (!layer.extent) continue;
             for (const feature of layer.features) {
                 const properties = attributes(layer, feature);

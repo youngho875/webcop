@@ -841,67 +841,9 @@ window.LayerManager = (function () {
   }
 
   // 브라우저에서는 폴더를 직접 열거할 수 없으므로 data 폴더의 XML 목록을 관리한다.
-  const DEFAULT_XML_FILES = [
-    'cop_land_5_unix.xml',
-    'cop_land_10_unix.xml',
-    'cop_land_25_unix.xml',
-    'cop_land_50_unix.xml',
-    'cop_land_100_unix.xml',
-    'cop_air_25_unix.xml',
-    'cop_air_50_unix.xml',
-    'cop_air_100_unix.xml',
-    'cop_air_200_unix.xml',
-    'cop_kr_1_unix.xml',
-    'cop_kr_2_unix.xml',
-    'cop_kr_3_unix.xml',
-    'cop_kr_4_unix.xml',
-    'cop_kr_5_unix.xml'
-  ];
 
   // XML 로딩 전 기본 트리
-  let layersData = [
-    {
-      id: 'fdb_root',
-      name: 'FDB',
-      checked: false,
-      children: []
-    },
-    {
-      id: 'raster_root',
-      name: 'RASTER',
-      checked: true,
-      children: [
-        {
-          id: 'yukdo',
-          name: '육도',
-          checked: true,
-          children: [
-            { id: 'yukdo_sub1', name: '1:25,000', checked: true, rasterType: 'land', scaleCode: 25 },
-            { id: 'yukdo_sub2', name: '1:50,000', checked: false, rasterType: 'land', scaleCode: 50 },
-            { id: 'yukdo_sub3', name: '1:100,000', checked: false, rasterType: 'land', scaleCode: 100 },
-          ]
-        },
-        {
-          id: 'gongdo',
-          name: '공도',
-          checked: true,
-          children: [
-            { id: 'gongdo_sub1', name: '1:25,000', checked: true, rasterType: 'air', scaleCode: 25 },
-            { id: 'gongdo_sub2', name: '1:50,000', checked: false, rasterType: 'air', scaleCode: 50 },
-            { id: 'gongdo_sub3', name: '1:100,000', checked: false, rasterType: 'air', scaleCode: 100 },
-          ]
-        },
-        {
-          id: 'satelite',
-          name: '위성영상',
-          checked: true,
-          children: [
-            { id: 'satelite_sub1', name: 'CIB(1M)', checked: true },
-          ]
-        },
-      ]
-    }
-  ];
+  let layersData = [];
 
   /**
    * XML의 <Layers>/<Layer>를
@@ -1081,7 +1023,7 @@ window.LayerManager = (function () {
   async function loadFromDataFolder(options = {}) {
     const dataPath = (options.dataPath || '/data').replace(/\/$/, '');
     const encoding = options.encoding || 'euc-kr';
-    const files = options.xmlFiles || DEFAULT_XML_FILES;
+    const files = options.xmlFiles || [];
     const targets = files
       .map(fileName => getXmlFileInfo(fileName))
       .filter(Boolean)
@@ -1141,15 +1083,6 @@ window.LayerManager = (function () {
         type.checked = type.children.length > 0 && type.children.every(node => node.checked);
         return type;
       });
-
-    let fdbRoot = layersData.find(layer => layer.id === 'fdb_root');
-    if (!fdbRoot) {
-      fdbRoot = { id: 'fdb_root', name: 'FDB', checked: false, children: [] };
-      layersData.unshift(fdbRoot);
-    }
-    fdbRoot.children = fdbChildren;
-    fdbRoot.checked = fdbChildren.length > 0 && fdbChildren.every(node => node.checked);
-    fdbRoot.expanded = true;
 
     try {
       const baseMapFileName = options.baseMapFile || 'base_COPMap_local.xml';
@@ -1217,8 +1150,7 @@ window.LayerManager = (function () {
         baseMapLayer: true,
         children: [baseMapRoot]
       };
-      const fdbIndex = layersData.findIndex(layer => layer.id === 'fdb_root');
-      layersData.splice(fdbIndex >= 0 ? fdbIndex + 1 : 0, 0, localMapRoot);
+      layersData.unshift(localMapRoot);
     } catch (error) {
       errors.push({ fileName: options.baseMapFile || 'base_COPMap_local.xml', error });
       console.error('[LayerManager] BaseMap XML 로딩 실패:', error);
@@ -1439,28 +1371,6 @@ window.LayerManager = (function () {
 
       const fdbChildren = parseFdbLayers(xmlText);
 
-      let fdbRoot = layersData.find(
-        (layer) => layer.id === 'fdb_root'
-      );
-
-      if (!fdbRoot) {
-        fdbRoot = {
-          id: 'fdb_root',
-          name: 'FDB',
-          checked: false,
-          children: []
-        };
-
-        layersData.unshift(fdbRoot);
-      }
-
-      fdbRoot.children = fdbChildren;
-      fdbRoot.checked =
-        fdbChildren.length > 0 &&
-        fdbChildren.every(
-          (category) => category.checked
-        );
-
       refreshTree();
 
       return fdbChildren;
@@ -1660,8 +1570,8 @@ window.LayerManager = (function () {
         color: #f87171;
       }
 
-      .layer-dialog-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-bottom:10px; padding:4px; border:1px solid #6b7280; border-radius:8px; background:#1f2937; }
-      .layer-dialog-tab { min-width:0; padding:8px 4px; border:1px solid transparent; border-radius:6px; background:transparent; color:#d1d5db; font-size:12px; cursor:pointer; white-space:nowrap; }
+      .layer-dialog-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:10px; padding:4px; border:1px solid #6b7280; border-radius:8px; background:#1f2937; }
+      .layer-dialog-tab { min-width:0; padding:8px 2px; border:1px solid transparent; border-radius:6px; background:transparent; color:#d1d5db; font-size:12px; cursor:pointer; overflow-wrap:anywhere; }
       .layer-dialog-tab:hover { color:#fff; background:#4b5563; }
       .layer-dialog-tab.active { color:#fff; border-color:#7dd3fc; background:#0369a1; font-weight:600; }
       .layer-tab-panels { flex:1; min-height:0; display:flex; }
@@ -2033,6 +1943,10 @@ window.LayerManager = (function () {
     const opacityPanel = document.createElement('div');
     opacityPanel.className = 'layer-tab-panel layer-dialog-body';
     opacityPanel.dataset.tabPanel = 'opacity';
+    const propertiesPanel = document.createElement('div');
+    propertiesPanel.className = 'layer-tab-panel layer-dialog-body';
+    propertiesPanel.dataset.tabPanel = 'properties';
+    propertiesPanel.textContent = '지도에서 벡터 타일 객체를 클릭하세요.';
 
     const militaryPanel = document.createElement('div');
     militaryPanel.className = 'layer-tab-panel layer-dialog-body';
@@ -2045,6 +1959,7 @@ window.LayerManager = (function () {
 
     [
       ['map', '지도레이어관리'],
+      ['properties', '지도속성'],
       ['opacity', '투명도관리'],
       ['military', '군대부호관리']
     ].forEach(([tabId, label], index) => {
@@ -2058,6 +1973,7 @@ window.LayerManager = (function () {
     });
 
     panels.appendChild(mapPanel);
+    panels.appendChild(propertiesPanel);
     panels.appendChild(opacityPanel);
     panels.appendChild(militaryPanel);
 
@@ -2956,7 +2872,7 @@ window.LayerManager = (function () {
     injectStyles();
 
     if (options.layers) {
-      layersData = options.layers;
+      layersData = options.layers.filter(layer => !['fdb_root','raster_root','satelite','satelite_sub1'].includes(layer.id));
     }
 
     if (options.onLayerChange) {
@@ -3071,6 +2987,20 @@ window.LayerManager = (function () {
 
   return {
     init: init,
+    getPropertiesPanel(reveal = false) {
+      if (reveal) {
+        open();
+        if (isDockCollapsed) toggleDockCollapsed();
+        activateMainTab('properties');
+      }
+      return dialogContainer?.querySelector('[data-tab-panel="properties"]');
+    },
+    refreshTileCatalog() { updateParentCheckboxes(); refreshTree(); },
+    registerTileCatalog(nodes) {
+      layersData = layersData.filter(node => !node.xmlTileCatalog).concat(nodes);
+      updateParentCheckboxes();
+      refreshTree();
+    },
     registerLocalTile,
     open: open,
     close: close,
