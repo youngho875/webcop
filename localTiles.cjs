@@ -1,5 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const crypto = require('node:crypto');
+const {findTagsByName,findTagByName,getAttribute,removeComments} = require('xml-utils');
 
 async function terrainMetadata(file) {
     const data = JSON.parse(await fs.readFile(file,'utf8'));
@@ -51,16 +53,79 @@ module.exports = function installLocalTiles(app) {
         [path.join(__dirname,'tile-source.xml'), path.join(__dirname,'tile-sources.xml'),
             ...(root ? ['tile-source.xml','tile-sources.xml'].map(name => path.join(root,name)) : []),
             ...(process.platform === 'win32' ? ['D:/work/상황도/Release/Bin/tile-source.xml','D:/work/상황도/Release/Bin/tile-sources.xml'] : [])];
+    async function readFirst(files) {
+        for (const file of files) {
+            if (!path.isAbsolute(file)) continue;
+            try {
+                const xml = await fs.readFile(file,'utf8');
+                if (xml.length > 2_000_000 || /<!DOCTYPE/i.test(xml)) {
+                    const error = new Error('Invalid map XML');
+                    error.status = 422;
+                    throw error;
+                }
+                return xml;
+            } catch (error) { if (error.code !== 'ENOENT') throw error; }
+        }
+        return null;
+    }
+    const unescapeXml = text => text.replace(/&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/gi, entity => {
+        const key = entity.slice(1,-1);
+        if (key[0] !== '#') return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[key] || entity;
+        const n = key[1].toLowerCase() === 'x' ? parseInt(key.slice(2),16) : Number(key.slice(1));
+        return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : entity;
+    });
+    let mountCache;
+    async function getMounts() {
+        if (mountCache?.expires > Date.now()) return mountCache.promise;
+        const promise = (async () => {
+            const xml = await readFirst(tileSourceFiles) ?? await readFirst(sourceFiles);
+            const entries = Object.create(null), mounts = new Map();
+            const add = (mode, source, directory, file = '') => {
+                if (!path.isAbsolute(directory) || path.parse(directory).root === path.resolve(directory)) return;
+                const id = crypto.createHash('sha256').update(mode+'\0'+source).digest('hex').slice(0,24);
+                mounts.set(id,{directory,mode,file});
+                (entries[source] ||= Object.create(null))[mode] = id;
+            };
+            for (const layer of findTagsByName(removeComments(xml || ''),'Layer')) {
+                const value = name => unescapeXml((findTagByName(layer.inner,name)?.inner || '').trim());
+                const type = (getAttribute(layer.outer,'type') || '').toUpperCase();
+                const source = value('Path') || value('Endpoint');
+                const normalized = source.replace(/\\/g,'/').replace(/\/+$/,'');
+                if (['VECTORTILE','RASTER','CIB'].includes(type) && path.isAbsolute(normalized)) {
+                    add('tile',source,normalized.replace(/\/\{z\}\/.*$/,''));
+                }
+                if (type === 'TERRAIN' && path.isAbsolute(normalized))
+                    add('terrain',source,normalized.replace(/\/layer\.json$/i,''));
+                const sld = value('StyleSLD'), style = sld.replace(/\\/g,'/');
+                if (path.isAbsolute(style) && /\.sld$/i.test(style))
+                    add('style',sld,path.dirname(style),path.basename(style));
+            }
+            return {entries,mounts};
+        })();
+        mountCache = {promise,expires:Date.now()+3000};
+        return promise;
+    }
+    async function resolveMounted(defaultRoot, mode, pieces) {
+        if (pieces[0] !== '__xml') return {root:defaultRoot,pieces};
+        const mount = (await getMounts()).mounts.get(pieces[1]);
+        if (!mount || mount.mode !== mode) return null;
+        return {root:mount.directory,pieces:pieces.slice(2),file:mount.file};
+    }
+    app.get('/api/tile-mounts', async (_req,res,next) => {
+        try { res.set('Cache-Control','no-store').json((await getMounts()).entries); }
+        catch(error) { next(error); }
+    });
     app.get('/api/tile-levels', async (req,res,next) => {
-        if (!root || !path.isAbsolute(root)) return res.sendStatus(404);
         const directory = req.query.directory;
         if (typeof directory !== 'string' || directory.length > 1024) return res.sendStatus(400);
         const parts = directory ? directory.split('/') : [];
         if (parts.some(part => !part || part === '.' || part === '..' || /[\\:\0]/.test(part)))
             return res.sendStatus(400);
         try {
-            const base = await fs.realpath(root);
-            const folder = await fs.realpath(path.join(base,...parts));
+            const target = await resolveMounted(root,'tile',parts);
+            if (!target?.root || !path.isAbsolute(target.root)) return res.sendStatus(404);
+            const base = await fs.realpath(target.root);
+            const folder = await fs.realpath(path.join(base,...target.pieces));
             const relative = path.relative(base,folder);
             if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return res.sendStatus(403);
             const levels = (await fs.readdir(folder,{withFileTypes:true}))
@@ -100,33 +165,38 @@ module.exports = function installLocalTiles(app) {
         }
     });
     const readCatalog = files => async (_req,res,next) => {
-        for (const file of files) {
-            if (!path.isAbsolute(file)) continue;
-            try {
-                const contents = await fs.readFile(file, 'utf8');
-                if (contents.length > 2_000_000 || /<!DOCTYPE/i.test(contents)) return res.sendStatus(422);
-                return res.set('Cache-Control','no-store').type('application/xml').send(contents);
-            } catch (error) { if (error.code !== 'ENOENT') return next(error); }
-        }
-        res.sendStatus(404);
+        try {
+            const xml = await readFirst(files);
+            if (xml === null) return res.sendStatus(404);
+            return res.set('Cache-Control','no-store').type('application/xml').send(xml);
+        } catch (error) { return next(error); }
     };
     app.get('/api/map-sources',readCatalog(sourceFiles));
     app.get('/api/tile-sources',readCatalog(tileSourceFiles));
     const serve = (root, mode) => async (req, res, next) => {
-        if (!root || !path.isAbsolute(root)) return res.sendStatus(404);
-        const pieces = req.params.tile;
+        let pieces = req.params.tile;
         if (!Array.isArray(pieces) || !pieces.length ||
             pieces.some(p => !p || p === '.' || p === '..' || /[\\/:\0]/.test(p))) return res.sendStatus(400);
+        let target;
+        try { target = await resolveMounted(root,mode,pieces); }
+        catch(error) { return next(error); }
+        if (!target?.root || !path.isAbsolute(target.root) || !target.pieces.length) return res.sendStatus(404);
+        pieces = target.pieces;
         const isSld = /\.sld$/i.test(pieces.at(-1));
-        if (mode === 'style' && !isSld) return res.sendStatus(404);
+        if (target.file && isSld && (pieces.length !== 1 || pieces[0] !== target.file)) return res.sendStatus(404);
+        // SLD PNG assets are served only from a symbols directory inside
+        // the configured tile/style roots (realpath containment below).
+        const isSymbol = mode !== 'terrain' && /\.png$/i.test(pieces.at(-1)) &&
+            pieces.slice(0,-1).some(piece => piece.toLowerCase() === 'symbols');
+        if (mode === 'style' && !isSld && !isSymbol) return res.sendStatus(404);
         const [z, x, y] = pieces.slice(-3);
         const terrain = mode === 'terrain';
         const metadata = terrain && pieces.at(-1) === 'layer.json';
         if (terrain && !metadata && (!/^\d{1,2}$/.test(z) || !/^\d{1,10}$/.test(x) || !/^\d{1,10}\.terrain$/.test(y))) return res.sendStatus(404);
-        if (!terrain && !isSld && (!/^\d{1,2}$/.test(z) || Number(z) > 30 || !/^\d{1,10}$/.test(x) ||
+        if (!terrain && !isSld && !isSymbol && (!/^\d{1,2}$/.test(z) || Number(z) > 30 || !/^\d{1,10}$/.test(x) ||
             !/^\d{1,10}\.(png|jpe?g|webp|pbf|mvt)$/i.test(y))) return res.sendStatus(404);
         try {
-            const base = await fs.realpath(root);
+            const base = await fs.realpath(target.root);
             const tile = await fs.realpath(path.join(base, ...pieces));
             const relative = path.relative(base, tile);
             if (!relative || relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative))
