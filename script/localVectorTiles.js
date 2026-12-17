@@ -23,6 +23,26 @@
     const child = (el, name) => children(el, name)[0];
     const text = (el, name) => child(el, name)?.textContent.trim();
 
+    function compileFilter(node, depth = 0) {
+        if (!node || depth > 12) throw new Error('SLD 필터 구조를 확인하세요.');
+        const op = node.localName;
+        if (op === 'And' || op === 'Or') {
+            const args = Array.from(node.children, el => compileFilter(el, depth+1));
+            if (args.length < 2) throw new Error('SLD 논리 필터에는 조건이 2개 이상 필요합니다.');
+            return op === 'And' ? props => args.every(fn => fn(props)) : props => args.some(fn => fn(props));
+        }
+        const key = text(node, 'PropertyName') ?? text(node, 'ValueReference');
+        const value = text(node, 'Literal');
+        if (!key || value == null) throw new Error('SLD 필터의 속성명과 값을 확인하세요.');
+        if (op === 'PropertyIsEqualTo') return props => Object.hasOwn(props,key) && String(props[key]) === value;
+        if (op === 'PropertyIsGreaterThanOrEqualTo' && value !== '' && Number.isFinite(Number(value))) {
+            const min = Number(value);
+            return props => Object.hasOwn(props,key) && props[key] != null &&
+                String(props[key]).trim() !== '' && Number.isFinite(Number(props[key])) && Number(props[key]) >= min;
+        }
+        throw new Error('지원하지 않는 SLD 필터: '+op);
+    }
+
     function parseSld(xml, layerNames = []) {
         const doc = new DOMParser().parseFromString(xml, 'application/xml');
         if (doc.doctype || doc.querySelector('parsererror') || doc.documentElement.localName !== 'StyledLayerDescriptor')
@@ -37,11 +57,7 @@
             throw new Error('SLD에서 해당 레이어의 이름을 찾지 못했습니다.');
         const rules = Array.from((selected || doc).getElementsByTagNameNS('*', 'Rule')).map(rule => {
             const filter = child(rule, 'Filter')?.firstElementChild;
-            if (filter && filter.localName !== 'PropertyIsEqualTo')
-                throw new Error('현재 SLD 필터는 PropertyIsEqualTo만 지원합니다.');
-            const key = text(filter, 'PropertyName') ?? text(filter, 'ValueReference');
-            const value = text(filter, 'Literal');
-            if (filter && (key == null || value == null)) throw new Error('SLD 필터의 속성명과 값을 확인하세요.');
+            const matches = filter ? compileFilter(filter) : null;
             if (child(rule, 'ElseFilter')) throw new Error('현재 SLD ElseFilter는 지원하지 않습니다.');
             const paints = Array.from(rule.children).flatMap(el => {
                 const type = { PointSymbolizer:1, LineSymbolizer:2, PolygonSymbolizer:3 }[el.localName];
@@ -68,7 +84,7 @@
                         .filter(n => Number.isFinite(n) && n > 0)
                 }];
             });
-            return {key,value,paints,min: Number(text(rule,'MinScaleDenominator') || 0),
+            return {matches,paints,min: Number(text(rule,'MinScaleDenominator') || 0),
                 max: Number(text(rule,'MaxScaleDenominator') || Infinity)};
         });
         if (!rules.some(r => r.paints.length)) throw new Error('SLD에서 지원하는 점·선·면 스타일을 찾지 못했습니다.');
@@ -122,13 +138,14 @@
         return props;
     }
 
-    function drawFeature(ctx, feature, scale, paint) {
+    function drawFeature(ctx, feature, scale, paint, offsetX, offsetY) {
         if (![1, 2, 3].includes(feature.type)) return;
         const values = feature.geometry;
         const signed = n => (n >>> 1) ^ -(n & 1);
         let i = 0, x = 0, y = 0;
         const shape = new Path2D();
         const points = [];
+        const paths = [];
         while (i < values.length) {
             const word = values[i++], cmd = word & 7, count = word >>> 3;
             if (!count) return;
@@ -136,7 +153,9 @@
             if (![1, 2].includes(cmd) || i + 2 * count > values.length) return;
             for (let k = 0; k < count; k++) {
                 x += signed(values[i++]); y += signed(values[i++]);
-                const px = x * scale, py = y * scale;
+                const px = x * scale - offsetX, py = y * scale - offsetY;
+                if (cmd === 1) paths.push([]);
+                paths.at(-1)?.push([px,py]);
                 if (feature.type === 1) {
                     if (paint.icon) points.push([px,py]);
                     else {
@@ -157,7 +176,7 @@
                 ctx.drawImage(paint.icon,px-w/2,py-h/2,w,h);
             }
             ctx.restore();
-            return shape;
+            return {shape,paths,iconWidth:w,iconHeight:h};
         }
         if (feature.type !== 2 && paint.fill && paint.fillAlpha > 0) {
             ctx.fillStyle = paint.fill;
@@ -172,10 +191,10 @@
             ctx.stroke(shape);
         }
         ctx.restore();
-        return shape;
+        return {shape,paths};
     }
 
-    async function drawTile(buffer, style, denominator) {
+    async function drawTile(buffer, style, denominator, zoomFactor, offsetX, offsetY) {
         let bytes = new Uint8Array(buffer);
         if (bytes[0] === 31 && bytes[1] === 139) {
             const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -201,35 +220,48 @@
                 const properties = attributes(layer, feature);
                 const paints = style.rules ? style.rules
                     .filter(r => denominator >= r.min && denominator < r.max &&
-                        (r.key == null || (Object.hasOwn(properties,r.key) && String(properties[r.key]) === r.value)))
+                        (!r.matches || r.matches(properties)))
                     .flatMap(r => r.paints.filter(p => p.type === feature.type))
                     : [{stroke:style.stroke, fill:style.fill, width:1.5, radius:3, fillAlpha:1, strokeAlpha:1, dash:[]}];
                 for (const paint of paints) {
-                    const shape = drawFeature(ctx,feature,256/layer.extent,paint);
-                    if (shape) objects.push({shape, paint, type:feature.type, properties, layer:layer.name});
+                    const drawing = drawFeature(ctx,feature,256*zoomFactor/layer.extent,paint,offsetX,offsetY);
+                    if (drawing) objects.push({...drawing, paint, type:feature.type, properties, layer:layer.name});
                 }
             }
         }
         return {canvas, objects, ctx};
     }
 
-    function createProvider(C, url, maximumLevel, style) {
+    function createProvider(C, url, nativeMaximumLevel, style) {
         if (!window.protobuf) throw new Error('벡터 타일 해석 모듈을 불러오지 못했습니다.');
         const tilingScheme = new C.WebMercatorTilingScheme();
         const blank = document.createElement('canvas');
         blank.width = blank.height = 256;
         const cache = new Map();
+        const sourceCache = new Map();
+        const usesIcons = style.rules?.some(rule => rule.paints.some(paint=>paint.iconHref));
+        const maximumLevel = usesIcons ? Math.max(nativeMaximumLevel,22) : nativeMaximumLevel;
         return {
             tilingScheme, rectangle: tilingScheme.rectangle,
             tileWidth: 256, tileHeight: 256, minimumLevel: 0, maximumLevel,
             hasAlphaChannel: true, errorEvent: new C.Event(),
             requestImage(x, y, level, request) {
-                const address = url.replaceAll('{z}', level).replaceAll('{x}', x)
-                    .replaceAll('{y}', y).replaceAll('{reverseY}', tilingScheme.getNumberOfYTilesAtLevel(level) - y - 1);
-                const result = new C.Resource({ url: address, request }).fetchArrayBuffer();
+                const sourceLevel = Math.min(nativeMaximumLevel,level);
+                const factor = 2 ** (level-sourceLevel), sourceX = Math.floor(x/factor), sourceY = Math.floor(y/factor);
+                const address = url.replaceAll('{z}', sourceLevel).replaceAll('{x}', sourceX)
+                    .replaceAll('{y}', sourceY).replaceAll('{reverseY}', tilingScheme.getNumberOfYTilesAtLevel(sourceLevel) - sourceY - 1);
+                let result = sourceCache.get(address);
+                if (!result) {
+                    result = new C.Resource({ url: address, request }).fetchArrayBuffer();
+                    if (result && factor > 1) {
+                        sourceCache.set(address,result);
+                        result.catch(() => {if(sourceCache.get(address) === result)sourceCache.delete(address);});
+                        if (sourceCache.size > 32) sourceCache.delete(sourceCache.keys().next().value);
+                    }
+                }
                 return result?.then(async buffer => {
                     const denominator = (2 * Math.PI * tilingScheme.ellipsoid.maximumRadius) / (256 * 2 ** level * 0.00028);
-                    const tile = await drawTile(buffer, style, denominator);
+                    const tile = await drawTile(buffer, style, denominator,factor,(x%factor)*256,(y%factor)*256);
                     const key = `${level}/${x}/${y}`;
                     cache.delete(key);
                     cache.set(key,tile);
@@ -260,6 +292,13 @@
                     info.name = item.layer;
                     info.position = new C.Cartographic(longitude,latitude);
                     info.attributeText = JSON.stringify(item.properties,null,2);
+                    info.selectionGeometry = () => ({
+                        type:item.type, iconWidth:item.iconWidth, iconHeight:item.iconHeight, radius:item.paint.radius,
+                        parts:item.paths.map(path => path.map(([u,v]) =>
+                            tilingScheme.projection.unproject(new C.Cartesian3(
+                                rect.west + u/256*(rect.east-rect.west),
+                                rect.north - v/256*(rect.north-rect.south),0))))
+                    });
                     results.push(info);
                     seen.add(item.properties);
                     if (results.length >= 10) break;

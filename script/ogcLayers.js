@@ -5,6 +5,73 @@
     if (!C || !viewer) return;
     const layers = [];
     let panel, form, output, list, inspect, revision = 0, localTileSequence = 0;
+    const selection = [];
+    let selectedLayer;
+
+    function clearSelection() {
+        for (const entity of selection) viewer.entities.remove(entity);
+        selection.length = 0;
+        selectedLayer = undefined;
+        viewer.scene.requestRender();
+    }
+
+    function highlight(feature) {
+        const geometry = feature?.selectionGeometry?.();
+        if (!geometry) return;
+        selectedLayer = feature.imageryLayer;
+        const red = C.Color.RED;
+        const add = options => selection.push(viewer.entities.add(options));
+        if (geometry.type === 1) {
+            const icon = geometry.iconWidth > 0 && geometry.iconHeight > 0;
+            let frame;
+            if (icon) {
+                frame = document.createElement('canvas');
+                frame.width = Math.ceil(geometry.iconWidth + 8);
+                frame.height = Math.ceil(geometry.iconHeight + 8);
+                const ctx = frame.getContext('2d');
+                ctx.strokeStyle = '#ff0000';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(1,1,frame.width-2,frame.height-2);
+            }
+            for (const p of geometry.parts.flat()) {
+                const position = C.Cartesian3.fromRadians(p.longitude,p.latitude);
+                const ground = {heightReference:C.HeightReference.CLAMP_TO_GROUND};
+                add(icon ? {position,billboard:{...ground,image:frame}} : {
+                    position,point:{...ground,pixelSize:Math.max(8,2*(geometry.radius || 3)+6),
+                        color:C.Color.TRANSPARENT,outlineColor:red,outlineWidth:2}
+                });
+            }
+        } else {
+            const polygons = [];
+            for (const part of geometry.parts) {
+                if (part.length < (geometry.type === 3 ? 3 : 2)) continue;
+                const positions = part.map(p => C.Cartesian3.fromRadians(p.longitude,p.latitude));
+                const closed = geometry.type === 3;
+                add({polyline:{positions:closed ? [...positions,positions[0]] : positions,
+                    clampToGround:true,width:3,material:red,classificationType:C.ClassificationType.TERRAIN}});
+                if (!closed) continue;
+                // MVT exterior rings are clockwise in tile coordinates; holes follow their exterior.
+                const area = part.reduce((sum,p,i) => {
+                    const q = part[(i+1)%part.length];
+                    return sum + (p.longitude-part[0].longitude)*(q.latitude-part[0].latitude)
+                        - (q.longitude-part[0].longitude)*(p.latitude-part[0].latitude);
+                },0);
+                if (area < 0 || !polygons.length) polygons.push(new C.PolygonHierarchy(positions));
+                else if (area > 0) polygons.at(-1).holes.push(new C.PolygonHierarchy(positions));
+            }
+            for (const hierarchy of polygons) add({polygon:{hierarchy,material:red.withAlpha(0.25),
+                classificationType:C.ClassificationType.TERRAIN}});
+        }
+        viewer.scene.requestRender();
+    }
+
+    function clearLayerSelection(layer) {
+        ++revision;
+        if (layer === selectedLayer) {
+            clearSelection();
+            window.MapPropertiesDock?.show([]);
+        }
+    }
 
     function serviceUrl(base, params) {
         const url = new URL(base, location.href);
@@ -117,13 +184,14 @@
             if (type === 'WMS' || type === 'LOCAL_MVT') entry.query = provider;
             if (local && !catalog) entry.removeTreeNode = window.LayerManager?.registerLocalTile?.(
                 'local_tile_' + (++localTileSequence), layer || url.split('/{z}')[0] || url, type === 'LOCAL_MVT',
-                show => { entry.imagery.show = show; viewer.scene.requestRender(); }
+                show => { if (!show) clearLayerSelection(entry.imagery); entry.imagery.show = show; viewer.scene.requestRender(); }
             );
         }
         layers.push(entry);
         if (catalog) {
             viewer.scene.requestRender();
             return show => {
+                if (!show && entry.imagery) clearLayerSelection(entry.imagery);
                 if (entry.source) entry.source.show = show;
                 if (entry.imagery) entry.imagery.show = show;
                 viewer.scene.requestRender();
@@ -134,6 +202,7 @@
         remove.type = 'button';
         remove.textContent = '제거';
         remove.onclick = () => {
+            if (entry.imagery) clearLayerSelection(entry.imagery);
             layers.splice(layers.indexOf(entry), 1);
             if (entry.source) viewer.dataSources.remove(entry.source, true);
             if (entry.imagery) viewer.imageryLayers.remove(entry.imagery, true);
@@ -222,8 +291,12 @@
             .map(entry => [entry.imagery,entry]));
         if (!legacyInspect && !vectorEntries.size) return;
         const version = ++revision;
+        clearSelection();
         const ray = viewer.camera.getPickRay(event.position);
-        if (!ray) return;
+        if (!ray) {
+            if (vectorEntries.size) window.MapPropertiesDock?.show([]);
+            return;
+        }
         const world = viewer.scene.globe.pick(ray, viewer.scene);
         const point = world && C.Cartographic.fromCartesian(world);
         const picked = legacyInspect ? new Set(viewer.scene.drillPick(event.position, 20).map(item => item.id)) : null;
@@ -232,11 +305,14 @@
                 .then(features => features || [], () => [])
             : Promise.resolve([]);
         if (vectorEntries.size) {
-            const features = (await wmsFeatures).filter(feature => vectorEntries.has(feature.imageryLayer))
-                .map(feature => ({name:feature.name,attributeText:feature.attributeText,
-                    displayName:vectorEntries.get(feature.imageryLayer).displayName}));
+            const hits = (await wmsFeatures).filter(feature =>
+                vectorEntries.has(feature.imageryLayer) && feature.imageryLayer.show);
             if (version !== revision) return;
-            window.MapPropertiesDock?.show(features);
+            highlight(hits[0]);
+            window.MapPropertiesDock?.show(hits.map(feature => ({
+                name:feature.name,attributeText:feature.attributeText,
+                displayName:vectorEntries.get(feature.imageryLayer).displayName
+            })));
         }
         if (!legacyInspect) return;
         output.textContent = '속성 조회 중…';

@@ -9,7 +9,7 @@
     const string = (element,key) => [...element.children].find(child => child.localName === key)?.textContent.trim() || '';
     const group = (id,name) => ({id,name,checked:false,localTileNode:true,children:[]});
 
-    function readLayer(layer) {
+    function readLayer(layer, mounts = {}) {
         const value = key => string(layer,key);
         const type = (layer.getAttribute('type') || '').toUpperCase();
         const code = value('LayerName') || layer.getAttribute('id') || '';
@@ -30,7 +30,11 @@
         if (type === 'CIB' && !['XYZ','TMS'].includes(value('TileScheme').toUpperCase()))
             return {...item,kind:'local',branch:'CIB',config:{type:'CIB_BUILTIN'}};
         if (!vector && value('TileScheme').toUpperCase() !== 'XYZ' && value('TileScheme').toUpperCase() !== 'TMS') return null;
-        const path = component(value('Path') || value('Endpoint'),'tiledata');
+        const sourcePath = value('Path') || value('Endpoint');
+        const tileMount = mounts[sourcePath]?.tile;
+        const normalized = sourcePath.replace(/\\/g,'/');
+        const template = /\/\{z\}\/.*$/.exec(normalized)?.[0] || '';
+        const path = tileMount ? '__xml/' + tileMount + template : component(sourcePath,'tiledata');
         if (!path) return null;
         const row = value('TileScheme').toUpperCase() === 'TMS' ? '{reverseY}' : '{y}';
         const extension = (value('TileExtension') || value('Extensions').split(';')[0] || (vector ? 'pbf' : 'png')).replace(/^\./,'').toLowerCase();
@@ -38,13 +42,16 @@
         const sourceStyle = value('StyleSLD');
         const tileStyle = /^[a-z]:[\\/]map[\\/]tiledata[\\/]/i.test(sourceStyle);
         const style = component(sourceStyle,tileStyle ? 'tiledata' : 'styles');
-        const sld = style ? (tileStyle ? '/tiledata/' : '/tile-styles/') + style.split('/').map(encodeURIComponent).join('/') : '';
+        const styleMount = mounts[sourceStyle]?.style;
+        const sld = styleMount ? '/tile-styles/__xml/' + styleMount + '/' +
+            encodeURIComponent(sourceStyle.replace(/\\/g,'/').split('/').at(-1)) :
+            style ? (tileStyle ? '/tiledata/' : '/tile-styles/') + style.split('/').map(encodeURIComponent).join('/') : '';
         return {...item, kind:'local', branch:vector ? '벡터' : type === 'CIB' ? 'CIB' : '래스터', config:{type:vector ? 'LOCAL_MVT' : 'LOCAL_RASTER',url,layer:code,displayName:item.name,
             sourceLayer:value('LocalLayerName'),alternateSourceLayer:value('LayerName'),styleLayer:code,sld,maxZoom:value('MaxZoom'),
             cib:type === 'CIB'}};
     }
 
-    function makeTree(source) {
+    function makeTree(source, mounts = {}) {
         const roots = {local:group('xml-local-tiles','로컬 타일'),services:group('xml-service-tiles','서버/클라이언트')};
         let sequence = 0;
         Object.values(roots).forEach(node => { node.xmlTileCatalog = true; });
@@ -59,7 +66,7 @@
         }
         const seen = new Set();
         for (const row of source) {
-            const item = readLayer(row);
+            const item = readLayer(row,mounts);
             if (!item) continue;
             const key = JSON.stringify([item.kind,item.family,item.scale,item.code,item.config.type,item.config.url]);
             if (seen.has(key)) continue;
@@ -95,7 +102,9 @@
             parent.children.push(node);
         }
         const terrainRow = source.find(row => (row.getAttribute('type') || '').toUpperCase() === 'TERRAIN');
-        const terrainPath = terrainRow ? component(string(terrainRow,'Path'),'tiledata/terrain') : '';
+        const terrainSource = terrainRow ? string(terrainRow,'Path') : '';
+        const terrainMount = mounts[terrainSource]?.terrain;
+        const terrainPath = terrainMount ? '__xml/' + terrainMount : component(terrainSource,'tiledata/terrain');
         const segments = terrainPath.replace(/(?:^|\/)layer\.json$/i,'').split('/').filter(Boolean);
         const terrainUrl = '/local-terrain/' + (segments.length ? segments.map(encodeURIComponent).join('/') + '/' : '');
         const terrain = {id:'xml-local-terrain',name:terrainRow?.getAttribute('name') || '로컬 터레인',checked:false,localTileNode:true};
@@ -122,8 +131,9 @@
 
     async function initialize() {
         try {
-            const reports = await Promise.allSettled([loadCatalog('/api/tile-sources'),loadCatalog('/api/map-sources')]);
-            const [tiles,maps] = reports.map(report => {
+            const reports = await Promise.allSettled([loadCatalog('/api/tile-sources'),loadCatalog('/api/map-sources'),
+                fetch('/api/tile-mounts').then(response => response.ok ? response.json() : {})]);
+            const [tiles,maps,mounts] = reports.map(report => {
                 if (report.status === 'fulfilled') return report.value;
                 console.warn('[지도소스]',report.reason);
                 return null;
@@ -133,7 +143,7 @@
             web.LayerManager.registerTileCatalog(makeTree([
                 ...(tiles ?? maps ?? []).filter(node => !service(node)),
                 ...(maps ?? []).filter(service)
-            ]));
+            ],mounts || {}));
         } catch (error) { console.warn('[지도소스]',error); }
     }
     web.MapSourcesTree = { readLayer, makeTree };
