@@ -328,5 +328,9 @@
         }));
         if (version === revision) output.textContent = results.filter(Boolean).join('\n\n') || '조회된 속성이 없습니다.';
     }, C.ScreenSpaceEventType.LEFT_CLICK);
-    window.OgcLayers = { show, addCatalogLayer: config => addLayer(config,true) };
+    window.OgcLayers = { show, addCatalogLayer: config => addLayer(config,true),
+        getImageryOrderEntries: () => layers.filter(entry => entry.imagery).map(entry => ({
+            layer:entry.imagery, name:entry.displayName || entry.layer || entry.url.split('/{z}')[0] || entry.type
+        }))
+    };
 })();

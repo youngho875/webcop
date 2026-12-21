@@ -1336,6 +1336,7 @@ window.mapDrawing =  (function() {
     return {
         tilemap,
         cib,
+        getCibLayer: () => cibLayer,
         offlineMap,
         originalGeoTiff,
         createLocalShapeGeoJson,

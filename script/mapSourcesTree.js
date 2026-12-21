@@ -23,7 +23,7 @@
         if (['WMS','WMTS','WFS'].includes(type)) {
             const endpoint = value('Endpoint');
             if (!endpoint || !value('LayerName')) return null;
-            return {...item, kind:'services', config:{type,url:endpoint,layer:code,matrix:value('TileMatrixSet'),
+            return {...item, kind:'services', config:{type,url:endpoint,layer:code,displayName:item.name,matrix:value('TileMatrixSet'),
                 serviceStyle:value('Style'),version:value('Version'),format:value('Format')}};
         }
         const vector = type === 'VECTORTILE';

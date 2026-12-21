@@ -1,5 +1,70 @@
 window.LayerManager = (function () {
   let dialogContainer = null;
+  let updateImageryOrder;
+
+  function createImageryOrderToolbar() {
+    const bar = document.createElement('div');
+    bar.className = 'layer-imagery-order';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', '표시 순서를 바꿀 지도 레이어');
+    const up = document.createElement('button'), down = document.createElement('button');
+    up.type = down.type = 'button';
+    up.textContent = '▲ 위로';
+    down.textContent = '▼ 아래로';
+    bar.title = '목록의 위쪽 레이어가 지도에서 앞에 표시됩니다.';
+    bar.append(select, up, down);
+    let rows = [];
+    const collection = () => window.CesiumViewer?.imageryLayers;
+    function updateButtons() {
+      const i = select.selectedIndex;
+      up.disabled = !select.value || i <= 0;
+      down.disabled = !select.value || i >= rows.length - 1;
+    }
+    function refresh() {
+      const imagery = collection();
+      const selected = rows[Number(select.value)]?.layer;
+      const entries = window.OgcLayers?.getImageryOrderEntries() || [];
+      const cib = window.mapDrawing?.getCibLayer?.();
+      if (cib) entries.push({layer:cib,name:'CIB'});
+      rows = imagery ? entries.filter(({layer}) => layer.show && imagery.contains(layer))
+        .sort((a,b) => imagery.indexOf(b.layer) - imagery.indexOf(a.layer)) : [];
+      select.replaceChildren();
+      rows.forEach(({name}, i) => select.add(new Option(name, String(i))));
+      if (!rows.length) select.add(new Option('표시 중인 타일 레이어 없음', ''));
+      const index = rows.findIndex(({layer}) => layer === selected);
+      select.selectedIndex = Math.max(0,index);
+      select.disabled = !rows.length;
+      updateButtons();
+    }
+    function move(direction) {
+      const imagery = collection(), i = select.selectedIndex;
+      const a = rows[i]?.layer, b = rows[i+direction]?.layer;
+      if (!imagery || !a?.show || !b?.show || !imagery.contains(a) || !imagery.contains(b)) return refresh();
+      const from = imagery.indexOf(a), to = imagery.indexOf(b);
+      if ((to-from)*direction >= 0) return refresh();
+      const moveA = to > from ? 'raise' : 'lower';
+      const moveB = to > from ? 'lower' : 'raise';
+      // Swap visible layers without moving intervening hidden/base layers.
+      for (let n = 0; n < Math.abs(to-from); n++) imagery[moveA](a);
+      for (let n = 1; n < Math.abs(to-from); n++) imagery[moveB](b);
+      window.CesiumViewer.scene.requestRender();
+      refresh();
+    }
+    let pending = false;
+    updateImageryOrder = () => {
+      if (pending) return;
+      pending = true;
+      queueMicrotask(() => { pending = false; refresh(); });
+    };
+    const imagery = collection();
+    for (const name of ['layerAdded','layerRemoved','layerMoved','layerShownOrHidden'])
+      imagery?.[name].addEventListener(updateImageryOrder);
+    select.addEventListener('change',updateButtons);
+    up.onclick = () => move(-1);
+    down.onclick = () => move(1);
+    refresh();
+    return bar;
+  }
   let onLayerChangeCallback = null;
   let onXmlLoadErrorCallback = null;
   let dockPosition = null;
@@ -1175,12 +1240,15 @@ window.LayerManager = (function () {
       return;
     }
 
+    const host = body.querySelector('[data-map-tree]');
+    if (!host) return;
+    updateImageryOrder?.();
     if (window.Vue) {
       destroyVueVm(vueTreeVm);
-      body.replaceChildren(document.createElement('div'));
-      vueTreeVm = mountVueLayerTree(body.firstElementChild);
+      host.replaceChildren(document.createElement('div'));
+      vueTreeVm = mountVueLayerTree(host.firstElementChild);
     } else {
-      body.replaceChildren(renderTree(layersData));
+      host.replaceChildren(renderTree(layersData));
     }
   }
 
@@ -1599,6 +1667,9 @@ window.LayerManager = (function () {
         background:#fff;
         border-color:#d7dee8;
       }
+      .layer-imagery-order { display:flex; gap:4px; margin-bottom:8px; }
+      .layer-imagery-order select { flex:1; min-width:0; }
+      .layer-imagery-order button { white-space:nowrap; }
 
       [data-tab-panel="map"] .layer-tree-list .layer-tree-list::before {
         background:#d7dee8;
@@ -1937,8 +2008,12 @@ window.LayerManager = (function () {
     const mapPanel = document.createElement('div');
     mapPanel.className = 'layer-tab-panel layer-dialog-body active';
     mapPanel.dataset.tabPanel = 'map';
+    mapPanel.appendChild(createImageryOrderToolbar());
+    const mapTreeWrapper = document.createElement('div');
+    mapTreeWrapper.dataset.mapTree = '';
     const mapTreeHost = document.createElement('div');
-    mapPanel.appendChild(mapTreeHost);
+    mapTreeWrapper.appendChild(mapTreeHost);
+    mapPanel.appendChild(mapTreeWrapper);
 
     const opacityPanel = document.createElement('div');
     opacityPanel.className = 'layer-tab-panel layer-dialog-body';
