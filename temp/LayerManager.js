@@ -55,13 +55,17 @@ window.LayerManager = (function () {
     const menu = document.createElement('div');
     menu.className = 'layer-context-menu map-layer-order-menu';
     menu.setAttribute('aria-label',node.name + ' 표시 순서');
-    for (const [direction,label] of [[-1,'▲ 위로 이동'],[1,'▼ 아래로 이동']]) {
+    for (const [direction,label,edge] of [
+      [-1,'▲ 위로 이동',false],[1,'▼ 아래로 이동',false],
+      [-1,'맨 위로 이동',true],[1,'맨 아래로 이동',true]
+    ]) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = (node.children?.length ? '그룹 ' : '') + label;
-      let target = index + direction;
-      while (target >= 0 && target < siblings.length && !canOrder(siblings[target])) target += direction;
-      button.disabled = target < 0 || target >= siblings.length;
+      let target = edge ? (direction < 0 ? 0 : siblings.length-1) : index + direction;
+      const step = edge ? -direction : direction;
+      while (target >= 0 && target < siblings.length && !canOrder(siblings[target])) target += step;
+      button.disabled = target === index || target < 0 || target >= siblings.length;
       button.onclick = () => {
         const current = siblings.indexOf(node);
         if (current < 0 || button.disabled) return;
