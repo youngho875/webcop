@@ -16,4 +16,8 @@ cesium을 이용한 웹 상황도
    - 한개의 sld 파일로 통합이 가능한가?
 5. websocket 추가
    -  npm install websockets
+  
+<Layer id="local-terrain" type="Terrain" name="로컬 터레인">
+    <Path>D:/mapdata/terrain/layer.json</Path>
+</Layer>
 
