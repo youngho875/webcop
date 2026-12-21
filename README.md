@@ -13,6 +13,7 @@ cesium을 이용한 웹 상황도
 2. 벡터타일 속성 조회 시 문제
 3. <LocalLayerName> 테그의 필요성 확인
 4. sld 만들 시 타일별로 만들어야 하나?
+   - 한개의 sld 파일로 통합이 가능한가?
 5. websocket 추가
    -  npm install websockets
 
