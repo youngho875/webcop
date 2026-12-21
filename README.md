@@ -12,6 +12,7 @@ cesium을 이용한 웹 상황도
 1. 레이어 순위를 조절할 수 있도록 한다.
 2. 벡터타일 속성 조회 시 문제
 3. <LocalLayerName> 테그의 필요성 확인
-4. websocket 추가
+4. sld 만들 시 타일별로 만들어야 하나?
+5. websocket 추가
    -  npm install websockets
 
