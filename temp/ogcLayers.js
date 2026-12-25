@@ -290,46 +290,72 @@
     const handler = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction(async event => {
         const legacyInspect = Boolean(inspect?.checked && panel?.open);
-        const vectorEntries = new Map(layers.filter(entry => entry.type === 'LOCAL_MVT' && entry.imagery?.show)
+        const queryEntries = new Map(layers.filter(entry => entry.query && entry.imagery?.show && entry.imagery.alpha !== 0)
             .map(entry => [entry.imagery,entry]));
-        if (!legacyInspect && !vectorEntries.size) return;
+        if (!legacyInspect && !queryEntries.size) return;
         const version = ++revision;
         clearSelection();
         const ray = viewer.camera.getPickRay(event.position);
         if (!ray) {
-            if (vectorEntries.size) window.MapPropertiesDock?.show([]);
+            if (queryEntries.size) window.MapPropertiesDock?.show([]);
             return;
         }
         const world = viewer.scene.globe.pick(ray, viewer.scene);
         const point = world && C.Cartographic.fromCartesian(world);
         const picked = legacyInspect ? new Set(viewer.scene.drillPick(event.position, 20).map(item => item.id)) : null;
-        const wmsFeatures = point && layers.some(entry => entry.query)
+        const features = await (point && layers.some(entry => entry.query)
             ? Promise.resolve().then(() => viewer.imageryLayers.pickImageryLayerFeatures(ray, viewer.scene))
                 .then(features => features || [], () => [])
-            : Promise.resolve([]);
-        if (vectorEntries.size) {
-            const hits = (await wmsFeatures).filter(feature =>
-                vectorEntries.has(feature.imageryLayer) && feature.imageryLayer.show);
-            if (version !== revision) return;
+            : Promise.resolve([]));
+        if (version !== revision) return;
+        const collection = viewer.imageryLayers;
+        const topHits = predicate => {
+            const candidates = features.filter(feature => feature.imageryLayer?.show && feature.imageryLayer.alpha !== 0 &&
+                collection.contains(feature.imageryLayer) && predicate(feature));
+            const top = candidates.reduce((best,feature) =>
+                !best || collection.indexOf(feature.imageryLayer) > collection.indexOf(best)
+                    ? feature.imageryLayer : best, null);
+            return candidates.filter(feature => feature.imageryLayer === top);
+        };
+        if (queryEntries.size) {
+            const hits = topHits(feature => queryEntries.has(feature.imageryLayer));
             highlight(hits[0]);
             window.MapPropertiesDock?.show(hits.map(feature => ({
                 name:feature.name,attributeText:feature.attributeText,
-                displayName:vectorEntries.get(feature.imageryLayer).displayName
+                displayName:queryEntries.get(feature.imageryLayer).displayName ||
+                    queryEntries.get(feature.imageryLayer).layer
             })));
         }
         if (!legacyInspect) return;
         output.textContent = '속성 조회 중…';
-        const results = await Promise.all(layers.map(async entry => {
+        const hits = topHits(feature => layers.some(entry => entry.imagery === feature.imageryLayer));
+        const topLayer = hits[0]?.imageryLayer;
+        const entries = topLayer ? layers.filter(entry => entry.imagery === topLayer) :
+            [...layers].filter(entry => entry.entities ? entry.source?.show :
+                entry.queryUrl && entry.imagery?.show && collection.contains(entry.imagery))
+                .sort((a,b) => {
+                    if (a.entities && b.entities) {
+                        const rank = entry => [...picked].findIndex(entity => entry.entities.has(entity));
+                        return (rank(a)+1 || Infinity) - (rank(b)+1 || Infinity);
+                    }
+                    if (a.entities || b.entities) return a.entities ? -1 : 1;
+                    return collection.indexOf(b.imagery)-collection.indexOf(a.imagery);
+                });
+        let result = '';
+        for (const entry of entries) {
             try {
-                const features = entry.entities
+                const values = entry.entities
                     ? [...picked].filter(entity => entry.entities.has(entity))
                         .map(entity => entity.properties?.getValue(viewer.clock.currentTime) || {})
-                    : await queryAt(entry, wmsFeatures, point);
-                return features.length ? [entry.layer || entry.type, ...features.map(value =>
-                    typeof value === 'string' ? value : JSON.stringify(value, null, 2))].join('\n') : '';
-            } catch (error) { return entry.layer + ' · 조회 실패: ' + error.message; }
-        }));
-        if (version === revision) output.textContent = results.filter(Boolean).join('\n\n') || '조회된 속성이 없습니다.';
+                    : await queryAt(entry, hits, point);
+                if (version !== revision) return;
+                if (!values.length) continue;
+                result = [entry.layer || entry.type, ...values.map(value =>
+                    typeof value === 'string' ? value : JSON.stringify(value, null, 2))].join('\n');
+                break;
+            } catch (error) { result = entry.layer + ' · 조회 실패: ' + error.message; break; }
+        }
+        if (version === revision) output.textContent = result || '조회된 속성이 없습니다.';
     }, C.ScreenSpaceEventType.LEFT_CLICK);
     window.OgcLayers = { show, addCatalogLayer: config => addLayer(config,true) };
 })();

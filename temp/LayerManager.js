@@ -1,6 +1,228 @@
 window.LayerManager = (function () {
   let dialogContainer = null;
   let mapOrderMenu;
+  let indexMapDock;
+
+  function mountIndexMapDock() {
+    if (indexMapDock) return;
+    const dock = document.createElement('details');
+    dock.className = 'webcop-index-map-dock';
+    dock.dataset.side = 'right';
+    dock.open = true;
+    const title = document.createElement('summary');
+    title.textContent = '인덱스맵';
+    const panel = createIndexMapPanel();
+    const placement = document.createElement('select');
+    placement.setAttribute('aria-label','인덱스맵 배치');
+    for (const [label,value] of [['오른쪽 도킹','right'],['왼쪽 도킹','left'],
+      ['레이어관리 아래','attached'],['독립 창','floating']]) placement.add(new Option(label,value));
+    placement.value = 'attached';
+    const syncPlacement = () => {
+      const attached = placement.value === 'attached' && dialogContainer?.isConnected && !isDockCollapsed;
+      const parent = attached ? dialogContainer : document.body;
+      if (dock.parentElement !== parent) parent.appendChild(dock);
+      dock.dataset.side = attached ? 'attached' : placement.value === 'attached' ? 'right' : placement.value;
+      if (dock.dataset.side !== 'floating') {
+        dock.style.left = '';
+        dock.style.top = '';
+      }
+    };
+    placement.addEventListener('change',syncPlacement);
+    document.addEventListener('layer-dock-layout-changed',syncPlacement);
+    const splitter = document.createElement('button');
+    splitter.type = 'button';
+    splitter.className = 'webcop-index-map-splitter';
+    splitter.title = '위아래로 끌어 인덱스맵 높이 조절';
+    splitter.setAttribute('aria-label',splitter.title);
+    let splitDrag;
+    const resizeAttached = height => {
+      const max = Math.max(1,Math.floor(dock.parentElement.clientHeight*.65));
+      dock.style.setProperty('--index-map-height',Math.max(Math.min(132,max),Math.min(max,height))+'px');
+    };
+    splitter.addEventListener('pointerdown', event => {
+      if (event.button) return;
+      event.preventDefault();
+      splitter.setPointerCapture(event.pointerId);
+      splitDrag = {y:event.clientY,height:dock.offsetHeight};
+    });
+    splitter.addEventListener('pointermove', event => {
+      if (splitDrag) resizeAttached(splitDrag.height+splitDrag.y-event.clientY);
+    });
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])
+      splitter.addEventListener(event,() => { splitDrag = null; });
+    splitter.addEventListener('keydown', event => {
+      if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      resizeAttached(dock.offsetHeight+(event.key === 'ArrowUp' ? 16 : -16));
+    });
+    let drag, dragged = false;
+    title.addEventListener('pointerdown', event => {
+      if (event.button || dock.dataset.side !== 'floating') return;
+      const rect = dock.getBoundingClientRect();
+      drag = {x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
+      dragged = false;
+      title.setPointerCapture(event.pointerId);
+    });
+    title.addEventListener('pointermove', event => {
+      if (!drag || Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 4 && !dragged) return;
+      dragged = true;
+      dock.style.left = Math.max(0,Math.min(innerWidth-dock.offsetWidth,drag.left+event.clientX-drag.x))+'px';
+      dock.style.top = Math.max(0,Math.min(innerHeight-dock.offsetHeight,drag.top+event.clientY-drag.y))+'px';
+    });
+    for (const event of ['pointerup','pointercancel']) title.addEventListener(event,() => { drag = null; });
+    title.addEventListener('click',event => {
+      if (dragged) { event.preventDefault(); dragged = false; }
+    });
+    panel.prepend(placement);
+    dock.append(title,splitter,panel);
+    dock.addEventListener('toggle', () => {
+      if (dock.open) panel.refreshIndexMap?.();
+      else panel.pauseIndexMap?.();
+    });
+    document.body.appendChild(dock);
+    indexMapDock = dock;
+    syncPlacement();
+    window.IndexMapControl = {
+      isVisible: () => !dock.hidden,
+      setVisible(visible) {
+        dock.hidden = !visible;
+        if (visible) { dock.open = true; panel.refreshIndexMap?.(); }
+        else panel.pauseIndexMap?.();
+        document.dispatchEvent(new CustomEvent('index-map-visibility-changed'));
+      }
+    };
+    document.dispatchEvent(new CustomEvent('index-map-visibility-changed'));
+  }
+
+  function createIndexMapPanel() {
+    const panel = document.createElement('div');
+    panel.className = 'webcop-index-map-content';
+    const caption = document.createElement('p');
+    caption.textContent = '인덱스맵을 클릭하면 메인 지도가 해당 위치로 이동합니다.';
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 256;
+    canvas.style.cssText = 'display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;border:1px solid #718096;';
+    canvas.setAttribute('aria-label','인덱스맵');
+    const status = document.createElement('p');
+    status.setAttribute('aria-live','polite');
+    panel.append(caption,canvas,status);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return panel;
+    const zoomControls = document.createElement('div');
+    const plus = document.createElement('button'), minus = document.createElement('button');
+    plus.type = minus.type = 'button';
+    plus.textContent = '＋ 확대';
+    minus.textContent = '− 축소';
+    zoomControls.append(plus,minus);
+    canvas.after(zoomControls);
+    const tiles = new Map();
+    let viewer, center = {lon:0,lat:0}, zoom = 1;
+    function tileAt(z,x,y) {
+      const url = '/NaturalEarthII/'+z+'/'+x+'/'+y+'.jpg';
+      if (!tiles.has(url)) {
+        const tile = new Image();
+        tiles.set(url,tile);
+        tile.onload = draw;
+        tile.src = url;
+      }
+      return tiles.get(url);
+    }
+    function draw() {
+      ctx.fillStyle = '#254c67';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      const worldW = 512*zoom, worldH = 256*zoom;
+      const originX = 256-(center.lon+180)/360*worldW;
+      const originY = canvas.height/2-(90-center.lat)/180*worldH;
+      const paint = z => {
+        const rows = 2**z, columns = 2*rows, size = worldH/rows;
+        for (let row=Math.max(0,Math.floor(-originY/size)); row<rows && originY+row*size<canvas.height; row++) {
+          for (let col=Math.floor(-originX/size); originX+col*size<512; col++) {
+            const tile = tileAt(z,((col%columns)+columns)%columns,rows-row-1);
+            if (tile.naturalWidth) ctx.drawImage(tile,originX+col*size,originY+row*size,size,size);
+          }
+        }
+      };
+      paint(0);
+      if (zoom > 1) paint(Math.min(2,Math.floor(Math.log2(zoom))));
+      ctx.beginPath();
+      ctx.arc(256,canvas.height/2,5,0,Math.PI*2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#fff';
+      ctx.fillStyle = '#d5342b';
+      ctx.fill();
+      ctx.stroke();
+    }
+    function updateCenter() {
+      const C = window.Cesium;
+      const map = viewer.scene.canvas;
+      const ray = viewer.camera.getPickRay(new C.Cartesian2(map.clientWidth/2,map.clientHeight/2));
+      const hit = ray && viewer.scene.globe.pick(ray,viewer.scene);
+      const at = hit ? C.Cartographic.fromCartesian(hit) : viewer.camera.positionCartographic;
+      if (!at) return;
+      center = {lon:C.Math.toDegrees(at.longitude),lat:C.Math.toDegrees(at.latitude)};
+      status.textContent = `메인 지도 중심: 위도 ${center.lat.toFixed(4)}°, 경도 ${center.lon.toFixed(4)}°`;
+      draw();
+    }
+    panel.refreshIndexMap = () => {
+      if (!panel.parentElement?.open || panel.parentElement.hidden) return;
+      const current = window.CesiumViewer;
+      if (!current) return;
+      if (viewer !== current) {
+        viewer?.camera.moveEnd.removeEventListener(updateCenter);
+        viewer = current;
+        viewer.camera.moveEnd.addEventListener(updateCenter);
+      }
+      updateCenter();
+    };
+    panel.pauseIndexMap = () => {
+      viewer?.camera.moveEnd.removeEventListener(updateCenter);
+      viewer = undefined;
+    };
+    function changeZoom(direction) {
+      zoom = Math.max(1,Math.min(8,zoom*2**direction));
+      canvas.dataset.zoom = String(zoom);
+      minus.disabled = zoom === 1;
+      plus.disabled = zoom === 8;
+      draw();
+    }
+    plus.onclick = () => changeZoom(1);
+    minus.onclick = () => changeZoom(-1);
+    canvas.addEventListener('wheel',event => {
+      event.preventDefault();
+      if (event.deltaY) changeZoom(event.deltaY < 0 ? 1 : -1);
+    },{passive:false});
+    changeZoom(0);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        if (!canvas.clientWidth || !canvas.clientHeight) return;
+        const attached = panel.parentElement?.dataset.side === 'attached';
+        const height = attached ? Math.max(1,Math.round(512*canvas.clientHeight/canvas.clientWidth)) : 256;
+        if (canvas.height !== height) canvas.height = height;
+        draw();
+      }).observe(canvas);
+    }
+    draw();
+    canvas.addEventListener('click', event => {
+      const C = window.Cesium, current = window.CesiumViewer;
+      if (!current) return;
+      const bounds = canvas.getBoundingClientRect();
+      const x = Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width));
+      const y = Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height));
+      const longitude = center.lon+(x-.5)*360/zoom;
+      const lon = ((longitude+180)%360+360)%360-180;
+      const lat = Math.max(-89.99,Math.min(89.99,center.lat-(y-.5)*180/zoom*canvas.height/256));
+      const height = Math.max(1000,current.camera.positionCartographic?.height || 800000);
+      current.camera.flyTo({
+        destination:C.Cartesian3.fromDegrees(lon,lat,height),
+        orientation:{heading:0,pitch:-Math.PI/2,roll:0},
+        duration:0.8,
+        complete:() => panel.refreshIndexMap()
+      });
+      current.scene.requestRender();
+    });
+    return panel;
+  }
 
   const canOrder = node => Boolean(!node.disabled &&
     (node.imageryOrderable || node.children?.some(canOrder)));
@@ -1667,6 +1889,25 @@ window.LayerManager = (function () {
       }
 
       .layer-dialog-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:10px; padding:4px; border:1px solid #6b7280; border-radius:8px; background:#1f2937; }
+      .webcop-index-map-dock { position:fixed; right:12px; bottom:60px; z-index:1001; color:#f1f5f9; background:#202a38; border:1px solid #69788b; border-radius:8px; box-shadow:0 4px 16px #0006; max-width:calc(100vw - 24px); }
+      .webcop-index-map-dock[data-side="left"] { left:12px; right:auto; }
+      .webcop-index-map-dock[hidden] { display:none!important; }
+      .webcop-index-map-dock[data-side="attached"] { position:relative; inset:auto; z-index:auto; flex:0 1 auto; min-height:32px; max-height:45%; overflow:auto; width:100%; margin-top:6px; box-sizing:border-box; }
+      .webcop-index-map-dock[data-side="attached"] .webcop-index-map-content { width:100%; }
+      .webcop-index-map-dock[data-side="attached"][open] { display:flex; flex-direction:column; flex:0 0 auto; height:min(var(--index-map-height,230px),65%); max-height:none; overflow:hidden; }
+      .webcop-index-map-dock[data-side="attached"][open]::details-content { display:flex; flex-direction:column; flex:1; min-height:0; order:2; }
+      .webcop-index-map-dock[data-side="attached"][open] .webcop-index-map-content { display:flex; flex-direction:column; flex:1; min-height:0; overflow:auto; }
+      .webcop-index-map-dock[data-side="attached"][open] canvas { flex:1 0 20px; min-height:0; height:0!important; box-sizing:border-box; }
+      .webcop-index-map-dock[data-side="attached"][open] summary { order:1; }
+      .webcop-index-map-dock[data-side="attached"][open] .webcop-index-map-content { order:2; }
+      .webcop-index-map-splitter { display:none; }
+      .webcop-index-map-dock[data-side="attached"][open] .webcop-index-map-splitter { display:block; padding:0; flex:0 0 10px; width:100%; border:0; cursor:ns-resize; touch-action:none; background:linear-gradient(#98a6b5,#98a6b5) center/32px 2px no-repeat,#354356; }
+      .webcop-index-map-dock[data-side="floating"] { left:12vw; top:18vh; bottom:auto; right:auto; }
+      .webcop-index-map-dock[data-side="floating"] summary { cursor:move; touch-action:none; }
+      .webcop-index-map-dock summary { padding:8px 12px; cursor:pointer; font-size:14px; }
+      .webcop-index-map-content { width:min(300px,calc(100vw - 26px)); box-sizing:border-box; padding:0 10px 10px; font-size:12px; }
+      .webcop-index-map-content p { margin:6px 0; }
+      .webcop-index-map-content select { max-width:100%; }
       .layer-dialog-tab { min-width:0; padding:8px 2px; border:1px solid transparent; border-radius:6px; background:transparent; color:#d1d5db; font-size:12px; cursor:pointer; overflow-wrap:anywhere; }
       .layer-dialog-tab:hover { color:#fff; background:#4b5563; }
       .layer-dialog-tab.active { color:#fff; border-color:#7dd3fc; background:#0369a1; font-weight:600; }
@@ -2970,6 +3211,7 @@ window.LayerManager = (function () {
    */
   function init(options = {}) {
     injectStyles();
+    mountIndexMapDock();
 
     if (options.layers) {
       layersData = options.layers.filter(layer => !['fdb_root','raster_root','satelite','satelite_sub1'].includes(layer.id));
