@@ -5,29 +5,48 @@ window.LayerManager = (function () {
 
   function mountIndexMapDock() {
     if (indexMapDock) return;
+    const storageKey = 'webcop.indexMap.v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+    let placement = ['attached','left','right','floating'].includes(saved.placement) ? saved.placement : 'attached';
+    let enabled = saved.enabled !== false;
+    let height = Number.isFinite(saved.height) ? Math.max(132,Math.min(1600,saved.height)) : 230;
+    let zoom = [1,2,4,8].includes(saved.zoom) ? saved.zoom : 1;
+    let bounds = {left:Math.round(innerWidth*.12),top:Math.round(innerHeight*.18),width:302,height:280};
+    for (const key of Object.keys(bounds)) if (Number.isFinite(saved.bounds?.[key])) bounds[key] = saved.bounds[key];
     const dock = document.createElement('details');
     dock.className = 'webcop-index-map-dock';
     dock.dataset.side = 'right';
-    dock.open = true;
+    dock.open = saved.open !== false;
     const title = document.createElement('summary');
     title.textContent = '인덱스맵';
-    const panel = createIndexMapPanel();
-    const placement = document.createElement('select');
-    placement.setAttribute('aria-label','인덱스맵 배치');
-    for (const [label,value] of [['오른쪽 도킹','right'],['왼쪽 도킹','left'],
-      ['레이어관리 아래','attached'],['독립 창','floating']]) placement.add(new Option(label,value));
-    placement.value = 'attached';
+    function save() {
+      try { localStorage.setItem(storageKey,JSON.stringify({placement,enabled,height,zoom,open:dock.open,bounds})); } catch {}
+    }
+    const panel = createIndexMapPanel(zoom,value => { zoom = value; save(); });
+    function applyFloatingBounds() {
+      if (placement !== 'floating') return;
+      const width = Math.min(Math.max(220,bounds.width),Math.max(1,innerWidth-12));
+      const height = Math.min(Math.max(140,bounds.height),Math.max(1,innerHeight-12));
+      dock.style.width = width+'px';
+      dock.style.height = dock.open ? height+'px' : '';
+      dock.style.left = Math.max(0,Math.min(innerWidth-width,bounds.left))+'px';
+      dock.style.top = Math.max(0,Math.min(innerHeight-(dock.open?height:32),bounds.top))+'px';
+    }
+    window.addEventListener('resize',applyFloatingBounds);
+    title.title = '제목줄을 끌어 화면 가장자리나 레이어관리 아래에 놓으세요.';
     const syncPlacement = () => {
-      const attached = placement.value === 'attached' && dialogContainer?.isConnected && !isDockCollapsed;
-      const parent = attached ? dialogContainer : document.body;
+      const attached = placement === 'attached';
+      const parent = attached && dialogContainer ? dialogContainer : document.body;
       if (dock.parentElement !== parent) parent.appendChild(dock);
-      dock.dataset.side = attached ? 'attached' : placement.value === 'attached' ? 'right' : placement.value;
-      if (dock.dataset.side !== 'floating') {
-        dock.style.left = '';
-        dock.style.top = '';
-      }
+      dock.dataset.side = placement;
+      dock.hidden = !enabled || (attached && (!dialogContainer?.isConnected || isDockCollapsed));
+      if (dock.hidden || !dock.open) panel.pauseIndexMap?.();
+      else panel.refreshIndexMap?.();
+      dock.style.setProperty('--index-map-height',height+'px');
+      if (placement === 'floating') applyFloatingBounds();
+      else for (const property of ['left','top','width','height']) dock.style[property] = '';
     };
-    placement.addEventListener('change',syncPlacement);
     document.addEventListener('layer-dock-layout-changed',syncPlacement);
     const splitter = document.createElement('button');
     splitter.type = 'button';
@@ -35,9 +54,10 @@ window.LayerManager = (function () {
     splitter.title = '위아래로 끌어 인덱스맵 높이 조절';
     splitter.setAttribute('aria-label',splitter.title);
     let splitDrag;
-    const resizeAttached = height => {
+    const resizeAttached = requested => {
       const max = Math.max(1,Math.floor(dock.parentElement.clientHeight*.65));
-      dock.style.setProperty('--index-map-height',Math.max(Math.min(132,max),Math.min(max,height))+'px');
+      height = Math.max(Math.min(132,max),Math.min(max,requested));
+      dock.style.setProperty('--index-map-height',height+'px');
     };
     splitter.addEventListener('pointerdown', event => {
       if (event.button) return;
@@ -49,52 +69,115 @@ window.LayerManager = (function () {
       if (splitDrag) resizeAttached(splitDrag.height+splitDrag.y-event.clientY);
     });
     for(const event of ['pointerup','pointercancel','lostpointercapture'])
-      splitter.addEventListener(event,() => { splitDrag = null; });
+      splitter.addEventListener(event,() => { if (splitDrag) save(); splitDrag = null; });
     splitter.addEventListener('keydown', event => {
       if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
       event.preventDefault();
       resizeAttached(dock.offsetHeight+(event.key === 'ArrowUp' ? 16 : -16));
+      save();
     });
-    let drag, dragged = false;
-    title.addEventListener('pointerdown', event => {
-      if (event.button || dock.dataset.side !== 'floating') return;
+    const sizeGrip = document.createElement('button');
+    sizeGrip.type = 'button';
+    sizeGrip.className = 'webcop-index-map-size-grip';
+    sizeGrip.title = '드래그하여 독립 창 크기 조절';
+    sizeGrip.setAttribute('aria-label',sizeGrip.title);
+    let sizeDrag;
+    sizeGrip.addEventListener('pointerdown',event => {
+      if (event.button) return;
+      event.preventDefault();
+      sizeGrip.setPointerCapture(event.pointerId);
       const rect = dock.getBoundingClientRect();
-      drag = {x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
+      sizeDrag = {x:event.clientX,y:event.clientY,left:rect.left,top:rect.top,width:rect.width,height:rect.height};
+    });
+    sizeGrip.addEventListener('pointermove',event => {
+      if (!sizeDrag) return;
+      bounds = {left:sizeDrag.left,top:sizeDrag.top,
+        width:Math.max(220,Math.min(innerWidth-sizeDrag.left,sizeDrag.width+event.clientX-sizeDrag.x)),
+        height:Math.max(140,Math.min(innerHeight-sizeDrag.top,sizeDrag.height+event.clientY-sizeDrag.y))};
+      applyFloatingBounds();
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture'])
+      sizeGrip.addEventListener(event,() => { if (sizeDrag) save(); sizeDrag = null; });
+    let drag, dragged = false, preview;
+    function destination(event) {
+      const x = event.clientX, y = event.clientY;
+      const target = dialogContainer?.isConnected && !isDockCollapsed && dialogContainer.getBoundingClientRect();
+      if (target && x >= target.left && x <= target.right &&
+          y >= target.bottom-Math.min(180,target.height*.45) && y <= target.bottom+54) {
+        const height = Math.min(dock.offsetHeight,target.height*.65);
+        return {mode:'attached',left:target.left,top:target.bottom-height,width:target.width,height};
+      }
+      const width = Math.min(dock.offsetWidth,innerWidth-24);
+      const height = Math.min(dock.offsetHeight,innerHeight-12);
+      if (x < 40 || x > innerWidth-40) {
+        const left = x < 40;
+        return {mode:left?'left':'right',left:left?12:innerWidth-width-12,
+          top:Math.max(0,innerHeight-height-60),width,height};
+      }
+      return {mode:'floating',left:Math.max(0,Math.min(innerWidth-width,x-drag.offsetX)),
+        top:Math.max(0,Math.min(innerHeight-height,y-drag.offsetY)),width,height};
+    }
+    title.addEventListener('pointerdown', event => {
+      if (event.button || !event.isPrimary) return;
+      const rect = dock.getBoundingClientRect();
+      drag = {x:event.clientX,y:event.clientY,offsetX:event.clientX-rect.left,offsetY:event.clientY-rect.top};
       dragged = false;
       title.setPointerCapture(event.pointerId);
     });
     title.addEventListener('pointermove', event => {
       if (!drag || Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 4 && !dragged) return;
       dragged = true;
-      dock.style.left = Math.max(0,Math.min(innerWidth-dock.offsetWidth,drag.left+event.clientX-drag.x))+'px';
-      dock.style.top = Math.max(0,Math.min(innerHeight-dock.offsetHeight,drag.top+event.clientY-drag.y))+'px';
+      const target = destination(event);
+      if (!preview) {
+        preview = document.createElement('div');
+        preview.className = 'webcop-index-map-preview';
+        document.body.appendChild(preview);
+      }
+      for (const key of ['left','top','width','height']) preview.style[key] = target[key]+'px';
     });
-    for (const event of ['pointerup','pointercancel']) title.addEventListener(event,() => { drag = null; });
+    title.addEventListener('pointerup',event => {
+      const target = drag && dragged && destination(event);
+      drag = null;
+      preview?.remove();
+      preview = null;
+      if (!target) return;
+      placement = target.mode;
+      if (placement === 'floating') { bounds.left = target.left; bounds.top = target.top; }
+      syncPlacement();
+      save();
+    });
+    for (const event of ['pointercancel','lostpointercapture']) title.addEventListener(event,() => {
+      drag = null;
+      preview?.remove();
+      preview = null;
+    });
     title.addEventListener('click',event => {
       if (dragged) { event.preventDefault(); dragged = false; }
     });
-    panel.prepend(placement);
-    dock.append(title,splitter,panel);
+    dock.append(title,splitter,panel,sizeGrip);
     dock.addEventListener('toggle', () => {
+      applyFloatingBounds();
       if (dock.open) panel.refreshIndexMap?.();
       else panel.pauseIndexMap?.();
+      save();
     });
     document.body.appendChild(dock);
     indexMapDock = dock;
     syncPlacement();
     window.IndexMapControl = {
-      isVisible: () => !dock.hidden,
+      isVisible: () => enabled,
       setVisible(visible) {
-        dock.hidden = !visible;
-        if (visible) { dock.open = true; panel.refreshIndexMap?.(); }
-        else panel.pauseIndexMap?.();
+        enabled = Boolean(visible);
+        if (enabled) dock.open = true;
+        syncPlacement();
+        save();
         document.dispatchEvent(new CustomEvent('index-map-visibility-changed'));
       }
     };
     document.dispatchEvent(new CustomEvent('index-map-visibility-changed'));
   }
 
-  function createIndexMapPanel() {
+  function createIndexMapPanel(initialZoom,saveZoom) {
     const panel = document.createElement('div');
     panel.className = 'webcop-index-map-content';
     const caption = document.createElement('p');
@@ -117,7 +200,7 @@ window.LayerManager = (function () {
     zoomControls.append(plus,minus);
     canvas.after(zoomControls);
     const tiles = new Map();
-    let viewer, center = {lon:0,lat:0}, zoom = 1;
+    let viewer, center = {lon:0,lat:0}, zoom = initialZoom;
     function tileAt(z,x,y) {
       const url = '/NaturalEarthII/'+z+'/'+x+'/'+y+'.jpg';
       if (!tiles.has(url)) {
@@ -185,6 +268,7 @@ window.LayerManager = (function () {
       minus.disabled = zoom === 1;
       plus.disabled = zoom === 8;
       draw();
+      if (direction) saveZoom(zoom);
     }
     plus.onclick = () => changeZoom(1);
     minus.onclick = () => changeZoom(-1);
@@ -196,8 +280,8 @@ window.LayerManager = (function () {
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         if (!canvas.clientWidth || !canvas.clientHeight) return;
-        const attached = panel.parentElement?.dataset.side === 'attached';
-        const height = attached ? Math.max(1,Math.round(512*canvas.clientHeight/canvas.clientWidth)) : 256;
+        const sized = ['attached','floating'].includes(panel.parentElement?.dataset.side);
+        const height = sized ? Math.max(1,Math.round(512*canvas.clientHeight/canvas.clientWidth)) : 256;
         if (canvas.height !== height) canvas.height = height;
         draw();
       }).observe(canvas);
@@ -1903,11 +1987,16 @@ window.LayerManager = (function () {
       .webcop-index-map-splitter { display:none; }
       .webcop-index-map-dock[data-side="attached"][open] .webcop-index-map-splitter { display:block; padding:0; flex:0 0 10px; width:100%; border:0; cursor:ns-resize; touch-action:none; background:linear-gradient(#98a6b5,#98a6b5) center/32px 2px no-repeat,#354356; }
       .webcop-index-map-dock[data-side="floating"] { left:12vw; top:18vh; bottom:auto; right:auto; }
-      .webcop-index-map-dock[data-side="floating"] summary { cursor:move; touch-action:none; }
-      .webcop-index-map-dock summary { padding:8px 12px; cursor:pointer; font-size:14px; }
+      .webcop-index-map-dock[data-side="floating"][open] { display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box; }
+      .webcop-index-map-dock[data-side="floating"][open]::details-content { display:flex; flex-direction:column; flex:1; min-height:0; }
+      .webcop-index-map-dock[data-side="floating"][open] .webcop-index-map-content { display:flex; flex-direction:column; width:100%; flex:1; min-height:0; overflow:auto; }
+      .webcop-index-map-dock[data-side="floating"][open] canvas { flex:1 0 20px; min-height:0; height:0!important; box-sizing:border-box; }
+      .webcop-index-map-size-grip { display:none; }
+      .webcop-index-map-dock[data-side="floating"][open] .webcop-index-map-size-grip { display:block; position:absolute; right:0; bottom:0; width:20px; height:20px; padding:0; border:0; cursor:nwse-resize; touch-action:none; background:repeating-linear-gradient(135deg,transparent 0 3px,#94a3b8 3px 5px); clip-path:polygon(100% 0,100% 100%,0 100%); }
+      .webcop-index-map-dock summary { padding:8px 12px; cursor:grab; touch-action:none; font-size:14px; }
+      .webcop-index-map-preview { position:fixed; z-index:10060; pointer-events:none; box-sizing:border-box; border:2px solid #38bdf8; background:#38bdf826; border-radius:8px; }
       .webcop-index-map-content { width:min(300px,calc(100vw - 26px)); box-sizing:border-box; padding:0 10px 10px; font-size:12px; }
       .webcop-index-map-content p { margin:6px 0; }
-      .webcop-index-map-content select { max-width:100%; }
       .layer-dialog-tab { min-width:0; padding:8px 2px; border:1px solid transparent; border-radius:6px; background:transparent; color:#d1d5db; font-size:12px; cursor:pointer; overflow-wrap:anywhere; }
       .layer-dialog-tab:hover { color:#fff; background:#4b5563; }
       .layer-dialog-tab.active { color:#fff; border-color:#7dd3fc; background:#0369a1; font-weight:600; }

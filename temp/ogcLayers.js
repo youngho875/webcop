@@ -289,6 +289,8 @@
 
     const handler = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction(async event => {
+        const dataSocket = window.MapDataSocketDialog;
+        if (dataSocket?.hasMarkers() && dataSocket.ownsEntity(viewer.scene.pick(event.position)?.id)) return;
         const legacyInspect = Boolean(inspect?.checked && panel?.open);
         const queryEntries = new Map(layers.filter(entry => entry.query && entry.imagery?.show && entry.imagery.alpha !== 0)
             .map(entry => [entry.imagery,entry]));
@@ -302,16 +304,29 @@
         }
         const world = viewer.scene.globe.pick(ray, viewer.scene);
         const point = world && C.Cartographic.fromCartesian(world);
+        const collection = viewer.imageryLayers;
+        const hasCoveragePick = typeof collection.pickImageryLayers === 'function';
+        const eligibleLayers = () => {
+            const covered = point && hasCoveragePick ? collection.pickImageryLayers(ray,viewer.scene) || [] : [];
+            const visible = [...new Set(covered)].filter(layer => layer.show && layer.alpha !== 0 && collection.contains(layer))
+                .sort((a,b) => collection.indexOf(b)-collection.indexOf(a));
+            // Vector tiles are transparent between objects. An upper raster is not a query fallback.
+            const raster = visible.findIndex(layer => queryEntries.get(layer)?.type !== 'LOCAL_MVT');
+            return new Set(raster < 0 ? visible : visible.slice(0,raster+1));
+        };
+        const eligible = eligibleLayers();
         const picked = legacyInspect ? new Set(viewer.scene.drillPick(event.position, 20).map(item => item.id)) : null;
-        const features = await (point && layers.some(entry => entry.query)
+        const features = await (point && queryEntries.size &&
+            (!hasCoveragePick || [...eligible].some(layer => queryEntries.has(layer)))
             ? Promise.resolve().then(() => viewer.imageryLayers.pickImageryLayerFeatures(ray, viewer.scene))
                 .then(features => features || [], () => [])
             : Promise.resolve([]));
         if (version !== revision) return;
-        const collection = viewer.imageryLayers;
+        const currentEligible = eligibleLayers();
         const topHits = predicate => {
             const candidates = features.filter(feature => feature.imageryLayer?.show && feature.imageryLayer.alpha !== 0 &&
-                collection.contains(feature.imageryLayer) && predicate(feature));
+                collection.contains(feature.imageryLayer) &&
+                (!hasCoveragePick || currentEligible.has(feature.imageryLayer)) && predicate(feature));
             const top = candidates.reduce((best,feature) =>
                 !best || collection.indexOf(feature.imageryLayer) > collection.indexOf(best)
                     ? feature.imageryLayer : best, null);
@@ -329,7 +344,7 @@
         if (!legacyInspect) return;
         output.textContent = '속성 조회 중…';
         const hits = topHits(feature => layers.some(entry => entry.imagery === feature.imageryLayer));
-        const topLayer = hits[0]?.imageryLayer;
+        const topLayer = hits[0]?.imageryLayer || (hasCoveragePick ? [...currentEligible][0] : null);
         const entries = topLayer ? layers.filter(entry => entry.imagery === topLayer) :
             [...layers].filter(entry => entry.entities ? entry.source?.show :
                 entry.queryUrl && entry.imagery?.show && collection.contains(entry.imagery))
