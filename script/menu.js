@@ -1095,6 +1095,7 @@
     }
 
     createVisibilityToggle('스케일바', 'ScaleBarControl', 'scalebar-visibility-changed');
+    createVisibilityToggle('인덱스맵', 'IndexMapControl', 'index-map-visibility-changed');
     createVisibilityToggle('Status Bar', 'StatusBarControl', 'statusbar-visibility-changed');
     createVisibilityToggle('메인메뉴 보이기/감추기', 'MainMenuControl', 'main-menu-visibility-changed');
 

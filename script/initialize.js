@@ -46,6 +46,22 @@
 
     const viewer = window.CesiumViewer;
     const localBaseLayer = viewer.imageryLayers.addImageryProvider(localBaseProvider, 0);
+    const imageryLayers = viewer.imageryLayers;
+    const backgroundPriority = new WeakMap([[localBaseLayer,0]]);
+    let backgroundMode = 'auto';
+
+    function addBackgroundImagery(provider, priority = 3) {
+        let index = imageryLayers.indexOf(localBaseLayer) + 1;
+        // Only insert inside the background prefix. Never move an overlay.
+        while (index < imageryLayers.length) {
+            const existing = backgroundPriority.get(imageryLayers.get(index));
+            if (existing == null || existing > priority) break;
+            index++;
+        }
+        const layer = imageryLayers.addImageryProvider(provider,index);
+        backgroundPriority.set(layer,priority);
+        return layer;
+    }
     let automaticOnlineLayer = null;
     let onlineRequestId = 0;
     let terrainRequestId = 0;
@@ -53,6 +69,22 @@
     let localTerrainSelected = false;
     let offlineColorLayer = null;
     let offlineColorRectangle = null;
+    let offlineColorPending = null;
+
+    function updateOfflineColorVisibility() {
+        if (!offlineColorLayer) return;
+        offlineColorLayer.show = backgroundMode === 'offline-color' ||
+            (backgroundMode === 'auto' && !automaticOnlineLayer) ||
+            (backgroundMode === 'manual' && !navigator.onLine);
+        viewer.scene.requestRender();
+    }
+
+    function setBackgroundMode(mode) {
+        backgroundMode = mode;
+        if (mode !== 'auto') removeAutomaticOnlineLayer();
+        updateOfflineColorVisibility();
+        if (mode === 'auto') return tryOnlineImagery();
+    }
 
     function removeAutomaticOnlineLayer() {
         onlineRequestId += 1;
@@ -60,6 +92,7 @@
             viewer.imageryLayers.remove(automaticOnlineLayer, true);
         }
         automaticOnlineLayer = null;
+        updateOfflineColorVisibility();
         viewer.scene.requestRender();
     }
 
@@ -140,20 +173,13 @@
     }
 
     async function tryOnlineImagery() {
-        if (!navigator.onLine || automaticOnlineLayer) return false;
+        if (backgroundMode !== 'auto' || !navigator.onLine || automaticOnlineLayer) return false;
         const requestId = ++onlineRequestId;
         try {
             const provider = await Cesium.IonImageryProvider.fromAssetId(2);
             if (requestId !== onlineRequestId || !navigator.onLine) return false;
-            let errorCount = 0;
-            automaticOnlineLayer = viewer.imageryLayers.addImageryProvider(provider);
-            if (offlineColorLayer && viewer.imageryLayers.contains(offlineColorLayer)) {
-                viewer.imageryLayers.raiseToTop(offlineColorLayer);
-            }
-            provider.errorEvent?.addEventListener(function () {
-                errorCount += 1;
-                if (errorCount >= 3) removeAutomaticOnlineLayer();
-            });
+            automaticOnlineLayer = addBackgroundImagery(provider,2);
+            updateOfflineColorVisibility();
             viewer.scene.requestRender();
             return true;
         } catch (error) {
@@ -162,7 +188,13 @@
         }
     }
 
-    async function loadOfflineColorImagery() {
+    function loadOfflineColorImagery() {
+        if (offlineColorLayer && imageryLayers.contains(offlineColorLayer)) return Promise.resolve(true);
+        offlineColorPending ||= createOfflineColorImagery().finally(() => { offlineColorPending = null; });
+        return offlineColorPending;
+    }
+
+    async function createOfflineColorImagery() {
         try {
             const response = await fetch('/api/offline-color-imagery', { cache: 'no-store' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -179,8 +211,8 @@
                 tileHeight: 256,
                 credit: item.name
             });
-            offlineColorLayer = viewer.imageryLayers.addImageryProvider(provider);
-            viewer.imageryLayers.raiseToTop(offlineColorLayer);
+            offlineColorLayer = addBackgroundImagery(provider,1);
+            updateOfflineColorVisibility();
             provider.errorEvent?.addEventListener(function (error) {
                 console.warn('[Base Map] 오프라인 컬러영상 타일을 읽지 못했습니다.', error);
             });
@@ -194,10 +226,7 @@
 
     function flyToOfflineColor() {
         if (!offlineColorRectangle) return false;
-        if (offlineColorLayer) {
-            offlineColorLayer.show = true;
-            viewer.imageryLayers.raiseToTop(offlineColorLayer);
-        }
+        updateOfflineColorVisibility();
         viewer.camera.flyTo({ destination: offlineColorRectangle, duration: 1.5 });
         return true;
     }
@@ -205,6 +234,8 @@
     window.WebCopOfflineMap = Object.freeze({
         localLayer: localBaseLayer,
         showLocalOnly: removeAutomaticOnlineLayer,
+        setBackgroundMode,
+        addBackgroundImagery,
         tryOnline: tryOnlineImagery,
         loadColorImagery: loadOfflineColorImagery,
         flyToColorImagery: flyToOfflineColor,
@@ -215,10 +246,12 @@
     });
     window.addEventListener('offline', function () {
         removeAutomaticOnlineLayer();
+        updateOfflineColorVisibility();
         if (!localTerrainSelected) useEllipsoidTerrain();
     });
     window.addEventListener('online', function () {
         tryOnlineImagery();
+        updateOfflineColorVisibility();
         tryOnlineTerrain();
     });
     tryOnlineImagery();

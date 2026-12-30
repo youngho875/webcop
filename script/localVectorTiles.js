@@ -241,11 +241,7 @@
         const sourceCache = new Map();
         const usesIcons = style.rules?.some(rule => rule.paints.some(paint=>paint.iconHref));
         const maximumLevel = usesIcons ? Math.max(nativeMaximumLevel,22) : nativeMaximumLevel;
-        return {
-            tilingScheme, rectangle: tilingScheme.rectangle,
-            tileWidth: 256, tileHeight: 256, minimumLevel: 0, maximumLevel,
-            hasAlphaChannel: true, errorEvent: new C.Event(),
-            requestImage(x, y, level, request) {
+        function requestImage(x, y, level, request) {
                 const sourceLevel = Math.min(nativeMaximumLevel,level);
                 const factor = 2 ** (level-sourceLevel), sourceX = Math.floor(x/factor), sourceY = Math.floor(y/factor);
                 const address = url.replaceAll('{z}', sourceLevel).replaceAll('{x}', sourceX)
@@ -271,10 +267,23 @@
                     if (error.statusCode === 404) return blank;
                     throw error;
                 });
-            },
-            pickFeatures(x,y,level,longitude,latitude) {
-                const tile = cache.get(`${level}/${x}/${y}`);
-                if (!tile) return Promise.resolve([]);
+        }
+        return {
+            tilingScheme, rectangle: tilingScheme.rectangle,
+            tileWidth: 256, tileHeight: 256, minimumLevel: 0, maximumLevel,
+            hasAlphaChannel: true, errorEvent: new C.Event(),
+            requestImage,
+            async pickFeatures(x,y,level,longitude,latitude) {
+                const key = `${level}/${x}/${y}`;
+                let tile = cache.get(key);
+                if (!tile) {
+                    // Cesium may keep a GPU tile after WebCOP's smaller hit-test cache evicts it.
+                    try { await requestImage(x,y,level); } catch { return []; }
+                    tile = cache.get(key);
+                }
+                if (!tile) return [];
+                cache.delete(key);
+                cache.set(key,tile);
                 const point = tilingScheme.projection.project(new C.Cartographic(longitude, latitude));
                 const rect = tilingScheme.tileXYToNativeRectangle(x,y,level);
                 const px = 256 * (point.x - rect.west) / (rect.east - rect.west);
@@ -303,7 +312,7 @@
                     seen.add(item.properties);
                     if (results.length >= 10) break;
                 }
-                return Promise.resolve(results);
+                return results;
             }
         };
     }

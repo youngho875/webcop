@@ -3,7 +3,7 @@
         const contents = window.LayerManager?.getPropertiesPanel?.(features.length > 0);
         if (!contents) return;
         if (!features.length) {
-            contents.textContent = '선택한 위치에서 조회된 벡터 타일 객체가 없습니다.';
+            contents.textContent = '선택한 위치에서 조회된 지도 객체가 없습니다.';
             return;
         }
         contents.style.overflowWrap = 'anywhere';
@@ -11,7 +11,7 @@
         contents.replaceChildren();
         for (const feature of features) {
             const heading = document.createElement('h4');
-            heading.textContent = [feature.displayName,feature.name].filter(Boolean).join(' · ') || '벡터 타일';
+            heading.textContent = [feature.displayName,feature.name].filter(Boolean).join(' · ') || '지도 레이어';
             contents.append(heading);
             let attributes;
             try { attributes = JSON.parse(feature.attributeText); } catch { attributes = null; }
@@ -25,7 +25,12 @@
                 grid.append(field,description);
             }
             if (grid.children.length) contents.append(grid);
-            else contents.append(document.createTextNode('저장된 속성이 없습니다.'));
+            else if (!attributes && feature.attributeText) {
+                const pre = document.createElement('pre');
+                pre.style.whiteSpace = 'pre-wrap';
+                pre.textContent = feature.attributeText;
+                contents.append(pre);
+            } else contents.append(document.createTextNode('저장된 속성이 없습니다.'));
         }
     }
     window.MapPropertiesDock = {show};

@@ -12,6 +12,7 @@
     let dialog = null;
     let controls = null;
     let managedBaseLayer = null;
+    let baseMapRequest = 0;
 
     function injectStyle() {
         if (document.getElementById("webcop-setting-style")) return;
@@ -357,38 +358,46 @@
             return;
         }
         const selected = controls.baseMap.value;
-        if (selected === "current") return;
+        const request = ++baseMapRequest;
+        const background = root.WebCopOfflineMap;
 
         try {
             let provider;
-            root.WebCopOfflineMap?.showLocalOnly?.();
             if (managedBaseLayer && viewer.imageryLayers.contains(managedBaseLayer)) {
                 viewer.imageryLayers.remove(managedBaseLayer, true);
             }
             managedBaseLayer = null;
+            if (selected === "current") {
+                await background.setBackgroundMode("auto");
+                return;
+            }
             if (selected === "offline" || selected === "offline-color") {
+                background.setBackgroundMode(selected);
                 applyScreenSettings();
                 viewer.scene.requestRender();
                 if (selected === "offline-color") {
                     const moved = root.WebCopOfflineMap?.flyToColorImagery?.();
                     controls.status.textContent = moved ? "Stand 오프라인 컬러영상 적용" : "컬러영상을 불러오는 중입니다.";
                     if (!moved) {
-                        root.WebCopOfflineMap?.loadColorImagery?.().then(function () {
-                            root.WebCopOfflineMap?.flyToColorImagery?.();
+                        background.loadColorImagery().then(function (ready) {
+                            if (ready && request === baseMapRequest) background.flyToColorImagery();
                         });
                     }
                 } else {
                     controls.status.textContent = "오프라인 지도 적용";
                 }
                 return;
-            } else if (selected === "osm") {
+            }
+            background.setBackgroundMode("manual");
+            if (selected === "osm") {
                 provider = new Cesium.OpenStreetMapImageryProvider({
                     url: "https://tile.openstreetmap.org/"
                 });
             } else {
                 provider = await Cesium.IonImageryProvider.fromAssetId(2);
             }
-            managedBaseLayer = viewer.imageryLayers.addImageryProvider(provider);
+            if (request !== baseMapRequest) return;
+            managedBaseLayer = background.addBackgroundImagery(provider);
             const onlineLayer = managedBaseLayer;
             const updateNetworkVisibility = () => {
                 if (managedBaseLayer !== onlineLayer || !viewer.imageryLayers.contains(onlineLayer)) {
@@ -397,9 +406,6 @@
                     return;
                 }
                 onlineLayer.show = navigator.onLine;
-                const colorLayer = root.WebCopOfflineMap?.getColorLayer?.();
-                if (colorLayer) colorLayer.show = !navigator.onLine;
-                if (navigator.onLine) viewer.imageryLayers.raiseToTop(onlineLayer);
                 viewer.scene.requestRender();
             };
             root.addEventListener("online", updateNetworkVisibility);
@@ -409,6 +415,7 @@
             viewer.scene.requestRender();
             controls.status.textContent = `${controls.baseMap.options[controls.baseMap.selectedIndex].text} 적용`;
         } catch (error) {
+            if (request !== baseMapRequest) return;
             controls.status.textContent = "Base Map을 변경할 수 없습니다.";
             console.error("Base Map 변경 오류:", error);
         }

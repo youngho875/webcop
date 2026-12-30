@@ -77,12 +77,22 @@
             const hierarchy = item.branch === 'CIB' ? [] : item.branch === '래스터' ? [item.family,scale] : [item.family,scale,item.category];
             for (const label of hierarchy) parent = branchAt(parent,label);
             const node = {id:'xml-source-' + (++sequence),name:item.name,checked:false,localTileNode:true,
+                imageryOrderable:item.config.type !== 'WFS',
                 mappingDescription:item.code};
-            let visible = false, pending, toggle;
+            let visible = false, pending, toggle, builtin;
+            node.getOrderImagery = () => builtin || toggle?.getOrderImagery?.();
+            const applyVisibility = show => {
+                toggle(show);
+                web.LayerManager.syncImageryOrder();
+            };
             node.setTileVisible = async show => {
-                if (item.config.type === 'CIB_BUILTIN') return web.mapDrawing?.cib?.(show);
+                if (item.config.type === 'CIB_BUILTIN') {
+                    if (show || builtin) builtin = web.mapDrawing?.cib?.(show);
+                    web.LayerManager.syncImageryOrder();
+                    return;
+                }
                 visible = show;
-                if (toggle) return toggle(show);
+                if (toggle) return applyVisibility(show);
                 if (!show || pending) return;
                 try {
                     pending = web.OgcLayers.addCatalogLayer(item.config).catch(error => {
@@ -92,7 +102,7 @@
                         return web.OgcLayers.addCatalogLayer({...item.config,sld:''});
                     });
                     toggle = await pending;
-                    toggle(visible);
+                    applyVisibility(visible);
                 } catch (error) {
                     node.checked = false;
                     node.mappingDescription = item.code + ' · ' + error.message;
