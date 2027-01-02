@@ -172,6 +172,13 @@ module.exports = function installLocalTiles(app) {
         } catch (error) { return next(error); }
     };
     app.get('/api/map-sources',readCatalog(sourceFiles));
+    const gisFiles = process.env.WEBCOP_GIS_SOURCES ? [process.env.WEBCOP_GIS_SOURCES] :
+        [path.join(__dirname,'ogc-source.xml'),path.join(__dirname,'ogc-sources.xml'),path.join(__dirname,'gis-sources.xml')];
+    app.get('/api/gis-sources',readCatalog(gisFiles));
+    for (const type of ['wms','wmts','wfs']) {
+        const name = type+'-sources.xml';
+        app.get('/api/'+type+'-sources',readCatalog([path.join(__dirname,name)]));
+    }
     app.get('/api/tile-sources',readCatalog(tileSourceFiles));
     const serve = (root, mode) => async (req, res, next) => {
         let pieces = req.params.tile;
