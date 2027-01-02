@@ -297,7 +297,22 @@
         });
         resetActions.appendChild(resetButton);
         section.append(brightness.row, saturation.row, hue.row, alpha.row, resetActions);
-        body.append(baseMapRow, gpsRow, menuOrientationRow, status, section);
+        const startup = createElement("select", "webcop-setting-select");
+        startup.id = "map-startup-mode";
+        startup.add(new Option("로컬 타일","local"));
+        startup.add(new Option("서버/클라이언트","services"));
+        startup.value = root.MapSourcesTree?.getStartupMode() || "local";
+        const startupRow = createElement("div","webcop-setting-row");
+        const startupLabel = createElement("label","webcop-setting-label","시작 지도");
+        startupLabel.htmlFor = startup.id;
+        startupRow.append(startupLabel,startup);
+        startup.onchange = () => {
+            const api = root.MapSourcesTree;
+            const saved = api?.setStartupMode(startup.value);
+            if (!saved) startup.value = api?.getStartupMode() || "local";
+            status.textContent = saved ? "시작 지도 설정을 저장했습니다. 다음 실행 때 적용됩니다." : "시작 지도 설정을 저장하지 못했습니다.";
+        };
+        body.append(startupRow, baseMapRow, gpsRow, menuOrientationRow, status, section);
         dialog.append(header, body);
         document.body.appendChild(dialog);
 
