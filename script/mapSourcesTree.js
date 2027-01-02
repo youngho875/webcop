@@ -1,5 +1,28 @@
 (() => {
     const web = window;
+    const storageKey = 'webcop.startupLayers.v1';
+    function preferences() {
+        try {
+            const p = JSON.parse(localStorage.getItem(storageKey));
+            if (p) return {mode:p.mode === 'services' ? 'services' : 'local',
+                local:Array.isArray(p.local) ? p.local : null, services:Array.isArray(p.services) ? p.services : null};
+        } catch {}
+        return {mode:'local',local:null,services:null};
+    }
+    function leaves(root, prefix = []) {
+        if (!root) return [];
+        const path = [...prefix,root.name];
+        return root.startupKey ? [{node:root,label:path.slice(1).join(' › ')}] :
+            (root.children || []).flatMap(node => leaves(node,path));
+    }
+    function getStartupMode() { return preferences().mode; }
+    function setStartupMode(mode) {
+        if (!['local','services'].includes(mode)) return false;
+        try {
+            localStorage.setItem(storageKey,JSON.stringify({...preferences(),mode}));
+            return true;
+        } catch { return false; }
+    }
     const component = (p, root) => {
         const clean = p.replace(/\\/g,'/').replace(/\/+$/,'');
         const prefix = new RegExp('^(?:[a-z]:)?/map/' + root + '/', 'i');
@@ -21,10 +44,21 @@
             code
         };
         if (['WMS','WMTS','WFS'].includes(type)) {
-            const endpoint = value('Endpoint');
+            let endpoint = value('Endpoint');
             if (!endpoint || !value('LayerName')) return null;
+            try {
+                const url = new URL(endpoint,location.href);
+                if (!['http:','https:'].includes(url.protocol)) return null;
+                for (const key of [...url.searchParams.keys()])
+                    if (['service','request'].includes(key.toLowerCase())) url.searchParams.delete(key);
+                endpoint = url.href;
+            } catch { return null; }
             return {...item, kind:'services', config:{type,url:endpoint,layer:code,displayName:item.name,matrix:value('TileMatrixSet'),
-                serviceStyle:value('Style'),version:value('Version'),format:value('Format')}};
+                serviceStyle:value('Style'),version:value('Version'),format:value('Format'),
+                sld:/^https?:\/\//i.test(value('StyleSLD')) ? value('StyleSLD') : '',
+                queryType:value('IdentifyType').toUpperCase(),
+                queryUrl:value('IdentifyEndpoint'), queryLayer:value('IdentifyLayer'),
+                queryVersion:value('IdentifyVersion'), infoFormat:value('InfoFormat')}};
         }
         const vector = type === 'VECTORTILE';
         if (type === 'CIB' && !['XYZ','TMS'].includes(value('TileScheme').toUpperCase()))
@@ -78,6 +112,8 @@
             for (const label of hierarchy) parent = branchAt(parent,label);
             const node = {id:'xml-source-' + (++sequence),name:item.name,checked:false,localTileNode:true,
                 imageryOrderable:item.config.type !== 'WFS',
+                startupKey:JSON.stringify([item.config.type,row.getAttribute('id') || item.code,item.family,item.scale,item.code]),
+                startupFlag: string(row,'Startup'),
                 mappingDescription:item.code};
             let visible = false, pending, toggle, builtin;
             node.getOrderImagery = () => builtin || toggle?.getOrderImagery?.();
@@ -117,7 +153,8 @@
         const terrainPath = terrainMount ? '__xml/' + terrainMount : component(terrainSource,'tiledata/terrain');
         const segments = terrainPath.replace(/(?:^|\/)layer\.json$/i,'').split('/').filter(Boolean);
         const terrainUrl = '/local-terrain/' + (segments.length ? segments.map(encodeURIComponent).join('/') + '/' : '');
-        const terrain = {id:'xml-local-terrain',name:terrainRow?.getAttribute('name') || '로컬 터레인',checked:false,localTileNode:true};
+        const terrain = {id:'xml-local-terrain',name:terrainRow?.getAttribute('name') || '로컬 터레인',checked:false,localTileNode:true,
+            startupKey:'local-terrain',startupFlag:terrainRow ? string(terrainRow,'Startup') : ''};
         terrain.setTileVisible = async show => {
             if (!await web.WebCopOfflineMap?.setLocalTerrain?.(show,terrainUrl) && show && terrain.checked) {
                 terrain.checked = false;
@@ -130,32 +167,48 @@
     }
 
     async function loadCatalog(url) {
-        const response = await fetch(url);
+        const response = await fetch(url,{signal:AbortSignal.timeout(10000)});
         if (response.status === 404) return null;
         if (!response.ok) throw new Error(url + ' HTTP ' + response.status);
         const doc = new DOMParser().parseFromString(await response.text(),'application/xml');
-        if (doc.doctype || !['MapSources','TileSources'].includes(doc.documentElement.localName) || doc.querySelector('parsererror'))
+        if (doc.doctype || !['MapSources','TileSources','GisSources','OgcSources'].includes(doc.documentElement.localName) || doc.querySelector('parsererror'))
             throw new Error(url + ': XML 형식을 확인하세요.');
         return [...doc.documentElement.children].filter(node => node.localName === 'Layer');
     }
 
     async function initialize() {
         try {
+            const types = ['WMS','WMTS','WFS'];
             const reports = await Promise.allSettled([loadCatalog('/api/tile-sources'),loadCatalog('/api/map-sources'),
-                fetch('/api/tile-mounts').then(response => response.ok ? response.json() : {})]);
-            const [tiles,maps,mounts] = reports.map(report => {
+                fetch('/api/tile-mounts',{signal:AbortSignal.timeout(10000)}).then(response => response.ok ? response.json() : {}),
+                loadCatalog('/api/gis-sources'),...types.map(type=>loadCatalog('/api/'+type.toLowerCase()+'-sources'))]);
+            const [tiles,maps,mounts,gis,...profiles] = reports.map(report => {
                 if (report.status === 'fulfilled') return report.value;
                 console.warn('[지도소스]',report.reason);
                 return null;
             });
-            if (!tiles && !maps) return;
-            const service = node => ['WMS','WMTS','WFS'].includes((node.getAttribute('type') || '').toUpperCase());
-            web.LayerManager.registerTileCatalog(makeTree([
-                ...(tiles ?? maps ?? []).filter(node => !service(node)),
-                ...(maps ?? []).filter(service)
-            ],mounts || {}));
+            if (!tiles && !maps && !gis && !profiles.some(Boolean)) return;
+            const typeOf = node => (node.getAttribute('type') || '').toUpperCase();
+            const servers = gis ? gis.filter(node=>types.includes(typeOf(node))) :
+                types.flatMap((type,i)=>(profiles[i] ?? maps ?? []).filter(node=>typeOf(node) === type));
+            const catalog = makeTree([...(tiles ?? maps ?? []).filter(node => !types.includes(typeOf(node))),...servers],mounts || {});
+            const p = preferences();
+            const root = catalog.find(node => node.id === (p.mode === 'local' ? 'xml-local-tiles' : 'xml-service-tiles'));
+            root.expanded = true;
+            const options = leaves(root).map(e=>e.node);
+            const explicit = options.some(node=>/^(1|0|true|false)$/i.test(node.startupFlag));
+            const selected = p[p.mode] ?? [];
+            const start = options.filter(node=>explicit ? /^(1|true)$/i.test(node.startupFlag) : selected.includes(node.startupKey));
+            for (const node of start) node.checked = true;
+            web.LayerManager.registerTileCatalog([root]);
+            for (const node of start)
+                Promise.resolve().then(()=>node.setTileVisible(true)).catch(error=>{
+                    console.warn('[시작 레이어]',node.name,error);
+                    node.checked = false;
+                    web.LayerManager.refreshTileCatalog();
+                });
         } catch (error) { console.warn('[지도소스]',error); }
     }
-    web.MapSourcesTree = { readLayer, makeTree };
+    web.MapSourcesTree = { readLayer, makeTree, getStartupMode, setStartupMode };
     void initialize();
 })();

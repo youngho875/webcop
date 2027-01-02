@@ -4,14 +4,70 @@
     const viewer = window.CesiumViewer;
     if (!C || !viewer) return;
     const layers = [];
+    const wfsEntities = new WeakMap();
     let panel, form, output, list, inspect, revision = 0, localTileSequence = 0;
     const selection = [];
-    let selectedLayer;
+    let selectedLayer, restoreStyle;
 
     function clearSelection() {
+        restoreStyle?.();
+        restoreStyle = undefined;
         for (const entity of selection) viewer.entities.remove(entity);
         selection.length = 0;
         selectedLayer = undefined;
+        viewer.scene.requestRender();
+    }
+
+    function highlightEntity(entity) {
+        const undo = [];
+        const change = (graphic, key, value) => {
+            if (!graphic) return;
+            const previous = graphic[key];
+            undo.push(() => { graphic[key] = previous; });
+            graphic[key] = value;
+        };
+        change(entity.point, 'color', C.Color.RED);
+        change(entity.billboard, 'color', C.Color.RED);
+        change(entity.polyline, 'material', C.Color.RED);
+        change(entity.polygon, 'material', C.Color.RED.withAlpha(0.55));
+        restoreStyle = () => undo.forEach(restore => restore());
+        viewer.scene.requestRender();
+    }
+
+    function geoJsonHit(feature) {
+        return {name:feature.id, attributeText:JSON.stringify(feature.properties || {}), geometry:feature.geometry};
+    }
+
+    function highlightGeoJson(layer, geometry) {
+        if (!geometry) return;
+        selectedLayer = layer;
+        const add = value => selection.push(viewer.entities.add(value));
+        const positions = coords => coords.map(p => C.Cartesian3.fromDegrees(p[0],p[1]));
+        const line = coords => {
+            if (coords?.length >= 2) add({polyline:{positions:positions(coords),material:C.Color.RED,
+                clampToGround:true,width:4}});
+        };
+        const polygon = rings => {
+            if (rings?.[0]?.length < 4 || !rings?.length) return;
+            rings.forEach(line);
+            add({polygon:{hierarchy:new C.PolygonHierarchy(positions(rings[0]),
+                rings.slice(1).map(ring => new C.PolygonHierarchy(positions(ring)))),
+                material:C.Color.RED.withAlpha(0.4)}});
+        };
+        const point = p => add({position:C.Cartesian3.fromDegrees(p[0],p[1]),point:{
+            pixelSize:12,color:C.Color.RED,heightReference:C.HeightReference.CLAMP_TO_GROUND}});
+        const draw = g => {
+            switch (g?.type) {
+                case 'Point': point(g.coordinates); break;
+                case 'MultiPoint': g.coordinates.forEach(point); break;
+                case 'LineString': line(g.coordinates); break;
+                case 'MultiLineString': g.coordinates.forEach(line); break;
+                case 'Polygon': polygon(g.coordinates); break;
+                case 'MultiPolygon': g.coordinates.forEach(polygon); break;
+                case 'GeometryCollection': g.geometries.forEach(draw); break;
+            }
+        };
+        draw(geometry);
         viewer.scene.requestRender();
     }
 
@@ -79,20 +135,92 @@
         for (const name of [...url.searchParams.keys()]) {
             if (Object.keys(params).some(key => key.toLowerCase() === name.toLowerCase())) url.searchParams.delete(name);
         }
-        for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+        for (const [key, value] of Object.entries(params)) if (value != null) url.searchParams.set(key, value);
         return url.href;
     }
 
-    function wms(url, layer, sld, version = '1.1.1', format = 'image/png') {
+    function wmsText(response) {
+        const raw = response.trim();
+        if (/<(?:\w+:)?(?:ServiceException|ExceptionReport)\b/i.test(raw)) throw new Error('WMS 속성 조회가 거부되었습니다.');
+        if (!raw || /^(?:GetFeatureInfo results:\s*)?(?:Search returned no results\.?|No features found\.?)?$/i.test(raw)) return [];
+        const fields = [];
+        let row = Object.create(null);
+        const flush = () => {
+            if (Object.keys(row).length) fields.push({attributeText:JSON.stringify(row)});
+            row = Object.create(null);
+        };
+        for (const line of raw.split(/\r?\n/)) {
+            if (/^\s*Feature\s+/i.test(line)) { flush(); continue; }
+            const match = /^\s*([^=]+?)\s*=\s*(.*)$/.exec(line);
+            if (match) row[match[1]] = match[2].replace(/^(['"])(.*)\1$/,'$2');
+        }
+        flush();
+        return fields.length ? fields : [{attributeText:raw}];
+    }
+
+    function wms(url, layer, sld, version = '1.1.1', format = 'image/png', infoFormat) {
         return new C.WebMapServiceImageryProvider({
             url: serviceUrl(url, {}), layers: layer,
             parameters: { version, format, transparent: true, ...(sld && { sld }) },
-            getFeatureInfoParameters: { version: '1.1.1', feature_count: 10, ...(sld && { sld }) },
-            getFeatureInfoFormats: [new C.GetFeatureInfoFormat('text', 'text/plain', response => {
-                if (/<(?:\w+:)?(?:ServiceException|ExceptionReport)\b/i.test(response)) throw new Error('WMS 속성 조회가 거부되었습니다.');
-                return response.trim() ? [{ attributeText: response.trim() }] : [];
-            })]
+            getFeatureInfoParameters: { version, feature_count: 10, ...(sld && { sld }) },
+            getFeatureInfoFormats: [
+                ...(/json/i.test(infoFormat || '') ? [new C.GetFeatureInfoFormat('json',infoFormat,
+                    data => (data.features || []).map(geoJsonHit))] : []),
+                new C.GetFeatureInfoFormat('text', 'text/plain', wmsText)]
         });
+    }
+
+    function attachWmtsIdentify(provider, config) {
+        const kind = config.queryType || (config.queryUrl ? 'WFS' : '');
+        const name = config.queryLayer || config.layer;
+        if (kind === 'WMS' && config.queryUrl) {
+            const linked = wms(config.queryUrl,name,undefined,config.queryVersion || '1.1.1',
+                undefined,config.infoFormat);
+            provider.pickFeatures = (_x,_y,z,lon,lat) => {
+                const tile = linked.tilingScheme.positionToTileXY(new C.Cartographic(lon,lat),z);
+                return tile && Promise.resolve(linked.pickFeatures(tile.x,tile.y,z,lon,lat)).catch(()=>[]);
+            };
+        } else if (kind === 'WFS' && config.queryUrl) {
+            provider.pickFeatures = async (_x,_y,_z,lon,lat) => {
+                const degrees = [C.Math.toDegrees(lon),C.Math.toDegrees(lat)];
+                const [x,y] = degrees, d = 0.0002;
+                try {
+                    const response = await fetch(serviceUrl(config.queryUrl,{
+                        service:'WFS',version:'1.0.0',request:'GetFeature',typeName:name,
+                        srsName:'EPSG:4326',outputFormat:'geojson',maxFeatures:10,
+                        bbox:[x-d,y-d,x+d,y+d,'EPSG:4326'].join(',')
+                    }),{signal:AbortSignal.timeout(10000)});
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (Array.isArray(data.features)) return data.features.map(geoJsonHit);
+                    }
+                } catch { /* GML fallback for attribute-only WFS servers. */ }
+                return queryAt(config,Promise.resolve([]),new C.Cartographic(lon,lat))
+                    .then(values=>values.map(value=>({attributeText:JSON.stringify(value)})),()=>[]);
+            };
+        } else if (config.infoFormat) {
+            provider.pickFeatures = async (x,y,z,lon,lat) => {
+                try {
+                    const scheme = provider.tilingScheme;
+                    const rect = scheme.tileXYToNativeRectangle(x,y,z);
+                    const point = scheme.projection.project(new C.Cartographic(lon,lat));
+                    const pixel = (u,size) => Math.max(0,Math.min(size-1,Math.floor(u*size)));
+                    const url = serviceUrl(config.url,{
+                        SERVICE:'WMTS',REQUEST:'GetFeatureInfo',VERSION:'1.0.0',LAYER:config.layer,
+                        STYLE:config.serviceStyle || 'default',TILEMATRIXSET:config.matrix || 'GoogleMapsCompatible',
+                        TILEMATRIX:z,TILEROW:y,TILECOL:x,INFOFORMAT:config.infoFormat,
+                        I:pixel((point.x-rect.west)/(rect.east-rect.west),provider.tileWidth),
+                        J:pixel((rect.north-point.y)/(rect.north-rect.south),provider.tileHeight)
+                    });
+                    const r = await fetch(url,{signal:AbortSignal.timeout(10000)});
+                    if (!r.ok) return [];
+                    const raw = await r.text();
+                    if (/json/i.test(config.infoFormat)) return (JSON.parse(raw).features || []).map(geoJsonHit);
+                    return wmsText(raw);
+                } catch { return []; }
+            };
+        } else return false;
+        return true;
     }
 
     async function addLayer(config, catalog = false) {
@@ -142,11 +270,13 @@
             const source = await C.GeoJsonDataSource.load(serviceUrl(url, {
                 service: 'WFS', version, request: 'GetFeature',
                 [version.startsWith('2') ? 'typeNames' : 'typeName']: layer,
-                srsName: 'EPSG:4326', outputFormat: 'geojson', count: 5000
+                srsName: 'EPSG:4326', outputFormat: 'geojson',
+                count: null, maxFeatures: null, startIndex: null
             }), { clampToGround: true });
             source.name = layer;
             entry.source = await viewer.dataSources.add(source);
             entry.entities = new Set(source.entities.values);
+            for (const entity of entry.entities) wfsEntities.set(entity,entry);
         } else {
             let cibOptions = {};
             if (config.cib) {
@@ -170,7 +300,7 @@
                 cibOptions = {tilingScheme,minimumLevel,rectangle:new C.Rectangle(
                     nw.west + pad,se.south + pad,se.east - pad,nw.north - pad)};
             }
-            const provider = type === 'WMS' ? wms(url, layer, sld, config.version || undefined, config.format || undefined)
+            const provider = type === 'WMS' ? wms(url, layer, sld, config.version || undefined, config.format || undefined,config.infoFormat)
                 : type === 'WMTS' ? new C.WebMapTileServiceImageryProvider({
                     url: serviceUrl(url, {}), layer, style: config.serviceStyle || 'default', format: config.format || 'image/png',
                     tileMatrixSetID: matrix || 'GoogleMapsCompatible', tilingScheme: new C.WebMercatorTilingScheme()
@@ -182,6 +312,30 @@
                 });
             entry.imagery = viewer.imageryLayers.addImageryProvider(provider);
             if (type === 'WMS' || type === 'LOCAL_MVT') entry.query = provider;
+            if (type === 'WMS' && config.queryType === 'WFS' && config.queryUrl) {
+                const ownIdentify = provider.pickFeatures.bind(provider);
+                attachWmtsIdentify(provider,config);
+                const linkedIdentify = provider.pickFeatures;
+                provider.pickFeatures = async (...args) => {
+                    const hits = await Promise.resolve().then(() => ownIdentify(...args)).catch(() => []);
+                    if (!hits?.length) return linkedIdentify(...args);
+                    if (hits.every(hit => hit.geometry)) return hits;
+                    const linked = await linkedIdentify(...args);
+                    return hits.map(hit => {
+                        if (hit.geometry) return hit;
+                        try {
+                            const attrs = Object.entries(JSON.parse(hit.attributeText));
+                            const matches = linked.filter(f => {
+                                const values = JSON.parse(f.attributeText);
+                                return attrs.length && attrs.every(([k,v]) =>
+                                    Object.hasOwn(values,k) && String(values[k]) === String(v));
+                            });
+                            return matches.length === 1 ? {...hit,geometry:matches[0].geometry} : hit;
+                        } catch { return hit; }
+                    });
+                };
+            }
+            if (type === 'WMTS' && attachWmtsIdentify(provider,config)) entry.query = provider;
             if (local && !catalog) entry.removeTreeNode = window.LayerManager?.registerLocalTile?.(
                 'local_tile_' + (++localTileSequence), layer || url.split('/{z}')[0] || url, type === 'LOCAL_MVT',
                 show => { if (!show) clearLayerSelection(entry.imagery); entry.imagery.show = show; viewer.scene.requestRender(); },
@@ -192,7 +346,7 @@
         if (catalog) {
             viewer.scene.requestRender();
             const toggle = show => {
-                if (!show && entry.imagery) clearLayerSelection(entry.imagery);
+                if (!show) clearLayerSelection(entry.imagery || entry.source);
                 if (entry.source) entry.source.show = show;
                 if (entry.imagery) entry.imagery.show = show;
                 viewer.scene.requestRender();
@@ -205,7 +359,7 @@
         remove.type = 'button';
         remove.textContent = '제거';
         remove.onclick = () => {
-            if (entry.imagery) clearLayerSelection(entry.imagery);
+            clearLayerSelection(entry.imagery || entry.source);
             layers.splice(layers.indexOf(entry), 1);
             if (entry.source) viewer.dataSources.remove(entry.source, true);
             if (entry.imagery) viewer.imageryLayers.remove(entry.imagery, true);
@@ -290,16 +444,27 @@
     const handler = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction(async event => {
         const dataSocket = window.MapDataSocketDialog;
-        if (dataSocket?.hasMarkers() && dataSocket.ownsEntity(viewer.scene.pick(event.position)?.id)) return;
+        const hasWfs = layers.some(entry => entry.source?.show);
+        const entity = (hasWfs || dataSocket?.hasMarkers()) ? viewer.scene.pick(event.position)?.id : undefined;
+        if (dataSocket?.ownsEntity(entity)) return;
         const legacyInspect = Boolean(inspect?.checked && panel?.open);
         const queryEntries = new Map(layers.filter(entry => entry.query && entry.imagery?.show && entry.imagery.alpha !== 0)
             .map(entry => [entry.imagery,entry]));
-        if (!legacyInspect && !queryEntries.size) return;
+        if (!legacyInspect && !queryEntries.size && !hasWfs) return;
         const version = ++revision;
         clearSelection();
+        const wfsEntry = entity && wfsEntities.get(entity);
+        if (wfsEntry?.source.show && layers.includes(wfsEntry)) {
+            selectedLayer = wfsEntry.source;
+            highlightEntity(entity);
+            const values = entity.properties?.getValue(viewer.clock.currentTime) || {};
+            window.MapPropertiesDock?.show([{name:entity.name,displayName:wfsEntry.displayName || wfsEntry.layer,
+                attributeText:JSON.stringify(values)}]);
+            return;
+        }
         const ray = viewer.camera.getPickRay(event.position);
         if (!ray) {
-            if (queryEntries.size) window.MapPropertiesDock?.show([]);
+            if (queryEntries.size || hasWfs) window.MapPropertiesDock?.show([]);
             return;
         }
         const world = viewer.scene.globe.pick(ray, viewer.scene);
@@ -332,9 +497,10 @@
                     ? feature.imageryLayer : best, null);
             return candidates.filter(feature => feature.imageryLayer === top);
         };
-        if (queryEntries.size) {
+        if (queryEntries.size || hasWfs) {
             const hits = topHits(feature => queryEntries.has(feature.imageryLayer));
-            highlight(hits[0]);
+            if (hits[0]?.geometry) highlightGeoJson(hits[0].imageryLayer,hits[0].geometry);
+            else highlight(hits[0]);
             window.MapPropertiesDock?.show(hits.map(feature => ({
                 name:feature.name,attributeText:feature.attributeText,
                 displayName:queryEntries.get(feature.imageryLayer).displayName ||

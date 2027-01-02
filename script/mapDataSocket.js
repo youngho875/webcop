@@ -106,6 +106,7 @@
                 } catch { /* Unknown SIDC: keep the point marker. */ }
             }
             entity.billboard = image ? { image } : undefined;
+            root.WebCopSymbolScale?.apply(entity);
             entity.point.show = !image;
             entry.sidc = data.sidc;
         }
