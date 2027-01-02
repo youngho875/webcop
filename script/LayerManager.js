@@ -309,15 +309,18 @@ window.LayerManager = (function () {
   }
 
   const canOrder = node => Boolean(!node.disabled &&
-    (node.imageryOrderable || node.children?.some(canOrder)));
+    (node.treeOrderable || node.imageryOrderable || node.children?.some(canOrder)));
 
   function syncImageryOrder() {
     const viewer = window.CesiumViewer, imagery = viewer?.imageryLayers;
     if (!imagery) return;
     const ordered = new Set();
+    const orderedSources = new Set();
     const visit = node => {
       const layer = node.getOrderImagery?.();
       if (layer && imagery.contains(layer)) ordered.add(layer);
+      const source = node.getOrderDataSource?.();
+      if (source && viewer.dataSources.contains(source)) orderedSources.add(source);
       node.children?.forEach(visit);
     };
     layersData.forEach(visit);
@@ -333,6 +336,7 @@ window.LayerManager = (function () {
       for (let j=0; j<Math.abs(to-from); j++) imagery[forward](layer);
       for (let j=1; j<Math.abs(to-from); j++) imagery[backward](other);
     });
+    for (const source of [...orderedSources].reverse()) viewer.dataSources.raiseToTop(source);
     viewer.scene.requestRender();
   }
 

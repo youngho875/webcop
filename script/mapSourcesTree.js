@@ -53,7 +53,13 @@
                     if (['service','request'].includes(key.toLowerCase())) url.searchParams.delete(key);
                 endpoint = url.href;
             } catch { return null; }
-            return {...item, kind:'services', config:{type,url:endpoint,layer:code,displayName:item.name,matrix:value('TileMatrixSet'),
+            const hint = [layer.getAttribute('branch'), value('Branch'), item.family, item.category].join(' ');
+            const branch = /cib|위성영상/i.test(hint) ? 'CIB' :
+                /raster|래스터|레스터/i.test(hint) ? '래스터' :
+                /vector|벡터/i.test(hint) || type === 'WFS' || value('IdentifyType').toUpperCase() === 'WFS' ? '벡터' : '래스터';
+            const family = ['육도','공도','해도'].includes(item.family) ? item.family :
+                ['육도','공도','해도'].find(name => hint.includes(name)) || '미분류';
+            return {...item, family, branch, kind:'services', config:{type,url:endpoint,layer:code,displayName:item.name,matrix:value('TileMatrixSet'),
                 serviceStyle:value('Style'),version:value('Version'),format:value('Format'),
                 sld:/^https?:\/\//i.test(value('StyleSLD')) ? value('StyleSLD') : '',
                 queryType:value('IdentifyType').toUpperCase(),
@@ -98,6 +104,11 @@
             const branch = branchAt(roots.local,name);
             families.forEach(family => branchAt(branch,family));
         }
+        for (const [name, families] of [['벡터',['육도','공도','해도']],['래스터',['육도','공도']],['CIB',['위성영상/CIB']],['터레인',[]]]) {
+            const branch = branchAt(roots.services,name);
+            branch.treeOrderable = name !== '터레인';
+            families.forEach(family => { branchAt(branch,family).treeOrderable = true; });
+        }
         const seen = new Set();
         for (const row of source) {
             const item = readLayer(row,mounts);
@@ -107,16 +118,19 @@
             seen.add(key);
             let parent = roots[item.kind];
             const scale = item.scale > 0 ? '1:' + item.scale.toLocaleString('en-US') : '축척 미지정';
-            if (item.kind === 'local') parent = branchAt(parent,item.branch);
-            const hierarchy = item.branch === 'CIB' ? [] : item.branch === '래스터' ? [item.family,scale] : [item.family,scale,item.category];
+            parent = branchAt(parent,item.branch);
+            const hierarchy = item.branch === 'CIB' ? (item.kind === 'services' ? ['위성영상/CIB'] : []) :
+                item.branch === '래스터' ? [item.family,scale] : [item.family,scale,item.category];
             for (const label of hierarchy) parent = branchAt(parent,label);
             const node = {id:'xml-source-' + (++sequence),name:item.name,checked:false,localTileNode:true,
                 imageryOrderable:item.config.type !== 'WFS',
+                treeOrderable:item.kind === 'services',
                 startupKey:JSON.stringify([item.config.type,row.getAttribute('id') || item.code,item.family,item.scale,item.code]),
                 startupFlag: string(row,'Startup'),
                 mappingDescription:item.code};
             let visible = false, pending, toggle, builtin;
             node.getOrderImagery = () => builtin || toggle?.getOrderImagery?.();
+            node.getOrderDataSource = () => toggle?.getOrderDataSource?.();
             const applyVisibility = show => {
                 toggle(show);
                 web.LayerManager.syncImageryOrder();
@@ -147,7 +161,12 @@
             };
             parent.children.push(node);
         }
-        const terrainRow = source.find(row => (row.getAttribute('type') || '').toUpperCase() === 'TERRAIN');
+        const isServerTerrain = row => {
+            const type = (row.getAttribute('type') || '').toUpperCase();
+            return type === 'SERVER_TERRAIN' || (type === 'TERRAIN' &&
+                /^https?:\/\//i.test(string(row,'Endpoint') || string(row,'Path')));
+        };
+        const terrainRow = source.find(row => (row.getAttribute('type') || '').toUpperCase() === 'TERRAIN' && !isServerTerrain(row));
         const terrainSource = terrainRow ? string(terrainRow,'Path') : '';
         const terrainMount = mounts[terrainSource]?.terrain;
         const terrainPath = terrainMount ? '__xml/' + terrainMount : component(terrainSource,'tiledata/terrain');
@@ -163,6 +182,30 @@
             }
         };
         roots.local.children.push(terrain);
+        const serverRow = source.find(isServerTerrain);
+        const endpoint = serverRow && (string(serverRow,'Endpoint') || string(serverRow,'Path'));
+        let serverUrl;
+        if (/^https?:\/\//i.test(endpoint || '')) {
+            try {
+                const url = new URL(endpoint);
+                url.pathname = url.pathname.replace(/(?:\/layer\.json)?\/*$/i,'/');
+                serverUrl = url.href;
+            } catch {}
+        }
+        const serverTerrain = {
+            id:'xml-server-terrain',name:'서버용 터레인',checked:false,localTileNode:true,disabled:!serverUrl,
+            startupKey:'server-terrain',startupFlag:serverRow ? string(serverRow,'Startup') : '',
+            mappingDescription:serverUrl ? '' : 'ogc-source.xml에 서버 터레인 Endpoint를 설정하세요.'
+        };
+        serverTerrain.setTileVisible = async show => {
+            if (!serverUrl) return;
+            if (!await web.WebCopOfflineMap?.setLocalTerrain?.(show,serverUrl) && show && serverTerrain.checked) {
+                serverTerrain.checked = false;
+                serverTerrain.mappingDescription = '서버 터레인 layer.json을 불러오지 못했습니다.';
+                web.LayerManager.refreshTileCatalog();
+            }
+        };
+        branchAt(roots.services,'터레인').children.push(serverTerrain);
         return Object.values(roots);
     }
 
@@ -189,8 +232,11 @@
             });
             if (!tiles && !maps && !gis && !profiles.some(Boolean)) return;
             const typeOf = node => (node.getAttribute('type') || '').toUpperCase();
-            const servers = gis ? gis.filter(node=>types.includes(typeOf(node))) :
-                types.flatMap((type,i)=>(profiles[i] ?? maps ?? []).filter(node=>typeOf(node) === type));
+            const serverTerrain = node => typeOf(node) === 'SERVER_TERRAIN' ||
+                (typeOf(node) === 'TERRAIN' && /^https?:\/\//i.test(string(node,'Endpoint') || string(node,'Path')));
+            const servers = gis ? gis.filter(node=>types.includes(typeOf(node)) || serverTerrain(node)) :
+                [...types.flatMap((type,i)=>(profiles[i] ?? maps ?? []).filter(node=>typeOf(node) === type)),
+                    ...(maps ?? []).filter(serverTerrain)];
             const catalog = makeTree([...(tiles ?? maps ?? []).filter(node => !types.includes(typeOf(node))),...servers],mounts || {});
             const p = preferences();
             const root = catalog.find(node => node.id === (p.mode === 'local' ? 'xml-local-tiles' : 'xml-service-tiles'));
@@ -198,7 +244,8 @@
             const options = leaves(root).map(e=>e.node);
             const explicit = options.some(node=>/^(1|0|true|false)$/i.test(node.startupFlag));
             const selected = p[p.mode] ?? [];
-            const start = options.filter(node=>explicit ? /^(1|true)$/i.test(node.startupFlag) : selected.includes(node.startupKey));
+            const start = options.filter(node=>!node.disabled &&
+                (explicit ? /^(1|true)$/i.test(node.startupFlag) : selected.includes(node.startupKey)));
             for (const node of start) node.checked = true;
             web.LayerManager.registerTileCatalog([root]);
             for (const node of start)

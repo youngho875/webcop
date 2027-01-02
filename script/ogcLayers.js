@@ -352,6 +352,7 @@
                 viewer.scene.requestRender();
             };
             toggle.getOrderImagery = () => entry.imagery;
+            toggle.getOrderDataSource = () => entry.source;
             return toggle;
         }
         const row = document.createElement('p');
